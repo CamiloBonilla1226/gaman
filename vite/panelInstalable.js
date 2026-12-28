@@ -1,5 +1,5 @@
 import { generateSW } from 'workbox-build'
-import { RAIZ, secciones } from './secciones.js'
+import { RAIZ, seccionDeArchivo, secciones } from './secciones.js'
 
 // Service worker de cada panel de negocio (dist/<slug>/sw.js, scope /<slug>/admin): lo hace
 // instalable y permite las notificaciones push. Los sitios públicos no registran ninguno.
@@ -21,24 +21,24 @@ export function panelInstalable() {
       const trozos = Object.values(paquete).filter((archivo) => archivo.type === 'chunk')
       const porNombre = new Map(trozos.map((trozo) => [trozo.fileName, trozo]))
 
-      for (const { slug, carpeta, esNegocio } of secciones) {
+      const seccionesDe = (trozo) => new Set(trozo.moduleIds.map(seccionDeArchivo).filter(Boolean).map((s) => s.slug))
+
+      for (const { slug, esNegocio } of secciones) {
         if (!esNegocio) continue
         const archivos = new Set()
-        const recorrer = (trozo, seguirDiferidos) => {
+        const agregar = (trozo) => {
           if (!trozo || archivos.has(trozo.fileName)) return
           archivos.add(trozo.fileName)
           trozo.viteMetadata?.importedCss.forEach((css) => archivos.add(css))
           trozo.viteMetadata?.importedAssets.forEach((recurso) => archivos.add(recurso))
-          trozo.imports.forEach((nombre) => recorrer(porNombre.get(nombre), seguirDiferidos))
-          if (seguirDiferidos) trozo.dynamicImports.forEach((nombre) => recorrer(porNombre.get(nombre), true))
+          trozo.imports.forEach((nombre) => agregar(porNombre.get(nombre)))
         }
-        // Primero el negocio completo; de la entrada común solo lo que siempre carga (sus
-        // importaciones diferidas son las demás secciones).
-        recorrer(trozos.find((t) => t.facadeModuleId?.replaceAll('\\', '/') === `${RAIZ}/${carpeta}/index.jsx`), true)
-        trozos.filter((t) => t.isEntry).forEach((t) => {
-          const ajeno = secciones.some((s) => s.slug !== slug && t.moduleIds.some((id) => id.replaceAll('\\', '/').startsWith(`${RAIZ}/${s.carpeta}/pwa`)))
-          if (!ajeno) recorrer(t, false)
-        })
+        // El código del negocio y la entrada común, con todo lo que importan. Las importaciones
+        // diferidas de la entrada común no se siguen: son las demás secciones.
+        for (const trozo of trozos) {
+          const usadas = seccionesDe(trozo)
+          if (usadas.has(slug) || trozo.moduleIds.some((id) => id.replaceAll('\\', '/') === `${RAIZ}/src/main.jsx`)) agregar(trozo)
+        }
         archivosPorSlug.set(slug, archivos)
       }
     },
