@@ -1,0 +1,30 @@
+# Registro de cambios
+
+## 1.0.0 — 2026-12-28
+
+Primera versión: ZÉRO, PAR CHAOS y el panel maestro quedan en un solo proyecto y un solo despliegue.
+
+### Nuevo
+- Página principal de Gaman en `/`.
+- Registro de negocios y plantilla para crear nuevos.
+- Un negocio desactivado muestra "no disponible" en su sitio y "servicio suspendido" en su panel. Antes el panel maestro guardaba el cambio, pero los sitios no lo revisaban.
+- Error Boundary, estilos y sesión propios por sección.
+- Un service worker por panel, con caché solo de sus archivos.
+- Las funciones de `/api` corren con `npm run dev`.
+
+### Cambió
+- Las rutas ahora llevan el slug: `/zero`, `/parchaos`, `/maestro`.
+- `/parchados` redirige a `/parchaos`.
+- El panel de cada negocio se descarga aparte del sitio público.
+- En el panel maestro, los textos al desactivar explican lo que verán el cliente y el dueño.
+
+### Sin cambios
+- Diseño y funciones de los tres proyectos.
+- Tablas, políticas, datos y Edge Functions de Supabase.
+
+### Decisiones
+- **Aislar el CSS al compilar en vez de pasarlo a CSS Modules.** Son más de 550 clases por negocio y reescribirlas ponía en riesgo el diseño.
+- **Mostrar el sitio si no se puede saber si está activo.** Un error de red no debe apagar a un cliente que está al día.
+- **Carga de página normal entre secciones.** Garantiza que nada de un negocio quede vivo en otro.
+
+El historial anterior de cada proyecto está en sus repositorios originales.
