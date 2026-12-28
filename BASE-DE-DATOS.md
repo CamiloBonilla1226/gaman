@@ -1,6 +1,6 @@
 # Base de datos
 
-Todos los negocios y el panel maestro usan **un solo proyecto de Supabase**. Unir los proyectos en Gaman no cambió ninguna tabla, política ni dato.
+Todos los negocios y el panel maestro usan **un solo proyecto de Supabase**. Unir los proyectos en Gaman no cambió tablas ni datos. Después se corrigieron cinco políticas con los scripts 04 y 05.
 
 > Las reglas de este documento salen del historial del proyecto (`docs/historial-base-de-datos.txt`). Para confirmar lo que hay hoy en Supabase, corre `supabase/sql/verificar-rls.sql`, que es solo de lectura.
 
@@ -35,7 +35,7 @@ La seguridad real está en la base, no en React. Cada política compara el `nego
 
 | Tabla | Sin sesión | Con sesión del negocio |
 |---|---|---|
-| `negocios` | Lee solo los activos | El dueño edita el suyo |
+| `negocios` | Lee solo los activos | El dueño lee el suyo. Solo el `superadmin` edita |
 | Catálogo, adiciones, sabores | Lee | Escribe el dueño, o el empleado con ese permiso |
 | `ofertas` | Lee las activas | Escribe el dueño, o el empleado con permiso |
 | `negocio_config` | Lee | Edita el dueño, o el empleado con permiso |
@@ -60,6 +60,8 @@ Al desactivarlo se ocultan su sitio y su panel, pero la base no bloquea sus dato
 | Archivo | Para qué |
 |---|---|
 | `supabase/sql/01-…`, `02-…`, `03-…` | Panel maestro. Correr una vez, en orden |
+| `supabase/sql/04-…` | Quitó la edición insegura de `negocios`. Corrido el 2026-12-28 |
+| `supabase/sql/05-…` | Exige el rol `dueño` en las políticas generales del catálogo. Corrido el 2026-12-28 |
 | `supabase/sql/verificar-rls.sql` | Revisar la seguridad. Solo lectura |
 | `supabase/sql/ya-ejecutados/` | Migraciones viejas, como referencia. No volver a correr |
 

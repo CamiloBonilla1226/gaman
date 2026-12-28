@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 1.0.1 — 2026-12-28
+
+### Seguridad
+- Se borró la política `dueno_actualiza_su_negocio`: usaba `user_metadata`, que cada usuario puede escribir. Solo el panel maestro edita `negocios`; el dueño sigue editando `negocio_config`.
+- Las políticas generales de productos, categorías, adiciones y sabores ahora exigen el rol `dueño`. Los empleados con permiso conservan su acceso.
+
 ## 1.0.0 — 2026-12-28
 
 Primera versión: ZÉRO, PAR CHAOS y el panel maestro quedan en un solo proyecto y un solo despliegue.
