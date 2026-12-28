@@ -9,7 +9,13 @@
 // - alias: opcional, otras rutas que llevan a este negocio.
 //
 // Solo datos: este archivo también lo lee vite.config.js, así que no debe importar nada.
-export const negocios = []
+export const negocios = [
+  {
+    slug: 'zero',
+    nombre: 'ZÉRO',
+    negocioId: '0c09f773-82c6-47c8-85e8-2fc909c7db1f',
+  },
+]
 
 export function buscarNegocio(slug) {
   const negocio = negocios.find((n) => n.slug === slug)
