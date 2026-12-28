@@ -1,0 +1,23 @@
+# Dependencias y compilados
+node_modules
+dist
+.vercel
+*.log
+
+# Claves: nunca se suben (solo la plantilla .env.example)
+.env
+.env.*
+!.env.example
+
+# Proyectos de origen (solo referencia local, no van en este repositorio)
+/Zero/
+/parchaos/
+/Parchaos/
+/panel-maestro/
+
+# Editor y sistema
+.vscode/*
+.idea
+.DS_Store
+.claude/settings.local.json
+/supabase/.temp/
