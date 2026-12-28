@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "redirects": [{ "source": "/parchados/:ruta*", "destination": "/parchaos/:ruta*", "permanent": false }],
+  "rewrites": [
+    { "source": "/:slug/admin/:ruta*", "destination": "/:slug/admin/index.html" },
+    { "source": "/:slug/:ruta*", "destination": "/:slug/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/maestro/:ruta*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
+    {
+      "source": "/maestro/sw.js",
+      "headers": [{ "key": "Service-Worker-Allowed", "value": "/maestro" }]
+    },
+    {
+      "source": "/:slug/:archivo(sw.js|push-handler.js)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+    },
+    {
+      "source": "/:slug/:archivo(admin.webmanifest|manifest.webmanifest)",
+      "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }]
+    }
+  ]
+}
