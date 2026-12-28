@@ -1,0 +1,109 @@
+# Arquitectura
+
+Gaman es una sola aplicación de React (Vite) con un solo despliegue. Cada negocio y el panel maestro son **secciones** independientes: tienen su carpeta, su HTML, sus estilos, su sesión y su propio archivo de JavaScript.
+
+## Carpetas
+
+```
+gaman/
+├── api/                      Funciones de servidor de Vercel (las usa el panel maestro)
+├── docs/                     Historial detallado de la base de datos
+├── src/
+│   ├── main.jsx              Punto de entrada común
+│   ├── core/                 Solo lo técnico compartido
+│   │   ├── router.jsx        Elige la sección según la ruta
+│   │   ├── supabase.js       Crea clientes de Supabase
+│   │   ├── entorno.js        Variables de entorno públicas
+│   │   ├── useNegocioActivo.js   ¿El negocio está activo?
+│   │   ├── LimiteErrores.jsx     Error Boundary
+│   │   └── auth/             Login por celular y roles
+│   ├── maestro/              Panel maestro completo
+│   ├── gaman/                Página principal y avisos (no disponible, error, 404)
+│   ├── negocios/
+│   │   ├── registro.js       Lista de negocios
+│   │   ├── zero/             Todo ZÉRO
+│   │   └── parchaos/         Todo PAR CHAOS
+│   └── plantilla-negocio/    Base para copiar (no se compila)
+├── supabase/                 Edge Functions y scripts SQL
+├── vite/                     Plugins propios de compilación
+└── vercel.json               Rutas y cabeceras de producción
+```
+
+Dentro de cada negocio:
+
+| Carpeta o archivo | Qué tiene |
+|---|---|
+| `index.jsx` | Puerta de entrada. Es lo único que carga el enrutador |
+| `App.jsx` / `Panel.jsx` | Rutas del sitio público / rutas del panel |
+| `config/negocio.config.js` | Slug, frase, WhatsApp y tipografía |
+| `components/`, `pages/`, `hooks/`, `lib/` | Código propio |
+| `index.css` | Todos sus estilos |
+| `html/` | `sitio.html` y `admin.html`: título, ícono y vista previa de WhatsApp |
+| `publico/` | Imágenes, íconos y manifiestos. Se sirven en `/<slug>/` |
+
+## Qué va en `core/`
+
+Solo lo técnico: Supabase, login, roles, enrutador y Error Boundary. **Nada de diseño.** Si un negocio necesita algo distinto, lo resuelve en su carpeta.
+
+## Cómo se carga una página
+
+```mermaid
+flowchart TD
+  A[Visita /zero/admin/pedidos] --> B[Vercel entrega zero/admin/index.html]
+  B --> C[main.jsx → core/router.jsx]
+  C --> D{Primera parte de la ruta}
+  D -->|vacía| G[gaman/]
+  D -->|maestro| M[maestro/]
+  D -->|slug de registro.js| N[Descarga solo ese negocio]
+  D -->|otra| X[Página no encontrada]
+  N --> E{negocios.activo en Supabase}
+  E -->|sí, o no se pudo saber| F[Sitio o panel del negocio]
+  E -->|no| H[No disponible / Servicio suspendido]
+```
+
+### Enrutador
+
+`core/router.jsx` mira la primera parte de la ruta. Cada sección monta su propio `<BrowserRouter basename="/<slug>">`, así que por dentro usa rutas cortas (`/admin/pedidos`) sin saber en qué carpeta vive.
+
+Pasar de una sección a otra es una carga de página normal (`<a href>`). Por eso nada de una sección queda vivo en otra.
+
+### Lazy loading
+
+- El enrutador carga cada sección con `React.lazy`. Quien visita ZÉRO no descarga PAR CHAOS ni el panel maestro.
+- El panel de cada negocio se descarga aparte del sitio público.
+- React, React Router y Supabase van en archivos propios que se reutilizan entre secciones.
+- Mientras baja el código se conserva la pantalla de carga del HTML.
+
+### Error Boundaries
+
+Cada sección va dentro de `LimiteErrores`. Si una falla al descargarse o al pintarse, muestra "Algo salió mal" y las demás siguen funcionando.
+
+## Aislamiento de estilos
+
+Cada negocio escribe CSS normal en su `index.css`. Al compilar, `vite/estilosAislados.js` lo encierra en su sección:
+
+| Se escribe | Queda |
+|---|---|
+| `.boton` | `:where([data-seccion="zero"]) .boton` |
+| `:root` | `:root:where([data-seccion="zero"])` |
+| `@keyframes entrar` | `@keyframes zero--entrar` |
+
+`data-seccion` va en el `<html>` de cada página. `:where()` no cambia la prioridad de las reglas, y por eso el diseño quedó igual al de los proyectos originales. La carpeta `gaman/` usa CSS Modules.
+
+## Otros aislamientos
+
+- **Código:** `vite/fronteras.js` detiene la compilación si una sección importa de otra.
+- **Sesión:** cada sección guarda la suya (`zero-sesion`, `parchaos-sesion`, `panel-maestro-sesion`).
+- **Preferencias:** las claves de `localStorage` empiezan con el slug.
+- **App instalable:** cada panel tiene su service worker, con alcance `/<slug>/admin` y una caché solo con sus archivos. El del panel maestro cubre `/maestro`.
+
+## Plugins de `vite/`
+
+| Archivo | Qué hace |
+|---|---|
+| `secciones.js` | Arma la lista de secciones y páginas desde `registro.js` |
+| `paginas.js` | Genera un HTML por sección y publica cada `publico/` |
+| `estilosAislados.js` | Encierra los estilos |
+| `fronteras.js` | Impide importaciones entre secciones |
+| `panelInstalable.js` | Genera el service worker de cada panel |
+| `apiLocal.js` | Corre `/api` dentro de `npm run dev` |
