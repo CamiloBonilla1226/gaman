@@ -54,6 +54,7 @@ Los sitios anteriores siguen funcionando con la misma base. No los borres: los Q
 
 | Síntoma | Causa probable |
 |---|---|
+| El despliegue falla con "Faltan variables de entorno" | Falta alguna `VITE_` en Vercel, o no está marcada para Production |
 | Un negocio sale "no disponible" | Está desactivado o su `negocioId` no existe |
 | Los sitios abren sin productos | Supabase está pausado o las variables están mal |
 | "Falta configurar SUPABASE_SERVICE_ROLE_KEY" | Falta esa variable en Vercel |

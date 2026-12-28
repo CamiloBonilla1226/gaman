@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 1.0.2 — 2026-12-28
+
+- La compilación se detiene si falta una variable `VITE_`, en vez de publicar un sitio roto.
+
 ## 1.0.1 — 2026-12-28
 
 ### Seguridad
