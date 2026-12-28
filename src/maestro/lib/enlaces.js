@@ -1,14 +1,28 @@
+import { negocios as registro } from '../../negocios/registro.js'
 import { estadoPago } from './estadoPago'
 import { enlaceWhatsapp, formatoFecha, formatoPesos } from './formato'
 
 // Enlace de la app de domicilios de un negocio (lo que abren sus clientes para
-// pedir). Si tiene dominio propio manda ese; si no, el link de Vercel guardado
-// en plataforma_suscripciones.url_sitio.
+// pedir). Manda el dominio propio; luego el enlace escrito a mano en la ficha
+// (plataforma_suscripciones.url_sitio) y, si no hay ninguno, su ruta en Gaman.
 export function urlApp(negocio) {
-  const crudo = negocio?.dominio_propio || negocio?.url_sitio
+  const crudo = negocio?.dominio_propio || negocio?.url_sitio || urlEnGaman(negocio?.id)
   if (!crudo) return null
   const limpio = String(crudo).trim().replace(/\/+$/, '')
   return /^https?:\/\//i.test(limpio) ? limpio : `https://${limpio}`
+}
+
+// Ruta del negocio en este mismo dominio, si está en src/negocios/registro.js. Se compara por
+// id: el slug guardado en la base puede ser distinto (PAR CHAOS es "par-chaos" allá).
+export function urlEnGaman(negocioId) {
+  const registrado = registro.find((n) => n.negocioId === negocioId)
+  return registrado ? `${window.location.origin}/${registrado.slug}` : null
+}
+
+// Carta del local, la que se abre con el QR de las mesas.
+export function urlCarta(negocio) {
+  const app = urlApp(negocio)
+  return app ? `${app}/carta-fisica` : null
 }
 
 // Panel del dueño dentro de la misma app (ruta /admin del proyecto base).

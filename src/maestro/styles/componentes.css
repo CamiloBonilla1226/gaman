@@ -115,11 +115,15 @@ a.fila:hover, .fila--enlace:hover { background: var(--superficie-2); }
 
 /* ---------- Enlace de la app de domicilios ---------- */
 .enlace-app { display: grid; gap: 10px; }
+.enlace-app__fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.enlace-app__texto { display: grid; gap: 2px; min-width: 0; }
+.enlace-app__nombre { font-size: 13px; color: var(--texto-2); }
+.enlace-app__fila .boton { flex: none; }
 .enlace-app__url {
   display: flex; align-items: center; gap: 8px; min-width: 0;
   font-weight: 600; font-size: 15px; color: var(--acento); text-decoration: none;
 }
-.enlace-app__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.enlace-app__url span { overflow-wrap: anywhere; }
 .enlace-app__url svg { width: 16px; height: 16px; flex: none; }
 .enlace-app__url:hover span { text-decoration: underline; }
 .enlace-app__acciones { display: flex; flex-wrap: wrap; gap: 6px; }

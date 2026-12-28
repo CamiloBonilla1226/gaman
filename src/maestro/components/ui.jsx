@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { estadoPago } from '../lib/estadoPago'
 import { formatoFecha } from '../lib/formato'
-import { urlAdmin, urlApp, urlCorta, whatsappEnlaceApp } from '../lib/enlaces'
+import { urlAdmin, urlApp, urlCarta, urlCorta, whatsappEnlaceApp } from '../lib/enlaces'
 import { IconoAbrir, IconoAtras, IconoCopiar, IconoWhatsapp } from './Iconos'
 
 // Encabezado de cada pantalla: título, línea secundaria y acciones.
@@ -49,8 +49,8 @@ export function BotonCopiar({ texto, etiqueta = 'Copiar', className = 'boton bot
   )
 }
 
-// Enlace de la app de domicilios del negocio con sus acciones: abrir, copiar,
-// enviárselo al dueño por WhatsApp y entrar a su panel /admin.
+// Los tres enlaces del negocio (menú, carta y admin), cada uno para abrir o copiar,
+// y el botón para enviárselos al dueño por WhatsApp.
 export function EnlaceApp({ negocio, duenos, onAgregar }) {
   const app = urlApp(negocio)
   if (!app) {
@@ -62,17 +62,29 @@ export function EnlaceApp({ negocio, duenos, onAgregar }) {
     )
   }
   const whatsapp = whatsappEnlaceApp(negocio, duenos)
+  const enlaces = [
+    ['Menú digital', app],
+    ['Carta del local', urlCarta(negocio)],
+    ['Panel del dueño', urlAdmin(negocio)],
+  ]
   return (
     <div className="enlace-app">
-      <a className="enlace-app__url" href={app} target="_blank" rel="noreferrer">
-        <span>{urlCorta(app)}</span><IconoAbrir />
-      </a>
-      <div className="enlace-app__acciones">
-        <a className="boton boton--chico boton--primario" href={app} target="_blank" rel="noreferrer"><IconoAbrir />Abrir app</a>
-        <BotonCopiar texto={app} />
-        {whatsapp && <a className="boton boton--chico boton--whatsapp" href={whatsapp} target="_blank" rel="noreferrer"><IconoWhatsapp />Enviar</a>}
-        <a className="boton boton--chico boton--fantasma" href={urlAdmin(negocio)} target="_blank" rel="noreferrer">Panel del dueño</a>
-      </div>
+      {enlaces.map(([nombre, url]) => (
+        <div key={nombre} className="enlace-app__fila">
+          <div className="enlace-app__texto">
+            <span className="enlace-app__nombre">{nombre}</span>
+            <a className="enlace-app__url" href={url} target="_blank" rel="noreferrer">
+              <span>{urlCorta(url)}</span><IconoAbrir />
+            </a>
+          </div>
+          <BotonCopiar texto={url} />
+        </div>
+      ))}
+      {whatsapp && (
+        <div className="enlace-app__acciones">
+          <a className="boton boton--chico boton--whatsapp" href={whatsapp} target="_blank" rel="noreferrer"><IconoWhatsapp />Enviar al dueño</a>
+        </div>
+      )}
     </div>
   )
 }

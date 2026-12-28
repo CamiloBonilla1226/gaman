@@ -41,7 +41,7 @@ Cada push a `main` despliega todos los negocios a la vez. Antes de subir, corre 
 Los sitios anteriores siguen funcionando con la misma base. No los borres: los QR impresos y los enlaces compartidos apuntan allá.
 
 1. Avísales a los dueños. En la dirección nueva deben **iniciar sesión, instalar la app y activar las notificaciones otra vez**. En la app vieja deben cerrar sesión, para no recibir avisos dobles.
-2. En `/maestro`, actualiza el enlace de la app de cada negocio.
+2. En `/maestro`, revisa los enlaces de cada negocio. Salen solos; si hay uno escrito a mano en **Datos**, ese manda.
 3. Cuando todo esté probado, redirige el sitio anterior con este `vercel.json` en su propio repositorio:
 
 ```json

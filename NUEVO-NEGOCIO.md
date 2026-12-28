@@ -78,7 +78,7 @@ Haz commit y push. Vercel despliega solo.
 ## 7. Crear el dueño
 
 1. Entra a `/maestro` → **Negocios** → Copo → **Usuarios** → crear dueño, con su celular y una contraseña.
-2. En la pestaña **Datos**, guarda el enlace de la app (`tu-dominio/copo`), el plan y la fecha de pago.
+2. En la pestaña **Datos**, guarda el plan y la fecha de pago. Los enlaces salen solos del registro.
 3. El dueño entra en `/copo/admin` y crea a sus empleados desde **Usuarios**.
 
 Las notificaciones de pedidos ya funcionan para todos los negocios. El dueño las activa desde el inicio de su panel.

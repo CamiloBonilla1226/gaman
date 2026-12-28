@@ -5,7 +5,7 @@ import { llamarApi, rpc, traducirError } from '../lib/api'
 import { useDatos } from '../hooks/useDatos'
 import { usePlataforma } from '../hooks/usePlataforma'
 import { useTitulo } from '../hooks/useTitulo'
-import { numeroContacto, urlApp, urlCorta, whatsappCobro } from '../lib/enlaces'
+import { numeroContacto, urlApp, urlCorta, urlEnGaman, whatsappCobro } from '../lib/enlaces'
 import { estadoPago } from '../lib/estadoPago'
 import {
   enlaceWhatsapp, fechaDia, formatoFecha, formatoFechaHora, formatoNumero, formatoPesos,
@@ -107,7 +107,7 @@ export default function Negocio() {
       {aviso && <div className="aviso-flotante"><Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso></div>}
 
       <section className="seccion">
-        <div className="seccion__cabeza"><h2>App de domicilios</h2></div>
+        <div className="seccion__cabeza"><h2>Enlaces</h2></div>
         <div className="seccion__cuerpo">
           <EnlaceApp negocio={resumen} onAgregar={() => irA('datos')} />
         </div>
@@ -213,7 +213,8 @@ function FormularioDatos({ datos, onGuardado, onError }) {
     }
   }
 
-  const enlace = urlApp({ dominio_propio: form.dominio_propio.trim(), url_sitio: form.url_sitio.trim() })
+  const automatico = urlEnGaman(negocio.id)
+  const enlace = urlApp({ id: negocio.id, dominio_propio: form.dominio_propio.trim(), url_sitio: form.url_sitio.trim() })
 
   // Un solo formulario en tres grupos, en orden de importancia: la app, el
   // cobro y los datos del negocio. Un solo botón guarda todo.
@@ -221,19 +222,19 @@ function FormularioDatos({ datos, onGuardado, onError }) {
     <form onSubmit={guardar} className="form-datos">
       <Seccion titulo="App de domicilios">
         <div className="formulario">
-          <Campo etiqueta="Enlace de la app" ayuda="El link de Vercel con el que los clientes piden. Ej. negocio.vercel.app">
+          <Campo etiqueta="Enlace de la app" ayuda={automatico ? 'Déjalo vacío para usar su ruta en Gaman. Escribe uno solo si su app está en otra dirección.' : 'El link con el que los clientes piden. Ej. negocio.vercel.app'}>
             <input
               className="campo__control"
               inputMode="url"
               autoCapitalize="none"
               autoCorrect="off"
-              placeholder="negocio.vercel.app"
+              placeholder={automatico ? urlCorta(automatico) : 'negocio.vercel.app'}
               value={form.url_sitio}
               onChange={cambiar('url_sitio')}
-              autoFocus={!form.url_sitio && !form.dominio_propio}
+              autoFocus={!enlace}
             />
           </Campo>
-          <Campo etiqueta="Dominio propio (opcional)" ayuda="Si el negocio compró su dominio, se usa este en vez del de Vercel.">
+          <Campo etiqueta="Dominio propio (opcional)" ayuda="Si el negocio compró su dominio, se usa este en vez del anterior.">
             <input className="campo__control" inputMode="url" autoCapitalize="none" autoCorrect="off" placeholder="www.negocio.com" value={form.dominio_propio} onChange={cambiar('dominio_propio')} />
           </Campo>
           {enlace && <p className="chico suave">Se compartirá: <a className="enlace" href={enlace} target="_blank" rel="noreferrer">{urlCorta(enlace)}</a></p>}

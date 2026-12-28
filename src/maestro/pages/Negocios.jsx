@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { usePlataforma } from '../hooks/usePlataforma'
 import { useTitulo } from '../hooks/useTitulo'
 import { estadoPago } from '../lib/estadoPago'
-import { urlApp, urlCorta } from '../lib/enlaces'
+import { urlAdmin, urlApp, urlCarta, urlCorta } from '../lib/enlaces'
 import { formatoFecha, formatoNumero, formatoPesos, hace } from '../lib/formato'
 import { Aviso, Encabezado, InsigniaPago } from '../components/ui'
 import { IconoAbrir, IconoBuscar, IconoDescargar } from '../components/Iconos'
@@ -39,6 +39,8 @@ function exportarCsv(negocios) {
   const columnas = [
     ['Negocio', (n) => n.nombre],
     ['Enlace app', (n) => urlApp(n) || ''],
+    ['Carta', (n) => urlCarta(n) || ''],
+    ['Admin', (n) => urlAdmin(n) || ''],
     ['Activo', (n) => (n.activo ? 'Sí' : 'No')],
     ['Dueños', (n) => n.duenos.map((d) => d.nombre).join(' / ')],
     ['Números dueños', (n) => n.duenos.map((d) => d.numero).join(' / ')],
@@ -170,7 +172,14 @@ function FilaNegocio({ negocio: n, onAbrir }) {
 
       <div className="nfila__app">
         {app
-          ? <a href={app} target="_blank" rel="noreferrer" className="enlace" onClick={detener}>{urlCorta(app)}</a>
+          ? <>
+              <a href={app} target="_blank" rel="noreferrer" className="enlace" onClick={detener}>{urlCorta(app)}</a>
+              <span className="nfila__dato">
+                <a href={urlCarta(n)} target="_blank" rel="noreferrer" className="enlace" onClick={detener}>Carta</a>
+                {' · '}
+                <a href={urlAdmin(n)} target="_blank" rel="noreferrer" className="enlace" onClick={detener}>Admin</a>
+              </span>
+            </>
           : <span className="texto-aviso">Sin enlace</span>}
       </div>
 

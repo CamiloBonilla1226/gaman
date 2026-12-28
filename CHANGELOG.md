@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 1.0.3 — 2026-12-28
+
+- El panel maestro muestra los enlaces del menú, la carta y el admin de cada negocio sin tener que escribirlos.
+
 ## 1.0.2 — 2026-12-28
 
 - La compilación se detiene si falta una variable `VITE_`, en vez de publicar un sitio roto.

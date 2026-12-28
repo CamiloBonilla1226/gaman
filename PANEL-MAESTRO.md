@@ -7,6 +7,7 @@ Es el panel privado de Gaman, en `/maestro`. Todo su código está en `src/maest
 - **Inicio:** lo cobrado en el mes, lo que falta y los pendientes de cada negocio.
 - **Negocios:** lista con filtros y exportación a CSV.
 - **Cobros:** pagos vencidos y próximos, con recordatorio por WhatsApp.
+- **Enlaces de cada negocio:** menú digital, carta del local y admin. Salen solos de `src/negocios/registro.js`.
 - **Ficha de cada negocio:** activar o desactivar, registrar pagos, crear dueños, restablecer contraseñas y editar plan, enlace y notas.
 
 No crea ni borra negocios. Para crear uno, sigue [NUEVO-NEGOCIO.md](NUEVO-NEGOCIO.md).
