@@ -99,6 +99,7 @@ export function paginasPorSeccion() {
       const dist = `${RAIZ}/${servidor.config.build.outDir}`
       servidor.middlewares.use((req, res, next) => {
         const ruta = decodeURIComponent(req.url.split('?')[0])
+        if (ruta === '/maestro/sw.js') res.setHeader('Service-Worker-Allowed', '/maestro')
         const esArchivo = existsSync(dist + ruta) && statSync(dist + ruta).isFile()
         if (esArchivo || req.method !== 'GET') return next()
         const pagina = paginaDeRuta(ruta)
