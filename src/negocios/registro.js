@@ -15,6 +15,12 @@ export const negocios = [
     nombre: 'ZÉRO',
     negocioId: '0c09f773-82c6-47c8-85e8-2fc909c7db1f',
   },
+  {
+    slug: 'parchaos',
+    nombre: 'PAR CHAOS',
+    negocioId: '67facc9e-0e67-4f27-af82-8261cec62ce0',
+    alias: ['parchados'],
+  },
 ]
 
 export function buscarNegocio(slug) {
