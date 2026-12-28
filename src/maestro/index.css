@@ -1,0 +1,7 @@
+/* Estilos del panel maestro, en orden: base (colores, tipografía, botones,
+   formularios), estructura (barras y navegación), componentes compartidos y
+   estilos propios de cada pantalla. */
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/componentes.css';
+@import './styles/paginas.css';
