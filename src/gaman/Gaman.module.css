@@ -1,0 +1,96 @@
+/* Página principal de Gaman y sus avisos (no disponible, error, no encontrada). Ocupa toda la
+   pantalla con position: fixed para verse igual dentro de cualquier sección, sin depender de
+   los estilos del <body> de cada una. */
+.pantalla {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  padding: 24px;
+  background: #f4f5f2;
+  color: #17211c;
+  font: 400 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+.contenido {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+}
+
+.marca {
+  margin: 0 0 56px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c6b48;
+}
+
+.titulo {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 7vw, 46px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: inherit;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.texto {
+  margin: 0 0 32px;
+  max-width: 52ch;
+  color: #4c5a53;
+}
+
+.subtitulo {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #4c5a53;
+  text-transform: none;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista a {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #ccd3ce;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lista a:hover {
+  color: #1c6b48;
+  border-color: #1c6b48;
+}
+
+.boton {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 0;
+  background: #1c6b48;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #14523a;
+}
+
+.pantalla a:focus-visible,
+.boton:focus-visible {
+  outline: 2px solid #1c6b48;
+  outline-offset: 3px;
+}
