@@ -1,7 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-
-export const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-export const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+import { supabaseAnonKey, supabaseUrl } from './entorno'
 
 // Todas las secciones (negocios y panel maestro) usan el MISMO proyecto de Supabase con la
 // anon key pública: lo que cada quien puede ver lo decide la RLS, no este código.

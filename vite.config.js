@@ -9,5 +9,20 @@ import { panelInstalable } from './vite/panelInstalable.js'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [fronteras(), paginasPorSeccion(), panelInstalable(), apiLocal(), react()],
+  build: {
+    rolldownOptions: {
+      output: {
+        // Librerías en archivos aparte: cada sección descarga solo las que usa, y no se vuelven
+        // a bajar cuando lo que cambió fue el código de un negocio.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'rutas', test: /node_modules[\\/]react-router/ },
+            { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   css: { postcss: { plugins: [estilosAislados()] } },
 })

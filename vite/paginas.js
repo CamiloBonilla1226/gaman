@@ -48,7 +48,7 @@ export function paginasPorSeccion() {
     config: () => ({
       appType: 'custom',
       publicDir: false,
-      build: { rollupOptions: { input: [...virtuales.keys()] } },
+      build: { rolldownOptions: { input: [...virtuales.keys()] } },
       optimizeDeps: { entries: ['src/main.jsx', ...secciones.map((s) => `${s.carpeta}/**/*.jsx`)] },
       server: { watch: { ignored: ['Zero', 'parchaos', 'Parchaos', 'panel-maestro'].map((c) => `${RAIZ}/${c}/**`) } },
     }),

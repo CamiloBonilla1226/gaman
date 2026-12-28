@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabaseAnonKey, supabaseUrl } from './supabase'
+import { supabaseAnonKey, supabaseUrl } from './entorno'
 
 const ESPERA_MAXIMA_MS = 2500
 const REVISION_MINIMA_MS = 60_000
