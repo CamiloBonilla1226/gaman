@@ -16,6 +16,12 @@ export const disenos = [
     nombre: 'Almendro',
     negocioId: 'demo-vitrina',
   },
+  {
+    slug: 'diseno-brasa',
+    carpeta: 'brasa',
+    nombre: 'Chispa',
+    negocioId: 'demo-brasa',
+  },
 ]
 
 // Mismo nombre y misma ruta relativa que en negocios/registro.js, para que
