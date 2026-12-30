@@ -1,7 +1,7 @@
 /* Diseño Vitrina: menú digital y carta del local.
 
-   Fondo claro, fotos grandes y un solo color de marca. Todo lo que se toca es redondo; las fotos
-   llevan esquinas suaves; no hay recuadros ni sombras alrededor de los productos: los separa el
+   Fondo claro, fotos grandes y un solo color de marca. Botones, pestañas y etiquetas llevan
+   esquinas apenas redondeadas (--v-radio-boton), nunca forma de óvalo; no hay recuadros ni sombras alrededor de los productos: los separa el
    espacio. Todas las clases empiezan por "v-", para no cruzarse con las del panel (panel.css).
 
    Los colores y las letras de cada negocio se cambian aquí. Con cambiar --v-marca basta: sus
@@ -23,7 +23,8 @@
   --v-letra: 'Figtree', system-ui, 'Segoe UI', Roboto, sans-serif;
   --v-letra-titulos: 'Bricolage Grotesque', var(--v-letra);
 
-  --v-radio: 18px;
+  --v-radio: 16px;
+  --v-radio-boton: 10px;
   --v-margen: 20px;
   --v-alto-barra: 64px;
   --v-curva: cubic-bezier(0.22, 1, 0.36, 1);
