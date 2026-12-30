@@ -1,0 +1,392 @@
+/* --- Barra del pedido --- */
+.v-barra-pedido {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px max(14px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  animation: subir 0.45s var(--v-curva);
+}
+
+.v-app .v-barra-pedido__boton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 460px;
+  min-height: 64px;
+  padding: 10px 24px 10px 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--v-tinta);
+  color: #fff;
+  box-shadow: 0 10px 30px rgb(14 17 26 / 0.28);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  pointer-events: auto;
+}
+
+.v-app .v-barra-pedido__boton:focus-visible {
+  outline-offset: 3px;
+}
+
+.v-barra-pedido__cantidad {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--v-marca);
+  color: var(--v-sobre-marca);
+  font-weight: 700;
+  animation: salto 0.35s var(--v-curva);
+}
+
+.v-barra-pedido__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.v-barra-pedido__textos small {
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.8125rem;
+}
+
+.v-barra-pedido__boton strong {
+  font-weight: 600;
+}
+
+.v-barra-pedido__avance {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--v-marca-clara);
+  transform: scaleX(var(--avance));
+  transform-origin: left;
+  transition: transform 0.5s var(--v-curva);
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* --- Pedido --- */
+.v-avance {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 12px;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: var(--v-radio);
+  background: var(--v-marca-suave);
+  font-size: 0.9375rem;
+}
+
+.v-avance svg {
+  color: var(--v-marca);
+}
+
+.v-avance__pista {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--v-marca) 18%, var(--v-fondo));
+}
+
+.v-avance__pista::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--v-marca);
+  transform: scaleX(var(--avance));
+  transform-origin: left;
+  transition: transform 0.5s var(--v-curva);
+}
+
+.v-linea {
+  display: flex;
+  gap: 14px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--v-linea);
+}
+
+.v-linea__foto {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  font-size: 1.5rem;
+}
+
+.v-linea__textos {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+
+.v-linea strong {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.v-linea__textos small {
+  color: var(--v-tinta-2);
+  font-size: 0.875rem;
+}
+
+.v-app .v-linea .v-enlace {
+  font-size: 0.875rem;
+}
+
+.v-linea__cantidad {
+  display: grid;
+  align-content: space-between;
+  justify-items: end;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.v-linea__cantidad .v-contador > button {
+  width: 40px;
+  height: 40px;
+}
+
+.v-sugeridos {
+  padding-top: 24px;
+}
+
+.v-sugeridos h3 {
+  margin-bottom: 12px;
+  font-size: 1.0625rem;
+}
+
+.v-sugeridos__fila {
+  display: grid;
+  grid-auto-columns: 124px;
+  grid-auto-flow: column;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--v-margen));
+  padding-inline: var(--v-margen);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.v-sugerido {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v-app .v-sugerido__abrir {
+  display: grid;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.v-app .v-sugerido__agregar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 0 12px 0 14px;
+  border-radius: 999px;
+  background: var(--v-superficie);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .v-app .v-sugerido__agregar:hover {
+    background: var(--v-marca-suave);
+    color: var(--v-marca);
+  }
+}
+
+/* --- Datos de entrega --- */
+.v-datos {
+  display: grid;
+  gap: 18px;
+}
+
+.v-campo {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.v-app .v-campo input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--v-tinta-2) 55%, var(--v-fondo));
+  border-radius: 14px;
+  background: var(--v-fondo);
+  font-weight: 400;
+}
+
+.v-app .v-campo input:focus {
+  border-color: var(--v-marca);
+  outline: 1px solid var(--v-marca);
+}
+
+.v-app .v-campo--error input {
+  border-color: var(--v-error);
+}
+
+.v-campo small {
+  color: var(--v-error);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.v-pagos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px !important;
+}
+
+.v-app .v-pagos legend {
+  padding: 0 0 8px;
+  font-weight: 600;
+}
+
+.v-pago {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--v-superficie);
+  cursor: pointer;
+}
+
+.v-pago:only-of-type {
+  grid-column: 1 / -1;
+}
+
+.v-pago:has(:checked) {
+  background: var(--v-marca-suave);
+}
+
+.v-pago strong {
+  display: block;
+  font-weight: 600;
+}
+
+.v-pago small {
+  color: var(--v-tinta-2);
+  font-size: 0.875rem;
+}
+
+.v-transferencia {
+  display: grid;
+  gap: 14px;
+}
+
+.v-segmentos {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--v-superficie);
+}
+
+.v-app .v-segmentos button {
+  flex: 1;
+  min-height: 40px;
+  border-radius: 999px;
+  color: var(--v-tinta-2);
+  font-weight: 600;
+}
+
+.v-app .v-segmentos button[aria-pressed='true'] {
+  background: var(--v-fondo);
+  color: var(--v-tinta);
+}
+
+.v-app .v-copiable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--v-superficie);
+  text-align: left;
+}
+
+.v-copiable > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+
+.v-copiable small {
+  color: var(--v-tinta-2);
+  font-size: 0.875rem;
+}
+
+.v-copiable strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.v-copiable__accion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--v-marca);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.v-qr {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.v-qr img {
+  width: min(220px, 70%);
+}
+
+.v-datos__nota {
+  font-size: 0.875rem;
+}
+
+/* --- Pedido registrado --- */
+.v-enviado {
+  padding-top: 88px;
+}
+
+.v-enviado h2 {
+  max-width: 16ch;
+  font-size: 2rem;
+}
+
+.v-enviado__marca {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--v-marca);
+  color: var(--v-sobre-marca);
+}
