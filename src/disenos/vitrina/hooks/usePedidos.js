@@ -6,9 +6,10 @@ import { negocioConfig } from '../config/negocio.config'
 // admin (listar/actualizar estado, requiere sesión — reforzado por RLS). La suscripción
 // en tiempo real es para que dueño/empleado vean un pedido nuevo sin recargar la
 // pantalla, en línea con el requisito de "máxima usabilidad" del brief.
-export function usePedidos({ tiempoReal = false } = {}) {
+// `cargar: false`: solo para crear pedidos (el menú), sin pedir la lista.
+export function usePedidos({ tiempoReal = false, cargar = true } = {}) {
   const [pedidos, setPedidos] = useState([])
-  const [cargando, setCargando] = useState(true)
+  const [cargando, setCargando] = useState(cargar)
   const [error, setError] = useState(null)
 
   const recargar = useCallback(async () => {
@@ -31,8 +32,8 @@ export function usePedidos({ tiempoReal = false } = {}) {
   }, [])
 
   useEffect(() => {
-    recargar()
-  }, [recargar])
+    if (cargar) recargar()
+  }, [cargar, recargar])
 
   useEffect(() => {
     if (!tiempoReal) return undefined
