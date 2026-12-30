@@ -1,0 +1,359 @@
+/* --- Base: página, textos y piezas comunes --- */
+body:not(.admin) {
+  margin: 0;
+  background: var(--b-fondo);
+}
+
+/* La página no se mueve detrás de una hoja abierta. */
+html:has(.b-hoja[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.b-app {
+  min-height: 100svh;
+  background: var(--b-fondo);
+  color: var(--b-tinta);
+  color-scheme: light;
+  font: 400 16px/1.4 var(--b-letra);
+  -webkit-font-smoothing: antialiased;
+}
+
+.b-tablero {
+  color-scheme: dark;
+}
+
+/* Deja libre el espacio del dock, que siempre está. */
+.b-app--menu {
+  padding-bottom: calc(var(--b-alto-dock) + env(safe-area-inset-bottom));
+}
+
+.b-app *,
+.b-app *::before,
+.b-app *::after {
+  box-sizing: border-box;
+}
+
+.b-app :is(h1, h2, h3, p, ul, fieldset, figure) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.b-app ul {
+  list-style: none;
+}
+
+.b-app :is(h1, h2, h3) {
+  font-family: var(--b-letra-titulos);
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  line-height: 0.98;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.b-app :is(button, input) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.b-app button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.b-app :focus-visible {
+  outline: 3px solid var(--b-realce);
+  outline-offset: 2px;
+}
+
+.b-app img {
+  display: block;
+  max-width: 100%;
+}
+
+.b-ancho {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--b-margen);
+}
+
+.b-suave {
+  color: var(--b-tinta-2);
+}
+
+.b-app .b-error {
+  color: var(--b-error);
+}
+
+.b-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botón principal. Con dos textos (acción y total) quedan en los extremos. */
+.b-app .b-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 20px;
+  border-radius: var(--b-radio-boton);
+  background: var(--b-marca);
+  color: var(--b-sobre-marca);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    transform 0.2s var(--b-curva);
+}
+
+.b-app .b-boton:active {
+  transform: scale(0.98);
+}
+
+.b-app .b-boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.b-app .b-boton > span:last-child {
+  margin-left: auto;
+}
+
+.b-app .b-boton--suave {
+  background: var(--b-superficie);
+  color: var(--b-tinta);
+}
+
+.b-app .b-boton--pendiente {
+  background: var(--b-tinta);
+  color: var(--b-fondo);
+}
+
+.b-app .b-boton-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--b-radio-boton);
+  color: inherit;
+}
+
+.b-app .b-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--b-realce);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .b-app .b-boton:not(:disabled, .b-boton--suave, .b-boton--pendiente):hover {
+    background: color-mix(in srgb, var(--b-marca) 86%, #000);
+  }
+
+  .b-app .b-enlace:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* El precio es lo segundo que se lee de un producto: grande y en la letra de los títulos. */
+.b-precio {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 7px;
+  font: 800 1.625rem/1 var(--b-letra-titulos);
+}
+
+.b-precio__desde {
+  color: var(--b-tinta-2);
+  font: 400 0.875rem/1 var(--b-letra);
+}
+
+.b-precio__oferta {
+  color: var(--b-realce);
+}
+
+.b-precio s {
+  color: var(--b-tinta-2);
+  font: 400 0.9375rem/1 var(--b-letra);
+}
+
+.b-foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--b-superficie);
+  color: var(--b-sobre-acento);
+  font: 800 3rem/1 var(--b-letra-titulos);
+}
+
+.b-foto--vacia {
+  background: var(--b-acento);
+}
+
+.b-foto__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--b-curva);
+}
+
+.b-foto__imagen--lista {
+  opacity: 1;
+}
+
+.b-contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  border-radius: var(--b-radio-boton);
+  background: var(--b-superficie);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.b-contador > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--b-radio-boton);
+}
+
+.b-contador > button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.b-contador > span {
+  min-width: 20px;
+  text-align: center;
+}
+
+.b-app .b-buscador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding-left: 14px;
+  border-radius: var(--b-radio-boton);
+  background: var(--b-fondo);
+  color: var(--b-tinta-2);
+}
+
+.b-app .b-buscador input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--b-tinta);
+}
+
+.b-buscador:focus-within {
+  outline: 3px solid var(--b-acento);
+}
+
+.b-buscador input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.b-buscador input::placeholder {
+  color: var(--b-tinta-2);
+  opacity: 1;
+}
+
+/* Pantallas sin nada que mostrar: qué pasó y qué hacer. */
+.b-vacio {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 40px 0;
+}
+
+.b-app .b-vacio :is(h2, h3) {
+  font-size: 2.25rem;
+}
+
+.b-vacio p {
+  max-width: 44ch;
+  color: var(--b-tinta-2);
+}
+
+.b-vacio .b-boton {
+  margin-top: 10px;
+}
+
+.b-hueso {
+  display: block;
+  border-radius: var(--b-radio);
+  background: var(--b-superficie);
+  animation: latido 1.2s ease-in-out infinite alternate;
+}
+
+.b-hueso--titulo {
+  width: 180px;
+  height: 36px;
+  margin-bottom: 20px;
+}
+
+.b-hueso--tarjeta {
+  aspect-ratio: 0.7;
+}
+
+@keyframes latido {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@keyframes salto {
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --b-margen: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-app *,
+  .b-app *::before,
+  .b-app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
