@@ -22,14 +22,15 @@ Guarda el `id` que devuelve. Es el `negocio_id`.
 |---|---|---|---|
 | Clásico | El de ZÉRO y PAR CHAOS | `/zero` | `src/plantilla-negocio` |
 | Vitrina | Claro, con fotos grandes y una página para cada categoría | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
+| Brasa | Comidas rápidas: color, precios grandes y herramientas para vender más por pedido. Carta oscura, como un tablero | `/diseno-brasa` y `/diseno-brasa/carta-fisica` | `src/disenos/brasa` |
 
-El panel es igual en los dos.
+El panel es igual en todos.
 
 ```powershell
 Copy-Item -Recurse src/disenos/vitrina src/negocios/copo
 ```
 
-Para el Clásico, cambia `src/disenos/vitrina` por `src/plantilla-negocio`.
+Para el Clásico, cambia `src/disenos/vitrina` por `src/plantilla-negocio`; para Brasa, por `src/disenos/brasa`.
 
 ## 3. Agregarlo al registro
 
@@ -49,7 +50,7 @@ No hay que tocar el enrutador, Vite ni `vercel.json`.
 
 Todo dentro de `src/negocios/copo/`:
 
-1. **`config/negocio.config.js`:** cambia `SLUG` a `'copo'`, la frase (`lema`) y `whatsappContacto`. En Vitrina `whatsappContacto` viene vacío: sin él, los pedidos no llegan al negocio.
+1. **`config/negocio.config.js`:** cambia `SLUG` a `'copo'`, la frase (`lema`) y `whatsappContacto`. En Vitrina y Brasa `whatsappContacto` viene vacío: sin él, los pedidos no llegan al negocio.
 2. **`publico/`:** reemplaza estas imágenes con el mismo nombre y tamaño.
 
    | Archivo | Tamaño |
@@ -63,10 +64,17 @@ Todo dentro de `src/negocios/copo/`:
 3. **Colores:**
    - Clásico: `--marca-*` al inicio de `index.css`. Los del panel están en `body.admin`.
    - Vitrina: `--v-marca` al inicio de `carta.css`; los tonos claros salen solos. Los del panel están al inicio de `panel.css`.
+   - Brasa: `--b-marca` y `--b-acento` al inicio de `carta.css`.
 4. **`html/sitio.html` y `html/admin.html`:** ajusta la descripción y los colores de la pantalla de carga. `%SLUG%` y `%NOMBRE%` se llenan solos.
 5. **`publico/*.webmanifest`:** ajusta los colores de la app instalable.
 
 Desde aquí, el diseño puede cambiar por completo sin afectar a nadie.
+
+En Brasa, además, conviene explicarle al dueño qué mueve la portada:
+
+- La categoría que se llame **Combos** (o tenga ese ícono) sale primero.
+- El producto **destacado** con la etiqueta **Más pedido** y con foto abre el menú.
+- Las categorías con nombres como Papas, Bebidas o Postres son las que se ofrecen como acompañantes.
 
 ## 5. Probarlo
 
