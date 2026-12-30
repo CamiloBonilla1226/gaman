@@ -4,10 +4,8 @@ export function precioMinimo(variantes) {
   return Math.min(...variantes.map((v) => v.precio))
 }
 
-// A partir del embed liviano `variantes_producto(precio, disponible)` que trae
-// useProductos.js, obtiene solo las variantes disponibles de un producto — se usa tanto
-// para decidir si mostrar "Desde $X" en la tarjeta como para forzar el modal de selección
-// obligatoria (ver ProductoCard.jsx/Carta.jsx).
+// Variantes disponibles de un producto, en el orden que puso el dueño (useProductos.js las trae
+// con cada producto). Con alguna, la tarjeta dice "Desde $X" y hay que elegir antes de agregar.
 export function variantesDisponibles(producto) {
-  return (producto.variantes_producto ?? []).filter((v) => v.disponible)
+  return (producto.variantes_producto ?? []).filter((v) => v.disponible).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))
 }
