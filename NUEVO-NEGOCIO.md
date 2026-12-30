@@ -16,11 +16,20 @@ returning id;
 
 Guarda el `id` que devuelve. Es el `negocio_id`.
 
-## 2. Copiar la plantilla
+## 2. Elegir el diseño y copiarlo
+
+| Diseño | Cómo es | Muestra | Carpeta |
+|---|---|---|---|
+| Clásico | El de ZÉRO y PAR CHAOS | `/zero` | `src/plantilla-negocio` |
+| Vitrina | Claro, fotos grandes y todo el menú en una sola página | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
+
+El panel es igual en los dos.
 
 ```powershell
-Copy-Item -Recurse src/plantilla-negocio src/negocios/copo
+Copy-Item -Recurse src/disenos/vitrina src/negocios/copo
 ```
+
+Para el Clásico, cambia `src/disenos/vitrina` por `src/plantilla-negocio`.
 
 ## 3. Agregarlo al registro
 
@@ -40,7 +49,7 @@ No hay que tocar el enrutador, Vite ni `vercel.json`.
 
 Todo dentro de `src/negocios/copo/`:
 
-1. **`config/negocio.config.js`:** cambia `SLUG` a `'copo'`, la frase (`lema`) y `whatsappContacto`.
+1. **`config/negocio.config.js`:** cambia `SLUG` a `'copo'`, la frase (`lema`) y `whatsappContacto`. En Vitrina `whatsappContacto` viene vacío: sin él, los pedidos no llegan al negocio.
 2. **`publico/`:** reemplaza estas imágenes con el mismo nombre y tamaño.
 
    | Archivo | Tamaño |
@@ -51,7 +60,9 @@ Todo dentro de `src/negocios/copo/`:
    | `apple-touch-icon.png` | 180 px |
    | `favicon-32.png` | 32 px |
 
-3. **`index.css`:** cambia los colores `--marca-*` al inicio del archivo. Los del panel están en `body.admin`.
+3. **Colores:**
+   - Clásico: `--marca-*` al inicio de `index.css`. Los del panel están en `body.admin`.
+   - Vitrina: `--v-marca` al inicio de `carta.css`; los tonos claros salen solos. Los del panel están al inicio de `panel.css`.
 4. **`html/sitio.html` y `html/admin.html`:** ajusta la descripción y los colores de la pantalla de carga. `%SLUG%` y `%NOMBRE%` se llenan solos.
 5. **`publico/*.webmanifest`:** ajusta los colores de la app instalable.
 
