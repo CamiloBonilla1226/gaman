@@ -106,7 +106,7 @@ html:has(.v-hoja[open]) {
   gap: 10px;
   min-height: 52px;
   padding: 0 24px;
-  border-radius: 999px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-marca);
   color: var(--v-sobre-marca);
   font-weight: 600;
@@ -142,7 +142,8 @@ html:has(.v-hoja[open]) {
   flex: none;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--v-radio-boton);
+  color: inherit;
 }
 
 .v-app .v-enlace {
@@ -231,7 +232,7 @@ html:has(.v-hoja[open]) {
   display: inline-flex;
   align-items: center;
   flex: none;
-  border-radius: 999px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-superficie);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -242,7 +243,7 @@ html:has(.v-hoja[open]) {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--v-radio-boton);
 }
 
 .v-contador > button:disabled {
@@ -262,7 +263,7 @@ html:has(.v-hoja[open]) {
   width: 100%;
   height: 48px;
   padding-left: 16px;
-  border-radius: 999px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-superficie);
   color: var(--v-tinta-2);
 }
