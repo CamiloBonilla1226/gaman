@@ -9,6 +9,10 @@
   ],
   "headers": [
     {
+      "source": "/:slug(diseno-[^/]+)/:ruta*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/maestro/:ruta*",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
