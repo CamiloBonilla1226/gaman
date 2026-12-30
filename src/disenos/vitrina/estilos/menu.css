@@ -67,7 +67,7 @@
   width: 100%;
   padding: 12px 20px 12px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-marca-suave);
   color: var(--v-tinta);
   font: inherit;
@@ -85,7 +85,7 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--v-radio-boton);
   background: var(--v-marca);
   color: var(--v-sobre-marca);
 }
@@ -179,7 +179,7 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--v-radio-boton);
   background: var(--v-fondo);
   color: var(--v-tinta);
   font-weight: 700;
@@ -206,7 +206,7 @@
 .v-etiqueta {
   justify-self: start;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--v-tinta);
   color: var(--v-fondo);
   font-size: 0.8125rem;
@@ -249,9 +249,9 @@
   }
 }
 
-/* --- Destacados y accesos --- */
+/* --- Destacados --- */
 .v-destacados h2,
-.v-seccion h2 {
+.v-inicio__categorias h2 {
   margin-bottom: 16px;
   font-size: 1.75rem;
 }
@@ -279,45 +279,120 @@
   aspect-ratio: 4 / 3;
 }
 
-.v-accesos {
+/* --- Categorías --- */
+.v-inicio {
+  min-height: 60svh;
+  padding-bottom: 72px;
+}
+
+.v-inicio__categorias {
+  padding-top: 44px;
+}
+
+/* Las que el dueño ancló: foto grande y el ícono montado en la esquina. */
+.v-categorias {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 24px 14px;
+}
+
+.v-app .v-categoria {
+  position: relative;
+  display: grid;
   gap: 10px;
-  margin-top: 32px;
+  color: inherit;
+  text-decoration: none;
 }
 
-.v-app .v-acceso {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 64px;
-  padding: 10px 16px;
-  border-radius: var(--v-radio);
-  background: var(--v-superficie);
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: left;
-  transition: background 0.2s;
+.v-categoria .v-foto {
+  aspect-ratio: 1;
 }
 
-.v-acceso svg {
-  flex: none;
+.v-categoria__icono {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--v-radio-boton);
+  background: var(--v-fondo);
   color: var(--v-marca);
 }
 
+.v-categoria__textos {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.v-categoria__textos strong {
+  font: 700 1.1875rem/1.2 var(--v-letra-titulos);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.v-categoria__textos small {
+  margin-top: 2px;
+  color: var(--v-tinta-2);
+  font-size: 0.875rem;
+}
+
+.v-categorias + .v-categorias-lista {
+  margin-top: 20px;
+}
+
+.v-app .v-categoria-fila {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--v-linea);
+  color: inherit;
+  text-decoration: none;
+}
+
+.v-categoria-fila .v-foto {
+  flex: none;
+  width: 68px;
+  border-radius: 12px;
+  font-size: 1.5rem;
+}
+
+.v-categoria-fila .v-categoria__textos {
+  flex: 1;
+}
+
+.v-categoria-fila > svg,
+.v-siguiente > svg {
+  flex: none;
+  color: var(--v-tinta-2);
+  transition: transform 0.25s var(--v-curva);
+}
+
+:is(.v-categoria, .v-categoria-fila, .v-siguiente):active .v-foto {
+  opacity: 0.85;
+}
+
 @media (hover: hover) {
-  .v-app .v-acceso:hover {
-    background: var(--v-marca-suave);
+  :is(.v-categoria, .v-categoria-fila, .v-siguiente):hover .v-foto__imagen {
+    transform: scale(1.04);
+  }
+
+  :is(.v-categoria-fila, .v-siguiente):hover > svg {
+    color: var(--v-marca);
+    transform: translateX(4px);
   }
 }
 
-/* --- Barra de secciones --- */
+/* --- Barra de las páginas internas --- */
 .v-barra {
   position: sticky;
   top: 0;
   z-index: 5;
-  margin-top: 28px;
   background: var(--v-fondo);
+  border-bottom: 1px solid var(--v-linea);
 }
 
 .v-barra__contenido {
@@ -327,8 +402,16 @@
   height: var(--v-alto-barra);
 }
 
-.v-app .v-barra__lupa {
+.v-app .v-barra__volver {
   margin-left: -12px;
+}
+
+.v-app :is(.v-barra__buscar, .v-encabezado__buscar) {
+  margin-right: -12px;
+}
+
+.v-app .v-encabezado__buscar {
+  margin-left: auto;
 }
 
 .v-pestanas {
@@ -336,22 +419,23 @@
   display: flex;
   flex: 1;
   gap: 4px;
-  margin-right: calc(-1 * var(--v-margen));
-  padding-right: var(--v-margen);
+  padding-inline: 12px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  mask-image: linear-gradient(to right, transparent, #000 12px);
-  padding-left: 12px;
+  mask-image: linear-gradient(to right, transparent, #000 12px calc(100% - 12px), transparent);
 }
 
 .v-app .v-pestana {
+  display: flex;
+  align-items: center;
   flex: none;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--v-radio-boton);
   color: var(--v-tinta-2);
   font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
   transition:
     background 0.2s,
@@ -373,31 +457,87 @@
   }
 }
 
-/* --- Secciones del menú --- */
-.v-menu {
-  min-height: calc(100svh - var(--v-alto-barra));
-  scroll-margin-top: var(--v-alto-barra);
-  padding-bottom: 72px;
+/* --- Página de una categoría --- */
+/* Ocupa toda la pantalla para que el gesto de deslizar funcione también en el espacio vacío. */
+.v-pagina-categoria {
+  min-height: 100svh;
 }
 
-.v-seccion {
-  padding-top: 24px;
-  scroll-margin-top: calc(var(--v-alto-barra) - 8px);
+.v-pagina {
+  padding-block: 28px 72px;
+  animation: entrar 0.35s var(--v-curva);
 }
 
-.v-seccion + .v-seccion {
-  padding-top: 52px;
-  scroll-margin-top: calc(var(--v-alto-barra) - 32px);
+.v-app--con-pedido .v-pagina {
+  padding-bottom: 128px;
+}
+
+.v-pagina__titulo {
+  margin-bottom: 24px;
+}
+
+.v-app .v-pagina__titulo h1 {
+  font-size: clamp(2.25rem, 10vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.v-pagina__titulo p {
+  margin-top: 6px !important;
+}
+
+.v-resultados {
+  display: grid;
+  gap: 40px;
+}
+
+.v-app .v-siguiente {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  padding: 12px 18px 12px 12px;
+  border-radius: var(--v-radio);
+  background: var(--v-superficie);
+  color: inherit;
+  text-decoration: none;
+}
+
+.v-siguiente .v-foto {
+  flex: none;
+  width: 64px;
+  border-radius: 10px;
+  font-size: 1.5rem;
+}
+
+.v-siguiente__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.v-siguiente small {
+  color: var(--v-tinta-2);
+  font-size: 0.875rem;
+}
+
+.v-siguiente strong {
+  font: 700 1.25rem/1.2 var(--v-letra-titulos);
+  letter-spacing: -0.015em;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
 .v-cuadricula {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px 14px;
-}
-
-.v-filas {
-  margin-top: -14px;
 }
 
 /* --- Pie --- */
@@ -466,10 +606,25 @@
     gap: 36px 20px;
   }
 
-  .v-accesos {
+  .v-categorias {
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
     grid-template-columns: none;
+    column-gap: 20px;
+  }
+
+  .v-categoria .v-foto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .v-categorias-lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+
+  .v-siguiente {
+    max-width: 460px;
   }
 
   .v-filas {
@@ -510,7 +665,7 @@
   }
 
   .v-destacados h2,
-  .v-seccion h2 {
+  .v-inicio__categorias h2 {
     font-size: 2.125rem;
   }
 

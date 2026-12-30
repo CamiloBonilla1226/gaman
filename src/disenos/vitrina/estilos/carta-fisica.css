@@ -1,27 +1,35 @@
 /* --- Carta del local --- */
-.v-carta {
-  padding-bottom: 120px;
+.v-carta-inicio {
+  padding-bottom: 72px;
 }
 
-.v-carta__lateral .v-indice {
-  display: none;
+.v-carta-portada {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding-block: 40px 28px;
 }
 
-.v-carta__contenido {
-  min-width: 0;
+.v-carta-portada img {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-.v-carta-seccion {
-  padding-top: 44px;
-  scroll-margin-top: -12px;
-}
-
-.v-carta-seccion h2 {
-  margin-bottom: 20px;
-  font-size: clamp(2.25rem, 10vw, 3.25rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
+.v-app .v-carta-portada h1 {
+  font-size: clamp(2.75rem, 13vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
   overflow-wrap: anywhere;
+}
+
+/* Parece el buscador, pero es un enlace a su página. */
+.v-app .v-carta-inicio .v-buscador {
+  max-width: 460px;
+  margin-bottom: 20px;
+  text-decoration: none;
 }
 
 .v-carta-lista {
@@ -43,7 +51,7 @@
   flex: none;
   width: 92px;
   height: 92px;
-  border-radius: 14px;
+  border-radius: var(--v-radio-boton);
 }
 
 .v-carta-fila__textos {
@@ -127,50 +135,6 @@
   border-bottom: 0;
 }
 
-/* --- Índice --- */
-.v-app .v-indice button {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  padding: 11px 0;
-  font: 700 1.5rem/1.15 var(--v-letra-titulos);
-  letter-spacing: -0.02em;
-  text-align: left;
-}
-
-.v-indice small {
-  color: var(--v-tinta-2);
-  font: 400 1rem/1 var(--v-letra);
-  font-variant-numeric: tabular-nums;
-}
-
-.v-app .v-indice [aria-current] {
-  color: var(--v-marca);
-}
-
-.v-app .v-boton-indice {
-  position: fixed;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  left: 50%;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: calc(100vw - 32px);
-  min-height: 54px;
-  padding: 0 24px 0 18px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: var(--v-tinta);
-  color: #fff;
-  box-shadow: 0 10px 30px rgb(14 17 26 / 0.28);
-  font-weight: 600;
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
-
 @media (min-width: 768px) {
   .v-carta-lista {
     grid-template-columns: 1fr 1fr;
@@ -188,41 +152,5 @@
   .v-carta-precios--adiciones {
     grid-template-columns: 1fr 1fr;
     column-gap: 40px;
-  }
-}
-
-/* En computador el índice queda a la vista y el botón flotante sobra. */
-@media (min-width: 1024px) {
-  .v-carta {
-    padding-bottom: 96px;
-  }
-
-  .v-carta__columnas {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 72px;
-  }
-
-  .v-carta__lateral {
-    position: sticky;
-    top: 0;
-    align-self: start;
-    max-height: 100dvh;
-    padding-block: 16px 32px;
-    overflow-y: auto;
-  }
-
-  .v-carta__lateral .v-indice {
-    display: block;
-    margin-top: 24px;
-  }
-
-  .v-app .v-carta__lateral .v-indice button {
-    padding-block: 8px;
-    font-size: 1.1875rem;
-  }
-
-  .v-app .v-boton-indice {
-    display: none;
   }
 }
