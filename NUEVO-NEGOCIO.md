@@ -21,7 +21,7 @@ Guarda el `id` que devuelve. Es el `negocio_id`.
 | Diseño | Cómo es | Muestra | Carpeta |
 |---|---|---|---|
 | Clásico | El de ZÉRO y PAR CHAOS | `/zero` | `src/plantilla-negocio` |
-| Vitrina | Claro, fotos grandes y todo el menú en una sola página | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
+| Vitrina | Claro, con fotos grandes y una página para cada categoría | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
 
 El panel es igual en los dos.
 
