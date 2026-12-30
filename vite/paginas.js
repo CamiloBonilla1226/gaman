@@ -12,10 +12,12 @@ const TIPOS = {
   '.ico': 'image/x-icon',
   '.txt': 'text/plain',
 }
-// En estos archivos de publico/ se reemplazan %SLUG% y %NOMBRE%, igual que en los HTML.
+// En estos archivos de publico/ se reemplazan %SLUG%, %NOMBRE% y %CARPETA% (la carpeta de la
+// sección, ej. src/negocios/zero), igual que en los HTML.
 const CON_SLUG = new Set(['.webmanifest', '.js'])
 
-const conSlug = (texto, { slug, nombre }) => texto.replaceAll('%SLUG%', slug).replaceAll('%NOMBRE%', nombre)
+const conSlug = (texto, { slug, nombre, carpeta }) =>
+  texto.replaceAll('%SLUG%', slug).replaceAll('%NOMBRE%', nombre).replaceAll('%CARPETA%', carpeta)
 
 function leerHtml({ origen, seccion }) {
   // data-seccion activa los estilos de la sección (ver vite/estilosAislados.js).
