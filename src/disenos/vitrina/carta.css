@@ -1,0 +1,30 @@
+/* Diseño Vitrina: menú digital y carta del local.
+
+   Fondo claro, fotos grandes y un solo color de marca. Todo lo que se toca es redondo; las fotos
+   llevan esquinas suaves; no hay recuadros ni sombras alrededor de los productos: los separa el
+   espacio. Todas las clases empiezan por "v-", para no cruzarse con las del panel (panel.css).
+
+   Los colores y las letras de cada negocio se cambian aquí. Con cambiar --v-marca basta: sus
+   tonos suaves se calculan solos. */
+:root {
+  --v-marca: #2440d6;
+  --v-sobre-marca: #ffffff;
+  --v-fondo: #ffffff;
+  --v-superficie: #f2f4f8;
+  --v-tinta: #12151c;
+  --v-tinta-2: #596071;
+  --v-linea: #e2e5ec;
+  --v-exito: #17714a;
+  --v-error: #b3261e;
+
+  --v-marca-suave: color-mix(in srgb, var(--v-marca) 8%, var(--v-fondo));
+  --v-marca-clara: color-mix(in srgb, var(--v-marca) 45%, #ffffff);
+
+  --v-letra: 'Figtree', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --v-letra-titulos: 'Bricolage Grotesque', var(--v-letra);
+
+  --v-radio: 18px;
+  --v-margen: 20px;
+  --v-alto-barra: 64px;
+  --v-curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
