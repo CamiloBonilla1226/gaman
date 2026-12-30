@@ -25,6 +25,9 @@ export function textoDomicilioGratis(monto) {
   return { titulo: 'Domicilio gratis', subtitulo: largo.length <= SUBTITULO_MAX ? largo : `Desde ${precio}` }
 }
 
+// "$2.200", sin el espacio del formato colombiano, igual que los precios del menú.
+const enPesos = (valor) => formatoPrecio.format(valor).replace(/\s/g, '')
+
 // Monto mínimo de la oferta de domicilio gratis si es la oferta activa (si no, null). Lo usan la
 // tarjeta y los pasos de Inicio para mostrar siempre el valor configurado en /admin/ofertas.
 export function montoDomicilioGratis(oferta) {
@@ -41,7 +44,9 @@ const COMPORTAMIENTOS = {
       completado,
       mensaje: completado
         ? '¡Tu pedido tiene domicilio gratis!'
-        : `Te faltan ${formatoPrecio.format(meta - total)} para el domicilio gratis`,
+        : `Te faltan ${enPesos(meta - total)} para el domicilio gratis`,
+      // Para la barra del pedido, donde solo cabe una línea.
+      mensajeCorto: completado ? 'Domicilio gratis' : `Faltan ${enPesos(meta - total)} para envío gratis`,
       lineaWhatsapp: completado
         ? `Oferta aplicada: Domicilio gratis (compras desde ${formatoPrecio.format(meta)})`
         : null,
