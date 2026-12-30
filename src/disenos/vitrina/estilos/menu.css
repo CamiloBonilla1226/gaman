@@ -1,0 +1,521 @@
+/* --- Encabezado y portada --- */
+.v-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 16px;
+}
+
+.v-encabezado__logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.v-encabezado__textos {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.v-encabezado__nombre {
+  font-weight: 700;
+}
+
+.v-encabezado__textos > :not(.v-encabezado__nombre) {
+  font-size: 0.875rem;
+}
+
+.v-estado {
+  color: var(--v-tinta-2);
+}
+
+.v-estado strong {
+  font-weight: 600;
+}
+
+.v-estado--abierto strong {
+  color: var(--v-exito);
+}
+
+.v-estado--cerrado strong {
+  color: var(--v-error);
+}
+
+.v-portada {
+  display: grid;
+  gap: 24px;
+  padding-block: 20px 36px;
+}
+
+.v-portada h1 {
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 11vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+/* También es la vista previa del panel: por eso no depende de .v-app. */
+.v-oferta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 20px 12px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--v-marca-suave);
+  color: var(--v-tinta);
+  font: inherit;
+  text-align: left;
+}
+
+.v-app .v-oferta {
+  padding: 12px 20px 12px 12px;
+  background: var(--v-marca-suave);
+}
+
+.v-oferta__icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--v-marca);
+  color: var(--v-sobre-marca);
+}
+
+.v-oferta__texto {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.v-oferta__texto strong {
+  font-weight: 600;
+}
+
+.v-oferta__texto span {
+  color: var(--v-tinta-2);
+  font-size: 0.875rem;
+}
+
+/* --- Producto --- */
+.v-producto {
+  position: relative;
+}
+
+.v-producto--tarjeta {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.v-producto__foto,
+.v-producto--tarjeta .v-agregar {
+  grid-area: 1 / 1;
+}
+
+.v-producto__foto {
+  position: relative;
+}
+
+.v-producto--tarjeta .v-agregar {
+  align-self: end;
+  justify-self: end;
+  margin: 8px;
+}
+
+.v-producto__textos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.v-producto__textos p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--v-tinta-2);
+  font-size: 0.875rem;
+}
+
+.v-producto__textos .v-precio {
+  margin-top: 4px;
+}
+
+.v-app .v-producto__abrir {
+  font-weight: inherit;
+  text-align: left;
+}
+
+/* El nombre es el botón, pero se puede tocar en toda la tarjeta. */
+.v-producto__abrir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--v-radio);
+}
+
+.v-app .v-producto__abrir:focus-visible {
+  outline: 0;
+}
+
+.v-producto__abrir:focus-visible::after {
+  outline: 2px solid var(--v-marca);
+  outline-offset: 4px;
+}
+
+.v-app .v-agregar {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--v-fondo);
+  color: var(--v-tinta);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s var(--v-curva);
+}
+
+.v-app .v-agregar:active {
+  transform: scale(0.9);
+}
+
+.v-app .v-agregar--con {
+  background: var(--v-marca);
+  color: var(--v-sobre-marca);
+}
+
+.v-agregar > span {
+  animation: salto 0.35s var(--v-curva);
+}
+
+.v-etiqueta {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--v-tinta);
+  color: var(--v-fondo);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.v-etiqueta--oferta {
+  background: var(--v-marca);
+  color: var(--v-sobre-marca);
+}
+
+.v-producto__foto .v-etiqueta {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+.v-producto--fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--v-linea);
+}
+
+.v-app .v-producto--fila .v-agregar:not(.v-agregar--con) {
+  background: var(--v-superficie);
+}
+
+@media (hover: hover) {
+  .v-producto:hover .v-foto__imagen {
+    transform: scale(1.04);
+  }
+
+  .v-app .v-agregar:hover {
+    background: var(--v-marca);
+    color: var(--v-sobre-marca);
+  }
+}
+
+/* --- Destacados y accesos --- */
+.v-destacados h2,
+.v-seccion h2 {
+  margin-bottom: 16px;
+  font-size: 1.75rem;
+}
+
+/* La fila sale hasta el borde de la pantalla para que se note que sigue. */
+.v-destacados__fila {
+  display: grid;
+  grid-auto-columns: min(66vw, 280px);
+  grid-auto-flow: column;
+  gap: 14px;
+  margin-inline: calc(-1 * var(--v-margen));
+  padding-inline: var(--v-margen);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--v-margen);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.v-destacados__fila > * {
+  scroll-snap-align: start;
+}
+
+.v-destacados__fila .v-foto {
+  aspect-ratio: 4 / 3;
+}
+
+.v-accesos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.v-app .v-acceso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 16px;
+  border-radius: var(--v-radio);
+  background: var(--v-superficie);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.v-acceso svg {
+  flex: none;
+  color: var(--v-marca);
+}
+
+@media (hover: hover) {
+  .v-app .v-acceso:hover {
+    background: var(--v-marca-suave);
+  }
+}
+
+/* --- Barra de secciones --- */
+.v-barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-top: 28px;
+  background: var(--v-fondo);
+}
+
+.v-barra__contenido {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--v-alto-barra);
+}
+
+.v-app .v-barra__lupa {
+  margin-left: -12px;
+}
+
+.v-pestanas {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  margin-right: calc(-1 * var(--v-margen));
+  padding-right: var(--v-margen);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 12px);
+  padding-left: 12px;
+}
+
+.v-app .v-pestana {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--v-tinta-2);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.v-app .v-pestana:focus-visible {
+  outline-offset: -2px;
+}
+
+.v-app .v-pestana[aria-current] {
+  background: var(--v-tinta);
+  color: var(--v-fondo);
+}
+
+@media (hover: hover) {
+  .v-app .v-pestana:not([aria-current]):hover {
+    color: var(--v-tinta);
+  }
+}
+
+/* --- Secciones del menú --- */
+.v-menu {
+  min-height: calc(100svh - var(--v-alto-barra));
+  scroll-margin-top: var(--v-alto-barra);
+  padding-bottom: 72px;
+}
+
+.v-seccion {
+  padding-top: 24px;
+  scroll-margin-top: calc(var(--v-alto-barra) - 8px);
+}
+
+.v-seccion + .v-seccion {
+  padding-top: 52px;
+  scroll-margin-top: calc(var(--v-alto-barra) - 32px);
+}
+
+.v-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 14px;
+}
+
+.v-filas {
+  margin-top: -14px;
+}
+
+/* --- Pie --- */
+.v-pie {
+  background: var(--v-superficie);
+}
+
+.v-pie__contenido {
+  display: grid;
+  gap: 32px;
+  padding-block: 40px;
+}
+
+.v-app--con-pedido .v-pie__contenido {
+  padding-bottom: 128px;
+}
+
+.v-pie__marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 700 1.375rem/1.1 var(--v-letra-titulos);
+}
+
+.v-pie__marca img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.v-pie section h2 {
+  margin-bottom: 6px;
+  font: 600 1rem/1.3 var(--v-letra);
+  letter-spacing: 0;
+}
+
+.v-pie :is(p, li) {
+  color: var(--v-tinta-2);
+}
+
+.v-pie__horario li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 3px;
+}
+
+.v-pie__horario li > span:last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.v-pie__horario .v-pie__hoy {
+  color: var(--v-tinta);
+}
+
+.v-pie__redes .v-enlace {
+  margin-right: 18px;
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .v-cuadricula {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 20px;
+  }
+
+  .v-accesos {
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  .v-filas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+
+  .v-portada {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-block: 36px 48px;
+  }
+
+  .v-oferta {
+    max-width: 340px;
+  }
+
+  .v-pie__contenido {
+    grid-template-columns: repeat(2, 1fr);
+    padding-block: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v-cuadricula {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Caben todos (son máximo 5) y quedan en las mismas columnas de la cuadrícula. */
+  .v-destacados__fila {
+    grid-auto-columns: calc((100% - 60px) / 4);
+    gap: 20px;
+  }
+
+  .v-destacados__fila:has(> :nth-child(5)) {
+    grid-auto-columns: calc((100% - 80px) / 5);
+  }
+
+  .v-destacados h2,
+  .v-seccion h2 {
+    font-size: 2.125rem;
+  }
+
+  .v-pie__contenido {
+    grid-template-columns: auto minmax(0, 1.4fr) repeat(3, auto);
+    gap: 48px;
+  }
+}
