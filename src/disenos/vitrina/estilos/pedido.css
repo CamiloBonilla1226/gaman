@@ -19,7 +19,7 @@
   max-width: 460px;
   min-height: 64px;
   padding: 10px 24px 10px 12px;
-  border-radius: 999px;
+  border-radius: var(--v-radio);
   overflow: hidden;
   background: var(--v-tinta);
   color: #fff;
@@ -39,7 +39,7 @@
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--v-radio-boton);
   background: var(--v-marca);
   color: var(--v-sobre-marca);
   font-weight: 700;
@@ -123,7 +123,7 @@
   flex: none;
   width: 64px;
   height: 64px;
-  border-radius: 14px;
+  border-radius: var(--v-radio-boton);
   font-size: 1.5rem;
 }
 
@@ -204,7 +204,7 @@
   justify-content: space-between;
   min-height: 40px;
   padding: 0 12px 0 14px;
-  border-radius: 999px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-superficie);
   font-size: 0.875rem;
   font-weight: 600;
@@ -235,7 +235,7 @@
   height: 52px;
   padding: 0 16px;
   border: 1px solid color-mix(in srgb, var(--v-tinta-2) 55%, var(--v-fondo));
-  border-radius: 14px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-fondo);
   font-weight: 400;
 }
@@ -272,7 +272,7 @@
   align-items: flex-start;
   gap: 10px;
   padding: 14px;
-  border-radius: 14px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-superficie);
   cursor: pointer;
 }
@@ -303,14 +303,14 @@
 .v-segmentos {
   display: flex;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-superficie);
 }
 
 .v-app .v-segmentos button {
   flex: 1;
   min-height: 40px;
-  border-radius: 999px;
+  border-radius: 7px;
   color: var(--v-tinta-2);
   font-weight: 600;
 }
@@ -326,7 +326,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 14px;
+  border-radius: var(--v-radio-boton);
   background: var(--v-superficie);
   text-align: left;
 }
@@ -386,7 +386,7 @@
   width: 64px;
   height: 64px;
   margin-bottom: 8px;
-  border-radius: 50%;
+  border-radius: var(--v-radio);
   background: var(--v-marca);
   color: var(--v-sobre-marca);
 }
