@@ -1,0 +1,446 @@
+/* --- Hojas: detalle de producto y pedido --- */
+.b-app .b-hoja {
+  position: fixed;
+  inset: auto 0 0;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 94dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--b-radio) var(--b-radio) 0 0;
+  overflow: hidden;
+  background: var(--b-fondo);
+  color: inherit;
+  transform: translateY(100%);
+  transition:
+    transform 0.32s var(--b-curva),
+    opacity 0.25s,
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+
+.b-app .b-hoja[open] {
+  display: flex;
+  transform: none;
+}
+
+.b-hoja::backdrop {
+  background: rgb(20 10 8 / 0.62);
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+
+.b-hoja[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .b-app .b-hoja[open] {
+    transform: translateY(100%);
+  }
+
+  .b-hoja[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.b-hoja__cuerpo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--b-margen) 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.b-hoja__pie {
+  display: flex;
+  gap: 10px;
+  padding: 10px var(--b-margen) max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--b-linea);
+}
+
+.b-hoja__pie .b-contador > button {
+  height: 54px;
+}
+
+.b-hoja__pie .b-boton {
+  flex: 1;
+}
+
+.b-hoja__pie .b-boton > span:last-child {
+  font: 800 1.625rem/1 var(--b-letra-titulos);
+}
+
+.b-app .b-hoja__cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--b-radio-boton);
+  background: var(--b-fondo);
+}
+
+.b-hoja__encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding-right: 48px;
+  background: var(--b-fondo);
+}
+
+.b-app .b-hoja__encabezado h2 {
+  font-size: 2.125rem;
+}
+
+.b-hoja__encabezado .b-boton-icono {
+  margin-left: -12px;
+}
+
+/* --- Detalle de producto --- */
+.b-detalle__foto {
+  width: calc(100% + 2 * var(--b-margen));
+  margin-inline: calc(-1 * var(--b-margen));
+  aspect-ratio: 3 / 2;
+}
+
+.b-detalle__contenido {
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+  padding-top: 18px;
+}
+
+.b-detalle__intro {
+  display: grid;
+  gap: 8px;
+}
+
+.b-app .b-detalle__intro h2 {
+  font-size: 2.75rem;
+  line-height: 0.9;
+}
+
+.b-detalle:not(:has(.b-detalle__foto)) .b-detalle__intro h2 {
+  padding-right: 48px;
+}
+
+.b-detalle__intro p {
+  max-width: 52ch;
+  color: var(--b-tinta-2);
+}
+
+.b-detalle__precio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.b-detalle__intro .b-precio {
+  font-size: 2.125rem;
+}
+
+.b-app .b-compartir {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--b-tinta-2);
+  font-weight: 600;
+}
+
+.b-grupo {
+  min-width: 0;
+}
+
+.b-app .b-grupo > :is(legend, h3) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0 0 10px;
+  font: 800 1.625rem/1 var(--b-letra-titulos);
+}
+
+.b-grupo__nota {
+  color: var(--b-tinta-2);
+  font: 400 0.9375rem/1.2 var(--b-letra);
+}
+
+.b-grupo__nota--listo {
+  color: var(--b-exito);
+  font-weight: 700;
+}
+
+.b-opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--b-linea);
+}
+
+/* Las que se eligen una sola vez son recuadros completos: más fáciles de tocar. */
+.b-app label.b-opcion {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 2px solid var(--b-linea);
+  border-radius: var(--b-radio-boton);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.b-app label.b-opcion:has(:checked) {
+  border-color: var(--b-marca);
+  background: var(--b-marca-suave);
+}
+
+label.b-opcion:has(:focus-visible) {
+  outline: 3px solid var(--b-realce);
+  outline-offset: 2px;
+}
+
+.b-opcion__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.b-opcion__textos small {
+  color: var(--b-tinta-2);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.b-opcion__precio {
+  font: 800 1.5rem/1 var(--b-letra-titulos);
+}
+
+.b-opcion--elegida .b-contador {
+  background: var(--b-tinta);
+  color: var(--b-fondo);
+}
+
+/* La marca de elegido es un cuadro, igual en las opciones únicas y en las casillas. */
+.b-app input:is([type='radio'], [type='checkbox']) {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid color-mix(in srgb, var(--b-tinta-2) 70%, var(--b-fondo));
+  border-radius: 6px;
+  outline: 0;
+  cursor: pointer;
+}
+
+.b-app input:is([type='radio'], [type='checkbox']):checked {
+  border-color: var(--b-marca);
+  background: var(--b-marca);
+}
+
+.b-app input:is([type='radio'], [type='checkbox']):checked::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin-top: -3px;
+  border: solid var(--b-sobre-marca);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.b-app .b-mejora {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: var(--b-radio-boton);
+  background: var(--b-acento);
+  color: var(--b-sobre-acento);
+  text-align: left;
+  animation: entrar 0.3s var(--b-curva);
+}
+
+.b-mejora__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.b-mejora__textos strong {
+  font: 800 1.375rem/1.05 var(--b-letra-titulos);
+}
+
+.b-mejora__accion {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.b-acompanantes {
+  display: grid;
+  grid-auto-columns: 128px;
+  grid-auto-flow: column;
+  gap: 10px;
+  margin-inline: calc(-1 * var(--b-margen));
+  padding: 3px var(--b-margen);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.b-app .b-acompanante {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+  padding-bottom: 10px;
+  border-radius: var(--b-radio-boton);
+  background: var(--b-superficie);
+  text-align: left;
+}
+
+.b-app .b-acompanante[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px var(--b-marca);
+}
+
+.b-acompanante > .b-foto {
+  width: 100%;
+  font-size: 2rem;
+}
+
+.b-acompanante > :is(.b-acompanante__nombre, strong) {
+  padding-inline: 10px;
+}
+
+.b-acompanante__nombre {
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.b-acompanante > strong {
+  font: 800 1.25rem/1 var(--b-letra-titulos);
+}
+
+.b-acompanante__marca {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--b-fondo);
+}
+
+.b-acompanante[aria-pressed='true'] .b-acompanante__marca {
+  background: var(--b-marca);
+  color: var(--b-sobre-marca);
+}
+
+@media (min-width: 768px) {
+  .b-app .b-hoja--centro {
+    inset: 0;
+    width: min(560px, calc(100vw - 64px));
+    max-height: min(760px, calc(100dvh - 64px));
+    margin: auto;
+    border-radius: var(--b-radio);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .b-app .b-hoja--centro[open] {
+    height: fit-content;
+    opacity: 1;
+    transform: none;
+  }
+
+  .b-app .b-hoja--derecha {
+    inset: 0 0 0 auto;
+    width: 460px;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    transform: translateX(100%);
+  }
+
+  .b-app .b-hoja--derecha[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .b-app .b-hoja--centro[open] {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .b-app .b-hoja--derecha[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* En computador la foto queda quieta a la izquierda mientras se recorren las opciones. */
+@media (min-width: 1024px) {
+  .b-app .b-hoja--centro:has(.b-detalle__foto) {
+    width: 960px;
+  }
+
+  .b-detalle:has(.b-detalle__foto) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .b-detalle__foto {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    width: calc(100% + var(--b-margen));
+    height: calc(min(760px, 100dvh - 64px) - 79px);
+    margin-right: 0;
+    aspect-ratio: auto;
+  }
+
+  .b-detalle__contenido {
+    padding-top: 28px;
+  }
+
+  .b-app .b-detalle__intro h2 {
+    padding-right: 44px;
+  }
+}
