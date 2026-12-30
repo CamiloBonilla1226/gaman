@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { disenos } from '../disenos/registro'
 import { negocios } from '../negocios/registro'
 import { NoEncontrada, PanelSuspendido, SeccionConError, SitioNoDisponible } from '../gaman/Avisos'
 import { LimiteErrores } from './LimiteErrores'
@@ -10,6 +11,7 @@ import { useNegocioActivo } from './useNegocioActivo'
 // usando sus rutas de siempre ("/admin/pedidos") sin saber en qué carpeta vive. Pasar de una
 // sección a otra es una carga de página normal: nada de una queda vivo en la otra.
 const cargarNegocio = import.meta.glob('../negocios/*/index.jsx')
+const cargarDiseno = import.meta.glob('../disenos/*/index.jsx')
 const cargarMaestro = import.meta.glob('../maestro/index.jsx')['../maestro/index.jsx']
 
 const Gaman = lazy(() => import('../gaman'))
@@ -33,6 +35,13 @@ function Negocio({ negocio, Contenido, cargando }) {
   return <Contenido />
 }
 
+// Muestra de un diseño (/diseno-vitrina): un negocio de ejemplo que no existe en Supabase, así
+// que no hay que revisar si está activo.
+function resolverDiseno({ slug, carpeta, nombre }, cargando) {
+  const Contenido = lazy(cargarDiseno[`../disenos/${carpeta}/index.jsx`])
+  return <Seccion id={slug} nombre={nombre} cargando={cargando}><Contenido /></Seccion>
+}
+
 function resolver(cargando) {
   const { pathname, search, hash } = window.location
   const primera = pathname.split('/')[1]
@@ -45,6 +54,9 @@ function resolver(cargando) {
   }
 
   const buscada = primera.toLowerCase()
+  const diseno = disenos.find((d) => d.slug === buscada)
+  if (diseno) return resolverDiseno(diseno, cargando)
+
   const negocio = negocios.find((n) => n.slug === buscada || n.alias?.includes(buscada))
   if (!negocio) return <NoEncontrada />
 
