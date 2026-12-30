@@ -1,17 +1,20 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { disenos } from '../src/disenos/registro.js'
 import { negocios } from '../src/negocios/registro.js'
 
 export const RAIZ = resolve(import.meta.dirname, '..').replaceAll('\\', '/')
 
-// Secciones del proyecto, armadas desde registro.js. `carpeta` es relativa a la raíz.
+// Secciones del proyecto, armadas desde los registros de negocios y de diseños. `carpeta` es
+// relativa a la raíz. La muestra de un diseño se compila igual que un negocio.
 export const secciones = [
   { slug: 'gaman', nombre: 'Gaman', carpeta: 'src/gaman' },
   { slug: 'maestro', nombre: 'Panel maestro', carpeta: 'src/maestro' },
   ...negocios.map(({ slug, nombre }) => ({ slug, nombre, carpeta: `src/negocios/${slug}`, esNegocio: true })),
+  ...disenos.map(({ slug, nombre, carpeta }) => ({ slug, nombre, carpeta: `src/disenos/${carpeta}`, esNegocio: true })),
 ].filter(({ slug, carpeta, esNegocio }) => {
   if (existsSync(`${RAIZ}/${carpeta}`)) return true
-  if (esNegocio) throw new Error(`El negocio "${slug}" está en registro.js pero no existe la carpeta ${carpeta}.`)
+  if (esNegocio) throw new Error(`"${slug}" está en registro.js pero no existe la carpeta ${carpeta}.`)
   return false
 })
 

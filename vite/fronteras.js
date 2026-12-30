@@ -4,7 +4,7 @@ const corta = (archivo) => archivo.replaceAll('\\', '/').split('?')[0].replace(`
 
 // Hace cumplir la independencia entre secciones: si un negocio importa algo de otro negocio o
 // del panel maestro, el proyecto no compila y el error dice qué archivo fue.
-// Lo permitido: lo propio, src/core/, src/negocios/registro.js y las librerías. src/core/
+// Lo permitido: lo propio, src/core/, src/negocios/registro.js, src/disenos/registro.js y las librerías. src/core/
 // tampoco puede importar de una sección; solo el enrutador, que es quien las carga.
 export function fronteras() {
   return {
