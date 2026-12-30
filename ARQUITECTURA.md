@@ -23,7 +23,11 @@ gaman/
 │   │   ├── registro.js       Lista de negocios
 │   │   ├── zero/             Todo ZÉRO
 │   │   └── parchaos/         Todo PAR CHAOS
-│   └── plantilla-negocio/    Base para copiar (no se compila)
+│   ├── disenos/
+│   │   ├── registro.js       Lista de diseños con muestra
+│   │   ├── _demo/            Datos de ejemplo de las muestras, en el navegador
+│   │   └── vitrina/          Diseño Vitrina: se copia igual que la plantilla
+│   └── plantilla-negocio/    Diseño Clásico, para copiar (no se compila)
 ├── supabase/                 Edge Functions y scripts SQL
 ├── vite/                     Plugins propios de compilación
 └── vercel.json               Rutas y cabeceras de producción
@@ -41,6 +45,19 @@ Dentro de cada negocio:
 | `html/` | `sitio.html` y `admin.html`: título, ícono y vista previa de WhatsApp |
 | `publico/` | Imágenes, íconos y manifiestos. Se sirven en `/<slug>/` |
 
+## Diseños
+
+Un diseño es una carpeta completa de negocio (menú, carta física y panel) que se copia a `src/negocios/<slug>`. El panel es el mismo en todos; cambia lo que ve el cliente.
+
+| Diseño | Carpeta | Dónde verlo |
+|---|---|---|
+| Clásico | `src/plantilla-negocio` | `/zero`, `/parchaos` |
+| Vitrina | `src/disenos/vitrina` | `/diseno-vitrina` |
+
+La muestra de un diseño **no usa Supabase**: `vite/datosDemo.js` cambia `core/supabase.js` por `disenos/_demo/cliente.js`, que guarda todo en el navegador del visitante. Al copiar la carpeta a `src/negocios/`, el mismo código usa Supabase sin cambiar nada. `?reiniciar` al final de la ruta devuelve los datos de ejemplo. Vercel les pide a los buscadores no indexar las muestras.
+
+En Vitrina los estilos están repartidos: `carta.css` tiene los colores y letras, `estilos/` lo público y `panel.css` el panel. Las clases públicas empiezan por `v-`.
+
 ## Qué va en `core/`
 
 Solo lo técnico: Supabase, login, roles, enrutador y Error Boundary. **Nada de diseño.** Si un negocio necesita algo distinto, lo resuelve en su carpeta.
@@ -55,6 +72,7 @@ flowchart TD
   D -->|vacía| G[gaman/]
   D -->|maestro| M[maestro/]
   D -->|slug de registro.js| N[Descarga solo ese negocio]
+  D -->|diseno-…| S[Muestra del diseño, sin Supabase]
   D -->|otra| X[Página no encontrada]
   N --> E{negocios.activo en Supabase}
   E -->|sí, o no se pudo saber| F[Sitio o panel del negocio]
@@ -101,9 +119,10 @@ Cada negocio escribe CSS normal en su `index.css`. Al compilar, `vite/estilosAis
 
 | Archivo | Qué hace |
 |---|---|
-| `secciones.js` | Arma la lista de secciones y páginas desde `registro.js` |
+| `secciones.js` | Arma la lista de secciones y páginas desde los `registro.js` |
 | `paginas.js` | Genera un HTML por sección y publica cada `publico/` |
 | `estilosAislados.js` | Encierra los estilos |
 | `fronteras.js` | Impide importaciones entre secciones |
+| `datosDemo.js` | Da datos de ejemplo a las muestras de `src/disenos/` |
 | `panelInstalable.js` | Genera el service worker de cada panel |
 | `apiLocal.js` | Corre `/api` dentro de `npm run dev` |
