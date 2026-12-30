@@ -9,7 +9,14 @@
 //
 // Las muestras nunca hablan con Supabase: sus datos viven en el navegador (ver _demo/cliente.js
 // y vite/datosDemo.js). Solo datos: este archivo también lo lee vite.config.js.
-export const disenos = []
+export const disenos = [
+  {
+    slug: 'diseno-vitrina',
+    carpeta: 'vitrina',
+    nombre: 'Almendro',
+    negocioId: 'demo-vitrina',
+  },
+]
 
 // Mismo nombre y misma ruta relativa que en negocios/registro.js, para que
 // config/negocio.config.js funcione igual aquí y ya copiado a src/negocios/<slug>.
