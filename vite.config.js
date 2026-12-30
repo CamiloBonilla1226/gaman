@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { apiLocal } from './vite/apiLocal.js'
+import { datosDemo } from './vite/datosDemo.js'
 import { estilosAislados } from './vite/estilosAislados.js'
 import { fronteras } from './vite/fronteras.js'
 import { paginasPorSeccion } from './vite/paginas.js'
@@ -9,7 +10,7 @@ import { variables } from './vite/variables.js'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [variables(), fronteras(), paginasPorSeccion(), panelInstalable(), apiLocal(), react()],
+  plugins: [variables(), fronteras(), datosDemo(), paginasPorSeccion(), panelInstalable(), apiLocal(), react()],
   build: {
     rolldownOptions: {
       output: {
