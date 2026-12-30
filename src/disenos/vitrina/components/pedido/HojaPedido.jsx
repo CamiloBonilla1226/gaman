@@ -112,11 +112,13 @@ export function HojaPedido({ abierta, paso, carrito, ofertas, datosPago, recomen
       pie={
         items.length > 0 &&
         (enDatos ? (
-          <button type="submit" form="datos-entrega" className="v-boton" disabled={enviando}>
+          // Con `key` distinta es otro botón: si React reutilizara el de "Continuar", ese mismo
+          // toque enviaría el formulario vacío.
+          <button key="enviar" type="submit" form="datos-entrega" className="v-boton" disabled={enviando}>
             {enviando ? 'Enviando…' : 'Enviar por WhatsApp'} <span>{enPesos(total)}</span>
           </button>
         ) : (
-          <button type="button" className="v-boton" onClick={onContinuar}>
+          <button key="continuar" type="button" className="v-boton" onClick={onContinuar}>
             Continuar <span>{enPesos(total)}</span>
           </button>
         ))
