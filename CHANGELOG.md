@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 1.2.0 — 2026-12-30
+
+### Cambió en el diseño Vitrina
+- Cada categoría abre su propia página, en el menú y en la carta física. Se puede volver, pasar a otra con las pestañas o deslizando, y compartir su enlace.
+- El inicio muestra las categorías con foto. Las que el dueño ancla en el panel van primero y en grande.
+- La búsqueda tiene su propia página.
+- Botones, pestañas y etiquetas con esquinas apenas redondeadas, sin forma de óvalo.
+
 ## 1.1.0 — 2026-12-30
 
 ### Nuevo
