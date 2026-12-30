@@ -56,7 +56,7 @@ Un diseño es una carpeta completa de negocio (menú, carta física y panel) que
 
 La muestra de un diseño **no usa Supabase**: `vite/datosDemo.js` cambia `core/supabase.js` por `disenos/_demo/cliente.js`, que guarda todo en el navegador del visitante. Al copiar la carpeta a `src/negocios/`, el mismo código usa Supabase sin cambiar nada. `?reiniciar` al final de la ruta devuelve los datos de ejemplo. Vercel les pide a los buscadores no indexar las muestras.
 
-En Vitrina los estilos están repartidos: `carta.css` tiene los colores y letras, `estilos/` lo público y `panel.css` el panel. Las clases públicas empiezan por `v-`.
+En Vitrina los estilos están repartidos: `carta.css` tiene los colores y letras, `estilos/` lo público y `panel.css` el panel. Las clases públicas empiezan por `v-`. Cada categoría tiene su página (`/menu/<categoría>` y `/carta-fisica/<categoría>`); `Menu.jsx` y `CartaFisica.jsx` cargan los datos y envuelven las de `pages/menu/` y `pages/carta-fisica/`.
 
 ## Qué va en `core/`
 
