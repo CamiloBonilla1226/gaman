@@ -1,0 +1,361 @@
+/* --- Base: página, textos y piezas comunes --- */
+body:not(.admin) {
+  margin: 0;
+  background: var(--v-fondo);
+  color-scheme: light;
+}
+
+/* La página no se mueve detrás de una hoja abierta. */
+html:has(.v-hoja[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.v-app {
+  min-height: 100svh;
+  background: var(--v-fondo);
+  color: var(--v-tinta);
+  font: 400 16px/1.45 var(--v-letra);
+  -webkit-font-smoothing: antialiased;
+}
+
+.v-app *,
+.v-app *::before,
+.v-app *::after {
+  box-sizing: border-box;
+}
+
+.v-app :is(h1, h2, h3, p, ul, ol, fieldset, figure) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.v-app :is(ul, ol) {
+  list-style: none;
+}
+
+.v-app :is(h1, h2) {
+  font-family: var(--v-letra-titulos);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.v-app h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.v-app :is(button, input) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.v-app button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.v-app :focus-visible {
+  outline: 2px solid var(--v-marca);
+  outline-offset: 2px;
+}
+
+.v-app img {
+  display: block;
+  max-width: 100%;
+}
+
+.v-ancho {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--v-margen);
+}
+
+.v-suave {
+  color: var(--v-tinta-2);
+}
+
+.v-app .v-error {
+  color: var(--v-error);
+}
+
+.v-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botón principal. Con dos textos (acción y total) quedan en los extremos. */
+.v-app .v-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--v-marca);
+  color: var(--v-sobre-marca);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s var(--v-curva);
+}
+
+.v-app .v-boton:active {
+  transform: scale(0.98);
+}
+
+.v-app .v-boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.v-app .v-boton:has(> span:last-child:not(:first-child)) {
+  justify-content: space-between;
+}
+
+.v-app .v-boton--pendiente,
+.v-app .v-boton--suave {
+  background: var(--v-marca-suave);
+  color: var(--v-marca);
+}
+
+.v-app .v-boton-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.v-app .v-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--v-marca);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .v-app .v-boton:not(:disabled):hover {
+    background: color-mix(in srgb, var(--v-marca) 86%, #000);
+    color: var(--v-sobre-marca);
+  }
+
+  .v-app .v-boton-icono:hover {
+    background: var(--v-superficie);
+  }
+
+  .v-app .v-enlace:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.v-precio {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.v-precio__desde {
+  color: var(--v-tinta-2);
+  font-weight: 400;
+}
+
+.v-precio__oferta {
+  color: var(--v-marca);
+}
+
+.v-precio s {
+  color: var(--v-tinta-2);
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+.v-foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--v-radio);
+  background: var(--v-superficie);
+  color: var(--v-marca-clara);
+  font: 700 2.5rem/1 var(--v-letra-titulos);
+}
+
+.v-foto--vacia {
+  background: var(--v-marca-suave);
+}
+
+.v-foto__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.35s,
+    transform 0.6s var(--v-curva);
+}
+
+.v-foto__imagen--lista {
+  opacity: 1;
+}
+
+.v-contador {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border-radius: 999px;
+  background: var(--v-superficie);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.v-contador > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.v-contador > button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.v-contador > span {
+  min-width: 20px;
+  text-align: center;
+}
+
+.v-app .v-buscador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  padding-left: 16px;
+  border-radius: 999px;
+  background: var(--v-superficie);
+  color: var(--v-tinta-2);
+}
+
+.v-buscador:focus-within {
+  outline: 2px solid var(--v-marca);
+}
+
+.v-app .v-buscador input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--v-tinta);
+}
+
+.v-buscador input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.v-buscador input::placeholder {
+  color: var(--v-tinta-2);
+  opacity: 1;
+}
+
+/* Pantallas sin nada que mostrar: qué pasó y qué hacer. */
+.v-vacio {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 40px 0;
+}
+
+.v-vacio :is(h2, h3) {
+  font: 700 1.5rem/1.15 var(--v-letra-titulos);
+}
+
+.v-vacio p {
+  max-width: 44ch;
+  color: var(--v-tinta-2);
+}
+
+.v-vacio .v-boton {
+  margin-top: 10px;
+}
+
+.v-hueso {
+  display: block;
+  border-radius: var(--v-radio);
+  background: var(--v-superficie);
+  animation: latido 1.2s ease-in-out infinite alternate;
+}
+
+.v-hueso--titulo {
+  width: 180px;
+  height: 32px;
+  margin-bottom: 20px;
+}
+
+.v-hueso--tarjeta {
+  aspect-ratio: 0.75;
+}
+
+.v-hueso--fila {
+  height: 88px;
+  margin-bottom: 16px;
+}
+
+@keyframes latido {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@keyframes salto {
+  40% {
+    transform: scale(1.3);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --v-margen: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-app *,
+  .v-app *::before,
+  .v-app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
