@@ -1,0 +1,228 @@
+/* --- Carta del local --- */
+.v-carta {
+  padding-bottom: 120px;
+}
+
+.v-carta__lateral .v-indice {
+  display: none;
+}
+
+.v-carta__contenido {
+  min-width: 0;
+}
+
+.v-carta-seccion {
+  padding-top: 44px;
+  scroll-margin-top: -12px;
+}
+
+.v-carta-seccion h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2.25rem, 10vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.v-carta-lista {
+  display: grid;
+}
+
+/* Texto a la izquierda y foto a la derecha: los nombres quedan alineados haya foto o no. */
+.v-carta-fila {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 18px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--v-linea);
+}
+
+.v-carta-fila .v-foto {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  border-radius: 14px;
+}
+
+.v-carta-fila__textos {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.v-carta-fila h3 {
+  font-size: 1.0625rem;
+}
+
+.v-carta-fila p {
+  color: var(--v-tinta-2);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+.v-carta-fila .v-precio {
+  margin-top: 3px;
+}
+
+.v-carta-fila--destacada {
+  display: grid;
+  justify-content: stretch;
+  gap: 14px;
+  padding-top: 0;
+}
+
+.v-carta-fila--destacada .v-foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--v-radio);
+}
+
+.v-carta-fila--destacada h3 {
+  font-size: 1.25rem;
+}
+
+/* Nombre, puntos y precio, como en una carta impresa. */
+.v-carta-precios {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px !important;
+}
+
+.v-carta-precios li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.v-carta-precios li > span:last-child {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.v-carta-precios__guia {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted color-mix(in srgb, var(--v-tinta-2) 40%, var(--v-fondo));
+}
+
+.v-carta-precios--adiciones {
+  gap: 14px;
+}
+
+.v-carta-detalle li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--v-linea);
+}
+
+.v-carta-detalle li:last-child {
+  border-bottom: 0;
+}
+
+/* --- Índice --- */
+.v-app .v-indice button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 11px 0;
+  font: 700 1.5rem/1.15 var(--v-letra-titulos);
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.v-indice small {
+  color: var(--v-tinta-2);
+  font: 400 1rem/1 var(--v-letra);
+  font-variant-numeric: tabular-nums;
+}
+
+.v-app .v-indice [aria-current] {
+  color: var(--v-marca);
+}
+
+.v-app .v-boton-indice {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  min-height: 54px;
+  padding: 0 24px 0 18px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--v-tinta);
+  color: #fff;
+  box-shadow: 0 10px 30px rgb(14 17 26 / 0.28);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .v-carta-lista {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+
+  .v-carta-fila--destacada {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding-bottom: 28px;
+  }
+
+  .v-carta-precios--adiciones {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+}
+
+/* En computador el índice queda a la vista y el botón flotante sobra. */
+@media (min-width: 1024px) {
+  .v-carta {
+    padding-bottom: 96px;
+  }
+
+  .v-carta__columnas {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 72px;
+  }
+
+  .v-carta__lateral {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100dvh;
+    padding-block: 16px 32px;
+    overflow-y: auto;
+  }
+
+  .v-carta__lateral .v-indice {
+    display: block;
+    margin-top: 24px;
+  }
+
+  .v-app .v-carta__lateral .v-indice button {
+    padding-block: 8px;
+    font-size: 1.1875rem;
+  }
+
+  .v-app .v-boton-indice {
+    display: none;
+  }
+}
