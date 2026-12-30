@@ -1,5 +1,19 @@
 # Registro de cambios
 
+## 1.1.0 — 2026-12-30
+
+### Nuevo
+- Diseño **Vitrina** para ofrecer a negocios nuevos: menú digital y carta física distintos a los actuales, con el mismo panel de siempre.
+- Muestra en `/diseno-vitrina`, `/diseno-vitrina/carta-fisica` y `/diseno-vitrina/admin`, con un negocio de ejemplo. Lo que se cambie ahí queda en el navegador; `?reiniciar` lo devuelve al inicio.
+- `src/disenos/` para sumar más diseños con su muestra.
+
+### Sin cambios
+- ZÉRO, PAR CHAOS, el panel maestro y Supabase.
+
+### Decisiones
+- **Cada diseño es una carpeta completa.** Igual que los negocios: cambiar uno no afecta a los demás.
+- **La muestra no usa Supabase.** Cualquiera puede probar el panel sin crear datos reales.
+
 ## 1.0.3 — 2026-12-28
 
 - El panel maestro muestra los enlaces del menú, la carta y el admin de cada negocio sin tener que escribirlos.
