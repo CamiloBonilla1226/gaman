@@ -7,7 +7,6 @@ const dibujos = {
   papelera: <path d="M4.5 7h15M10 11v5.5M14 11v5.5M6.5 7l.8 12a1 1 0 0 0 1 1h7.4a1 1 0 0 0 1-1l.8-12M9 7V4.5h6V7" />,
   atras: <path d="M14.5 5.5 8 12l6.5 6.5" />,
   adelante: <path d="M9.5 5.5 16 12l-6.5 6.5" />,
-  indice: <path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" />,
   listo: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   copiar: <path d="M9 9h10v11H9zM15 9V4.5H5V15h4" />,
   bajar: <path d="M12 4.5v10.5m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />,
