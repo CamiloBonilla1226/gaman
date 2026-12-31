@@ -11,6 +11,8 @@ import { conFotos, sinFotos } from './fotos'
 const VERSION = 1
 
 export function crearClienteSupabase(claveSesion) {
+  // La clave de sesión es "<slug>-sesion" (ver lib/supabaseClient.js de cada diseño).
+  const slug = claveSesion.replace(/-sesion$/, '')
   const clave = `${claveSesion}-demo-v${VERSION}`
   const claveCerrada = `${clave}-cerrada`
 
@@ -29,7 +31,7 @@ export function crearClienteSupabase(claveSesion) {
     } catch {
       // Sin localStorage, o con algo dañado: se sigue con lo que haya en memoria.
     }
-    memoria ??= crearDatos()
+    memoria ??= crearDatos(slug)
     return structuredClone(memoria)
   }
   const guardar = (datos) => {

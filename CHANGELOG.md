@@ -1,5 +1,20 @@
 # Registro de cambios
 
+## 1.3.0 — 2026-12-30
+
+### Nuevo
+- Diseño **Brasa**, para comidas rápidas: menú digital y carta física propios, con el mismo panel de siempre. Muestra en `/diseno-brasa`, `/diseno-brasa/carta-fisica` y `/diseno-brasa/admin`.
+- **Cómo se ve:** fondo claro, letra fina y un solo color de marca, reservado para agregar y pagar. El botón de agregar encaja en una muesca de la foto. La carta física es la misma, en oscuro.
+- **Para pedir más rápido:** barra flotante con inicio, buscar y el pedido; la cantidad se cambia desde la tarjeta; el pedido no se pierde al recargar; repetir el último pedido; recordar los datos de entrega si el cliente lo pide; nota por producto; con cuánto se paga en efectivo.
+- **Para vender más:** hasta tres productos destacados en la portada, combos primero, ahorro en pesos, mejora de tamaño por la diferencia de precio, acompañantes en el mismo paso, sugerencias que completan el domicilio gratis y enlace para compartir un producto.
+- El estado Abierto/Cerrado de Brasa entiende horarios que pasan de medianoche y avisa cuando falta poco para cerrar.
+
+### Corregido
+- Vitrina: el formulario de entrega ya no muestra los campos en rojo apenas se abre.
+
+### Sin cambios
+- ZÉRO, PAR CHAOS, el panel y Supabase. La nota viaja como una adición sin costo, así que no hizo falta ninguna columna nueva.
+
 ## 1.2.0 — 2026-12-30
 
 ### Cambió en el diseño Vitrina
