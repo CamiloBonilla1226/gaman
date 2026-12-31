@@ -1,0 +1,518 @@
+/* --- Portada: los destacados, de pie sobre una línea, y la página del color del que se mira --- */
+.e-portada {
+  overflow: hidden;
+  background: var(--e-aguado);
+  color: var(--e-tono-tinta);
+  transition: background-color 0.6s;
+}
+
+.e-portada__contenido {
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 860px);
+}
+
+.e-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+}
+
+.e-encabezado > img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--e-radio);
+  object-fit: cover;
+}
+
+.e-encabezado > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.e-app .e-encabezado :is(strong, h1) {
+  font: 500 1.0625rem/1.3 var(--e-letra);
+  letter-spacing: -0.02em;
+}
+
+.e-estado {
+  font-size: 0.875rem;
+  opacity: 0.78;
+}
+
+.e-encabezado .e-boton-icono {
+  margin-right: -12px;
+}
+
+.e-app .e-portada h1 {
+  padding-top: 10px;
+  font-size: clamp(2.75rem, 13.5vw, 4rem);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.e-desfile {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-height: 250px;
+  margin-inline: calc(-1 * var(--e-margen));
+  padding: 16px 27vw 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--e-tono-tinta) 28%, transparent);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.e-app .e-desfile__vaso {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: stretch;
+  width: 46vw;
+  scroll-snap-align: center;
+}
+
+.e-desfile__vaso > * {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  max-height: 400px;
+  transform: scale(0.62);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--e-curva);
+}
+
+/* El fondo del recipiente queda justo sobre la línea: el dibujo termina 4 unidades antes. */
+.e-desfile__vaso > .e-vaso {
+  margin-bottom: -1.4%;
+}
+
+.e-desfile__vaso > .e-foto {
+  width: 100%;
+  height: 92%;
+  aspect-ratio: auto;
+}
+
+.e-desfile__vaso[aria-current] > * {
+  transform: none;
+}
+
+.e-app .e-desfile__vaso:focus-visible {
+  outline-offset: -4px;
+}
+
+.e-portada__producto {
+  display: grid;
+  gap: 2px;
+  padding-block: 18px 22px;
+  animation: entrar 0.4s var(--e-curva);
+}
+
+.e-app .e-portada__producto h2 {
+  font-size: 1.75rem;
+}
+
+.e-portada__producto h2 button {
+  text-align: left;
+}
+
+.e-portada__producto p {
+  max-width: 44ch;
+  opacity: 0.78;
+}
+
+.e-portada__compra {
+  display: grid;
+  grid-template-columns: 1fr minmax(148px, auto);
+  align-items: center;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.e-portada__compra .e-precio {
+  font-size: 1.125rem;
+}
+
+.e-portada .e-precio :is(s, .e-precio__desde) {
+  color: inherit;
+  opacity: 0.78;
+}
+
+.e-app .e-portada .e-accion:not(.e-accion--con) {
+  border-color: var(--e-tinta);
+  background: var(--e-tinta);
+  color: #fff;
+}
+
+/* --- Bloques del inicio --- */
+.e-inicio {
+  display: grid;
+  gap: 56px;
+  min-height: 50svh;
+  padding-block: 24px 64px;
+}
+
+.e-inicio > * {
+  min-width: 0;
+}
+
+.e-inicio h2 {
+  margin-bottom: 20px !important;
+  font-size: 1.75rem;
+}
+
+#categorias {
+  scroll-margin-top: 20px;
+}
+
+.e-inicio__avisos {
+  display: grid;
+  gap: 24px;
+}
+
+.e-inicio__avisos:empty {
+  display: none;
+}
+
+.e-repetir {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.e-repetir__vasos {
+  display: flex;
+  height: 84px;
+}
+
+.e-repetir__vasos .e-vaso + .e-vaso {
+  margin-left: -26px;
+}
+
+.e-repetir__vasos .e-foto {
+  width: 60px;
+  height: 84px;
+  aspect-ratio: auto;
+}
+
+.e-app .e-repetir h2 {
+  margin-bottom: 2px !important;
+  font-size: 1.1875rem;
+}
+
+.e-repetir p {
+  color: var(--e-tinta-2);
+  font-size: 0.9375rem;
+}
+
+.e-repetir .e-boton {
+  grid-column: 1 / -1;
+}
+
+/* También es la vista previa del panel: por eso no depende de .e-app. */
+.e-oferta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.e-app .e-oferta {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--e-linea);
+}
+
+.e-oferta__icono {
+  display: grid;
+  flex: none;
+}
+
+.e-oferta__texto {
+  display: grid;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.e-oferta__texto strong {
+  font-weight: 500;
+}
+
+.e-oferta__texto span {
+  font-size: 0.9375rem;
+  opacity: 0.75;
+}
+
+/* --- Sabores como carta de colores --- */
+.e-muestras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 6px;
+}
+
+.e-muestras > li {
+  position: relative;
+}
+
+.e-app .e-muestra {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.e-muestra__color {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.15;
+  overflow: hidden;
+  border-radius: var(--e-radio);
+  background: var(--e-hielo) 0 0 / 110px, var(--e-tono);
+  color: var(--e-sobre-tono);
+  transition: transform 0.3s var(--e-curva);
+}
+
+.e-muestra__nombre {
+  overflow-wrap: anywhere;
+}
+
+.e-muestra small {
+  margin-top: -6px;
+  color: var(--e-tinta-2);
+  font-size: 0.8125rem;
+}
+
+.e-app .e-muestra:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.e-muestra--elegida {
+  font-weight: 500;
+}
+
+.e-muestra--elegida .e-muestra__color {
+  box-shadow: inset 0 0 0 2px var(--e-tinta);
+}
+
+.e-muestra__veces {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--e-tinta);
+  color: #fff;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Se toca en 44 px aunque el cuadro sea menor. */
+.e-app .e-muestra__quitar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: start end;
+  width: 44px;
+  height: 44px;
+}
+
+.e-muestra__quitar svg {
+  box-sizing: content-box;
+  padding: 7px;
+  background: #fff;
+}
+
+/* --- Categorías como capas --- */
+.e-capa {
+  background: var(--e-tono);
+  color: var(--e-sobre-tono);
+}
+
+.e-app .e-capa a {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 14px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.e-app .e-capa--principal a {
+  min-height: 108px;
+}
+
+.e-capa strong {
+  font-size: 1.625rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.e-capa--principal strong {
+  font-size: 2rem;
+}
+
+.e-capa span {
+  flex: none;
+  font-size: 0.875rem;
+}
+
+.e-app .e-capa a:focus-visible {
+  outline-color: currentcolor;
+  outline-offset: -6px;
+}
+
+.e-capas--capas {
+  overflow: hidden;
+  border-radius: var(--e-radio);
+}
+
+@media (hover: hover) {
+  .e-app .e-capa a {
+    transition: padding-left 0.4s var(--e-curva);
+  }
+
+  .e-app .e-capa a:hover {
+    padding-left: 32px;
+  }
+
+  button.e-muestra:not(:disabled):hover .e-muestra__color {
+    transform: translateY(-4px);
+  }
+}
+
+@media (min-width: 768px) {
+  .e-inicio {
+    gap: 88px;
+    padding-block: 32px 96px;
+  }
+
+  .e-app .e-inicio h2 {
+    margin-bottom: 28px !important;
+    font-size: 2.25rem;
+  }
+
+  .e-inicio__avisos {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: center;
+    gap: 24px 56px;
+  }
+
+  .e-app .e-inicio .e-repetir h2 {
+    margin-bottom: 2px !important;
+    font-size: 1.25rem;
+  }
+
+  .e-repetir {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .e-repetir .e-boton {
+    grid-column: auto;
+  }
+
+  .e-muestras {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 20px 10px;
+  }
+
+  .e-app .e-capa a {
+    padding-inline: 24px;
+  }
+
+  .e-capa--principal strong {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .e-desfile {
+    padding-inline: calc(50vw - 130px);
+  }
+
+  .e-app .e-desfile__vaso {
+    width: 260px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .e-portada {
+    border-bottom: 1px solid color-mix(in srgb, var(--e-tono-tinta) 28%, transparent);
+  }
+
+  /* Con espacio, la frase y el producto a la izquierda, y todos los vasos a la vista. */
+  .e-portada__contenido {
+    display: grid;
+    grid-template: 72px auto 1fr / minmax(300px, 1fr) 1.7fr;
+    column-gap: 48px;
+    min-height: min(100svh, 720px);
+  }
+
+  .e-portada .e-encabezado {
+    grid-column: 1 / -1;
+  }
+
+  .e-app .e-portada h1 {
+    padding-top: 40px;
+    font-size: clamp(3.25rem, 6vw, 5.5rem);
+  }
+
+  .e-desfile {
+    grid-row: 2 / 4;
+    grid-column: 2;
+    margin: 0;
+    padding: 24px 0 0;
+    border: 0;
+    overflow: visible;
+  }
+
+  .e-app .e-desfile__vaso {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    transition: flex-grow 0.5s var(--e-curva);
+  }
+
+  .e-app .e-desfile__vaso[aria-current] {
+    flex-grow: 1.9;
+  }
+
+  .e-desfile__vaso > * {
+    max-height: 440px;
+    transform: scale(0.6);
+  }
+
+  .e-portada__producto {
+    align-self: end;
+    padding-bottom: 48px;
+  }
+
+  .e-app .e-portada__producto h2 {
+    font-size: 2.25rem;
+  }
+}

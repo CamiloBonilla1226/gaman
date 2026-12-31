@@ -1,0 +1,478 @@
+/* --- Producto: de pie sobre la repisa --- */
+.e-producto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Las líneas de cada producto se tocan entre sí y forman una sola repisa. */
+.e-producto__retrato {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 210px;
+  border-bottom: 1px solid var(--e-tinta);
+}
+
+.e-producto__retrato > .e-vaso {
+  height: 194px;
+  margin-bottom: -3px;
+  transform-origin: bottom;
+  transition: transform 0.4s var(--e-curva);
+}
+
+.e-producto__retrato > .e-foto {
+  width: calc(100% - 12px);
+  height: 186px;
+  margin-right: 12px;
+  aspect-ratio: auto;
+  border-radius: var(--e-radio) var(--e-radio) 0 0;
+}
+
+.e-producto__textos {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  min-width: 0;
+  padding: 14px 12px 12px 0;
+}
+
+.e-app .e-producto h3 {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.e-producto__textos > p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 3px !important;
+  color: var(--e-tinta-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.e-producto__textos > .e-precio {
+  margin-top: 8px;
+}
+
+.e-app .e-producto__abrir {
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+/* El nombre es el botón, pero se puede tocar en toda la tarjeta. */
+.e-producto__abrir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.e-app .e-producto__abrir:focus-visible {
+  outline: 0;
+}
+
+.e-producto__abrir:focus-visible::after {
+  outline: 2px solid var(--e-tinta);
+  outline-offset: 3px;
+}
+
+/* Subrayada con el color del sabor, sin tocar la letra. */
+.e-etiqueta {
+  justify-self: start;
+  margin-bottom: 7px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  border-bottom: 2px solid var(--e-tono);
+}
+
+.e-portada .e-etiqueta {
+  margin-bottom: 8px;
+}
+
+/* El botón y el contador miden lo mismo: al agregar, nada se mueve. */
+.e-app .e-accion {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 46px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--e-tinta);
+  border-radius: var(--e-radio);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.e-app .e-accion--con {
+  border-color: transparent;
+  background: var(--e-tono);
+  color: var(--e-sobre-tono);
+}
+
+.e-accion-contador {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.e-accion-contador .e-contador {
+  display: flex;
+  height: 46px;
+  border-color: transparent;
+  background: var(--e-tono);
+  color: var(--e-sobre-tono);
+}
+
+.e-producto :is(.e-accion, .e-accion-contador) {
+  margin-right: 12px;
+}
+
+@media (hover: hover) {
+  .e-app .e-accion:not(.e-accion--con):hover {
+    background: var(--e-tinta);
+    color: #fff;
+  }
+
+  .e-producto:hover .e-producto__retrato > .e-vaso {
+    transform: scale(1.04);
+  }
+}
+
+.e-productos--repisa {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 0;
+}
+
+.e-productos--repisa .e-hueso {
+  margin-right: 12px;
+}
+
+.e-producto--fila {
+  display: grid;
+  grid-template-columns: 1fr minmax(132px, auto);
+  align-items: center;
+  border-bottom: 1px solid var(--e-linea);
+}
+
+.e-resultados {
+  display: grid;
+  gap: 32px;
+}
+
+/* --- Páginas de categoría: la barra y el título, del color del sabor --- */
+.e-barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--e-aguado);
+  color: var(--e-tono-tinta);
+}
+
+.e-app .e-barra :focus-visible {
+  outline-offset: -3px;
+}
+
+.e-barra__contenido {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--e-alto-barra);
+}
+
+.e-app .e-barra__volver {
+  margin-left: -14px;
+}
+
+.e-app .e-barra__buscar {
+  margin-right: -12px;
+}
+
+.e-pestanas {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+
+.e-app .e-pestana {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-bottom: 1.5px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.e-pestana:last-child {
+  margin-right: 28px;
+}
+
+.e-app .e-pestana[aria-current] {
+  border-color: currentcolor;
+  font-weight: 500;
+}
+
+.e-pagina__titulo {
+  padding-block: 34px 26px;
+  background: var(--e-aguado);
+  color: var(--e-tono-tinta);
+}
+
+.e-app .e-pagina__titulo h1 {
+  font-size: clamp(2.75rem, 13vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.e-pagina {
+  min-height: 60svh;
+  padding-block: 28px 0;
+}
+
+.e-app .e-siguiente {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 64px calc(-1 * var(--e-margen)) 0;
+  padding: 26px var(--e-margen);
+  background: var(--e-tono);
+  color: var(--e-sobre-tono);
+  text-decoration: none;
+}
+
+.e-siguiente strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.e-siguiente svg {
+  align-self: center;
+}
+
+/* --- Barra del pedido: se va llenando --- */
+.e-barra-pedido {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  border-top: 1px solid var(--e-tinta);
+  background: var(--e-fondo);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: subir 0.4s var(--e-curva);
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.e-app .e-barra-pedido > button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 66px;
+  text-align: left;
+}
+
+.e-app .e-barra-pedido > button:focus-visible {
+  outline-offset: -4px;
+}
+
+.e-barra-pedido__nivel {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--colores));
+  opacity: 0.42;
+  transform: scaleX(var(--avance));
+  transform-origin: left;
+  transition: transform 0.7s var(--e-curva);
+}
+
+.e-barra-pedido__cantidad {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding-inline: 6px;
+  border-radius: var(--e-radio);
+  background: var(--e-tinta);
+  color: #fff;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  animation: entrar 0.35s var(--e-curva);
+}
+
+.e-barra-pedido__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.e-barra-pedido strong {
+  font-weight: 500;
+}
+
+.e-barra-pedido small {
+  white-space: nowrap;
+  font-size: 0.8125rem;
+}
+
+.e-barra-pedido__total {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Pie --- */
+.e-pie {
+  border-top: 1px solid var(--e-linea);
+}
+
+.e-pie__contenido {
+  display: grid;
+  gap: 28px;
+  padding-block: 32px 40px;
+}
+
+.e-pie__marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.e-pie__marca strong {
+  font-size: 1.375rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.e-pie__marca img {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--e-radio);
+  object-fit: cover;
+}
+
+.e-app .e-pie section h2 {
+  margin-bottom: 4px;
+  font: 500 1rem/1.45 var(--e-letra);
+  letter-spacing: 0;
+}
+
+.e-pie :is(p, li) {
+  color: var(--e-tinta-2);
+}
+
+.e-pie__horario li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 3px;
+}
+
+.e-pie__horario li > span:last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.e-pie__horario .e-pie__hoy {
+  color: var(--e-tinta);
+}
+
+.e-app .e-pie .e-enlace {
+  margin-right: 18px;
+}
+
+@media (min-width: 768px) {
+  .e-productos--repisa {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px 0;
+  }
+
+  .e-producto__retrato {
+    height: 280px;
+  }
+
+  .e-producto__retrato > .e-vaso {
+    height: 256px;
+    margin-bottom: -3.7px;
+  }
+
+  .e-producto__retrato > .e-foto {
+    height: 240px;
+  }
+
+  .e-producto__textos {
+    padding-right: 24px;
+  }
+
+  .e-producto--repisa :is(.e-accion, .e-accion-contador) {
+    width: 180px;
+  }
+
+  .e-productos--fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
+  }
+
+  .e-pagina__titulo {
+    padding-block: 56px 40px;
+  }
+
+  .e-pagina {
+    padding-top: 40px;
+  }
+
+  .e-app .e-siguiente {
+    margin: 96px 0 64px;
+    padding: 36px 24px;
+  }
+
+  .e-siguiente strong {
+    font-size: 2.5rem;
+  }
+
+  .e-pie__contenido {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .e-pie__marca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .e-productos--repisa {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .e-pie__contenido {
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, 1fr);
+    gap: 32px 56px;
+  }
+}

@@ -36,7 +36,7 @@
 Formato: `tipo(alcance): descripción`, en español.
 
 - **Tipos:** `feat`, `fix`, `refactor`, `style`, `docs`, `chore`.
-- **Alcances:** `core`, `maestro`, `zero`, `parchaos`, `gaman`, `plantilla`, `disenos`, `vitrina`, `brasa`, `vite`, `api`, `supabase`.
+- **Alcances:** `core`, `maestro`, `zero`, `parchaos`, `gaman`, `plantilla`, `disenos`, `vitrina`, `brasa`, `escarcha`, `vite`, `api`, `supabase`.
 - Un commit por cambio completo, con `npm run build` antes.
 
 ```

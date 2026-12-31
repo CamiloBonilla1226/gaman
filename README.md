@@ -10,6 +10,7 @@ Gaman desarrolla sitios web y paneles de administración para negocios locales. 
 | `/parchaos` · `/parchaos/admin` | PAR CHAOS: sitio público y panel |
 | `/diseno-vitrina` · `/diseno-vitrina/carta-fisica` · `/diseno-vitrina/admin` | Muestra del diseño Vitrina, con datos de ejemplo |
 | `/diseno-brasa` · `/diseno-brasa/carta-fisica` · `/diseno-brasa/admin` | Muestra del diseño Brasa (comidas rápidas), con datos de ejemplo |
+| `/diseno-escarcha` · `/diseno-escarcha/carta-fisica` · `/diseno-escarcha/admin` | Muestra del diseño Escarcha (granizados), con datos de ejemplo |
 
 ## Instalar y correr
 
@@ -32,7 +33,7 @@ Abre `http://localhost:5173`.
 ## Agregar un negocio
 
 1. Regístralo en Supabase y copia su `id`.
-2. Elige el diseño y copia su carpeta a `src/negocios/<slug>`: `src/plantilla-negocio` (Clásico), `src/disenos/vitrina` (Vitrina) o `src/disenos/brasa` (Brasa).
+2. Elige el diseño y copia su carpeta a `src/negocios/<slug>`: `src/plantilla-negocio` (Clásico), `src/disenos/vitrina` (Vitrina), `src/disenos/brasa` (Brasa) o `src/disenos/escarcha` (Escarcha).
 3. Agrégalo en `src/negocios/registro.js`.
 4. Cambia `SLUG`, los textos, los colores y las imágenes en su carpeta.
 5. Prueba, haz commit y push.

@@ -1,5 +1,20 @@
 # Registro de cambios
 
+## 1.4.0 — 2026-12-30
+
+### Nuevo
+- Diseño **Escarcha**, para granizados, raspados y bebidas frías: menú digital y carta física propios, con el mismo panel de siempre. Muestra en `/diseno-escarcha`, `/diseno-escarcha/carta-fisica` y `/diseno-escarcha/admin`.
+- **No necesita fotos:** cada bebida es un vaso dibujado con el color de sus sabores, que salen del nombre. Si el dueño sube una foto, se usa la foto.
+- **Armar el pedido es ver el vaso:** al elegir tamaño, sabores y adiciones, el vaso crece y se pinta. En el pedido, cada línea muestra el suyo.
+- **Para vender más:** los sabores de hoy en el inicio (tocar uno abre el producto con ese sabor puesto), una barra de pedido que se llena hasta el domicilio gratis, la mejora de tamaño por la diferencia de precio y repetir el último pedido. El licor no se sugiere a quien no lo pidió.
+- **Carta física:** las categorías llenan la pantalla como capas y cada una es una tabla de precios por tamaño.
+
+### Panel
+- Solo en Escarcha, la imagen del producto es opcional. El aspecto del panel no cambia.
+
+### Sin cambios
+- ZÉRO, PAR CHAOS, Vitrina, Brasa y Supabase.
+
 ## 1.3.0 — 2026-12-30
 
 ### Nuevo

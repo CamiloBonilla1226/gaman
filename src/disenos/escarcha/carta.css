@@ -1,0 +1,30 @@
+/* Diseño Escarcha: menú digital y carta del local para granizados, raspados y bebidas frías.
+
+   El color lo pone el sabor. Los productos son vasos dibujados que se tiñen con lo que llevan (ver
+   lib/color.js), y la página toma, muy aguado, el color del que se está mirando. Todo lo demás se
+   calla: una sola letra en pesos ligeros, líneas finas y esquinas casi rectas, como hielo cortado.
+   Los vasos siempre están de pie sobre una línea. No hay sombras, tarjetas ni recuadros.
+   Todas las clases empiezan por "e-", para no cruzarse con las del panel (panel.css).
+
+   --e-tono y sus compañeros los pone cada pieza con tono() (lib/color.js); los de aquí son los de
+   una parte sin sabor. El color de los botones es --e-tinta. */
+:root {
+  --e-tinta: #0f1e27;
+  --e-tinta-2: #56666f;
+  --e-linea: #dde4e8;
+  --e-fondo: #ffffff;
+  --e-superficie: #f1f5f7;
+  --e-error: #b3261e;
+
+  --e-tono: #a9d3e6;
+  --e-tono-tinta: #0f1e27;
+  --e-sobre-tono: #0f1e27;
+  --e-aguado: #eaf4f8;
+
+  --e-letra: 'Host Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --e-radio: 3px;
+  --e-margen: 20px;
+  --e-alto-barra: 60px;
+  --e-curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
