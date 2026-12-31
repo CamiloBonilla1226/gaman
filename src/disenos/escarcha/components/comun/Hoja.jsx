@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSwipeParaCerrar } from '../../hooks/useSwipeParaCerrar'
+import { tono } from '../../lib/color'
 import { Icono } from './Icono'
 
 // Panel sobre la página: en el celular sube desde abajo; en computador se centra o, con
@@ -7,8 +8,9 @@ import { Icono } from './Icono'
 // Escape y devuelve el foco al botón que la abrió.
 //
 // Queda montada con `abierta` en false para poder animar la salida: mientras se va, sigue
-// mostrando lo último que tenía. `pie` queda fijo abajo; el resto se desplaza.
-export function Hoja({ abierta, titulo, lado = 'centro', encabezado = null, pie = null, onCerrar, children }) {
+// mostrando lo último que tenía. `pie` queda fijo abajo; el resto se desplaza. `color`:
+// el del producto, para pintar el fondo donde va su vaso.
+export function Hoja({ abierta, titulo, lado = 'centro', encabezado = null, pie = null, color, onCerrar, children }) {
   const dialogoRef = useRef(null)
   const [visto, setVisto] = useState({ children, pie, encabezado, titulo })
   if (abierta && (visto.children !== children || visto.pie !== pie || visto.encabezado !== encabezado)) {
@@ -32,7 +34,7 @@ export function Hoja({ abierta, titulo, lado = 'centro', encabezado = null, pie 
       ref={dialogoRef}
       className={`e-hoja e-hoja--${lado}`}
       aria-label={visto.titulo}
-      style={swipe.estilo}
+      style={color ? { ...tono(color), ...swipe.estilo } : swipe.estilo}
       onCancel={(evento) => {
         evento.preventDefault()
         onCerrar()

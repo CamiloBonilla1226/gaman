@@ -6,7 +6,7 @@ export function estadoCarga({ cargando, error, vacio, cosa, consejo, onReintenta
       <div role="status">
         <span className="e-oculto">Cargando {cosa}</span>
         <span className="e-hueso e-hueso--titulo" />
-        <div className="e-productos e-productos--tarjeta">
+        <div className="e-productos e-productos--repisa">
           {[0, 1, 2, 3].map((indice) => (
             <span key={indice} className="e-hueso e-hueso--tarjeta" />
           ))}

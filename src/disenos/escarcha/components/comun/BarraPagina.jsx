@@ -4,8 +4,8 @@ import { Icono } from './Icono'
 import { negocioConfig } from '../../config/negocio.config'
 import { DESDE_ADENTRO, useVolver } from '../../hooks/useVolver'
 
-// Barra fija de las páginas de categoría: volver, las demás categorías y, en la carta, buscar (en
-// el menú, buscar está en el dock). Pasar de una categoría a otra reemplaza la página en el
+// Barra fija de las páginas de categoría: volver, las demás categorías y buscar.
+// Pasar de una categoría a otra reemplaza la página en el
 // historial, así "atrás" siempre lleva al inicio.
 // `raiz` es donde empiezan las rutas de las categorías; `inicio`, la página a la que se vuelve.
 export function BarraPagina({ secciones, activa, inicio, raiz, buscar }) {
@@ -45,11 +45,9 @@ export function BarraPagina({ secciones, activa, inicio, raiz, buscar }) {
             </Link>
           ))}
         </nav>
-        {buscar && (
-          <Link to={buscar} state={DESDE_ADENTRO} className="e-boton-icono e-barra__buscar" aria-label="Buscar">
-            <Icono nombre="buscar" />
-          </Link>
-        )}
+        <Link to={buscar} state={DESDE_ADENTRO} className="e-boton-icono e-barra__buscar" aria-label="Buscar">
+          <Icono nombre="buscar" />
+        </Link>
       </div>
     </div>
   )

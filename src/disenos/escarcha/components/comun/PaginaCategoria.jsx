@@ -1,14 +1,15 @@
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { BarraPagina } from './BarraPagina'
-import { Foto } from './Foto'
 import { Icono } from './Icono'
 import { useSwipeNavegacion } from '../../hooks/useSwipeNavegacion'
 import { useVolver } from '../../hooks/useVolver'
+import { HIELO, tono } from '../../lib/color'
 
-// Página de una categoría, igual en el menú y en la carta: barra, título, sus productos
+// Página de una categoría, igual en el menú y en la carta: barra y título del color de la
+// categoría, sus productos
 // (`children(seccion)`) y la siguiente al final. Deslizar a los lados pasa de categoría; en la
 // primera, hacia la derecha vuelve al inicio.
-export function PaginaCategoria({ secciones, inicio, raiz, buscar = null, children }) {
+export function PaginaCategoria({ secciones, inicio, raiz, buscar, children }) {
   const { categoria } = useParams()
   const { state } = useLocation()
   const navegar = useNavigate()
@@ -27,24 +28,18 @@ export function PaginaCategoria({ secciones, inicio, raiz, buscar = null, childr
   const seccion = secciones[indice]
   const siguiente = secciones[indice + 1]
   return (
-    <div className="e-pagina-categoria" onTouchStart={swipe.onTouchStart} onTouchEnd={swipe.onTouchEnd}>
+    <div className="e-pagina-categoria" style={tono(seccion.color ?? HIELO)} onTouchStart={swipe.onTouchStart} onTouchEnd={swipe.onTouchEnd}>
       <BarraPagina secciones={secciones} activa={seccion} inicio={inicio} raiz={raiz} buscar={buscar} />
+      <header className="e-pagina__titulo">
+        <h1 className="e-ancho">{seccion.nombre}</h1>
+      </header>
       <main key={seccion.id} className="e-ancho e-pagina">
-        <h1 className="e-pagina__titulo">
-          {seccion.nombre}
-          <span className="e-pagina__cantidad" aria-hidden="true">
-            {seccion.cantidad}
-          </span>
-        </h1>
         {children(seccion)}
         {siguiente && (
-          <Link to={`${raiz}/${siguiente.ruta}`} replace state={state} className="e-siguiente">
-            <Foto src={siguiente.foto} nombre={siguiente.nombre} />
-            <span className="e-siguiente__textos">
-              <small>Sigue con</small>
-              <strong>{siguiente.nombre}</strong>
-            </span>
-            <Icono nombre="adelante" />
+          <Link to={`${raiz}/${siguiente.ruta}`} replace state={state} className="e-siguiente" style={tono(siguiente.color ?? HIELO)}>
+            <small>Sigue</small>
+            <strong>{siguiente.nombre}</strong>
+            <Icono nombre="adelante" tamano={24} />
           </Link>
         )}
       </main>
