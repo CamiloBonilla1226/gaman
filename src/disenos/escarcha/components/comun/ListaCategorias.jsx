@@ -1,45 +1,31 @@
 import { Link } from 'react-router-dom'
-import { Foto } from './Foto'
-import { Icono } from './Icono'
-import { IconoCategoria } from '../inicio/IconoCategoria'
 import { DESDE_ADENTRO } from '../../hooks/useVolver'
+import { HIELO, tono } from '../../lib/color'
 import { cuantos } from '../../lib/secciones'
+
+// Las que no son bebidas (papas, adiciones) alternan dos tonos de hielo, para que no se junten.
+const NEUTROS = [HIELO, '#c3d8e2']
 
 const cantidadDe = ({ cantidad, adiciones }) => (adiciones ? cuantos(cantidad, 'adición', 'adiciones') : cuantos(cantidad))
 
-function Lista({ secciones, raiz, forma }) {
-  if (secciones.length === 0) return null
-  const grande = forma === 'grandes'
-  return (
-    <ul className={`e-categorias e-categorias--${forma}`}>
-      {secciones.map((seccion) => (
-        <li key={seccion.id}>
-          <Link to={`${raiz}/${seccion.ruta}`} state={DESDE_ADENTRO} className="e-categoria">
-            <Foto src={seccion.foto} nombre={seccion.nombre} />
-            <span className="e-categoria__textos">
-              <strong>
-                {grande && <IconoCategoria clave={seccion.icono} tamano={20} />}
-                {seccion.nombre}
-              </strong>
-              <small>{cantidadDe(seccion)}</small>
-            </span>
-            {!grande && <Icono nombre="adelante" />}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-// Entradas a las categorías; cada una abre su página. `forma`: "lista" (menú digital) o "tablero"
-// (carta del local, renglones grandes). Las `principales` (las que el dueño ancló al inicio) van
-// antes, con foto grande y su ícono.
-export function ListaCategorias({ secciones, principales = [], raiz, forma = 'lista' }) {
+// Entradas a las categorías, apiladas como las capas de un granizado: cada una con el color de su
+// sabor. Las `principales` (las que el dueño ancló al inicio) son más altas. `forma`: "capas" (menú
+// digital) o "completa" (carta del local, que llena la pantalla).
+export function ListaCategorias({ secciones, principales = [], raiz, forma = 'capas' }) {
   const esPrincipal = ({ id }) => principales.some((categoria) => categoria.id === id)
+  const orden = [...secciones].sort((a, b) => esPrincipal(b) - esPrincipal(a))
   return (
-    <nav aria-label="Categorías">
-      <Lista secciones={secciones.filter(esPrincipal)} raiz={raiz} forma="grandes" />
-      <Lista secciones={secciones.filter((seccion) => !esPrincipal(seccion))} raiz={raiz} forma={forma} />
+    <nav className={`e-capas e-capas--${forma}`} aria-label="Categorías">
+      <ul>
+        {orden.map((seccion, indice) => (
+          <li key={seccion.id} className={esPrincipal(seccion) ? 'e-capa e-capa--principal' : 'e-capa'} style={tono(seccion.color ?? NEUTROS[indice % 2])}>
+            <Link to={`${raiz}/${seccion.ruta}`} state={DESDE_ADENTRO}>
+              <strong>{seccion.nombre}</strong>
+              <span>{cantidadDe(seccion)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   )
 }
