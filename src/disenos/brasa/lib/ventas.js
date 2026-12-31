@@ -36,6 +36,13 @@ export function productoEstrella(destacados) {
   return conFoto.find((producto) => producto.etiqueta === 'mas_vendido') ?? conFoto[0] ?? null
 }
 
+// Los que se deslizan en la portada: el producto estrella y, después, los demás destacados con foto.
+export function productosPortada(destacados, maximo = 3) {
+  const estrella = productoEstrella(destacados)
+  if (!estrella) return []
+  return [estrella, ...destacados.filter((producto) => producto.imagen_url && producto !== estrella)].slice(0, maximo)
+}
+
 export const conDescuento = (productos) => productos.filter((producto) => precioTarjeta(producto).anterior)
 
 // La opción que sigue en precio a la elegida, con lo que cuesta pasarse a ella.
