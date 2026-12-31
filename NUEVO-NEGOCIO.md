@@ -24,7 +24,7 @@ Guarda el `id` que devuelve. Es el `negocio_id`.
 | Vitrina | Claro, con fotos grandes y una página para cada categoría | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
 | Brasa | Comidas rápidas: minimalista, con las fotos como protagonistas y herramientas para vender más por pedido. Carta física en oscuro | `/diseno-brasa` y `/diseno-brasa/carta-fisica` | `src/disenos/brasa` |
 | Escarcha | Bares de granizados con licor, cocteles y cervezas: oscuro, con las bebidas dibujadas. No necesita fotos | `/diseno-escarcha` y `/diseno-escarcha/carta-fisica` | `src/disenos/escarcha` |
-| Persiana | Granizados de esquina para público joven: urbano, con nombres pintados sobre una cortina metálica y una sola luz naranja. Se pide con un toque. No necesita fotos | `/diseno-persiana` y `/diseno-persiana/carta-fisica` | `src/disenos/persiana` |
+| Persiana | Granizados de esquina para público joven: urbano y minimalista, con letra pequeña, mucho aire y una sola línea de luz naranja. Se pide con un toque. No necesita fotos | `/diseno-persiana` y `/diseno-persiana/carta-fisica` | `src/disenos/persiana` |
 
 El panel es igual en todos.
 
@@ -90,8 +90,8 @@ En Escarcha, conviene explicarle al dueño:
 
 En Persiana, conviene explicarle al dueño:
 
-- El producto **destacado** con la etiqueta **Más pedido** es el que se ve bajo la cortina al abrir el menú. Con el negocio cerrado, la luz sale apagada.
-- La frase de inicio se pinta en la cortina si tiene hasta 40 letras; más larga, sale en letra normal.
+- El producto **destacado** con la etiqueta **Más pedido** es el que se ve sobre la línea de luz al abrir el menú. Con el negocio cerrado, la línea sale apagada.
+- La frase de inicio se ve mejor corta, de tres a cinco palabras.
 - Si un producto tiene de dos a tres tamaños y no pide sabores, los tamaños salen en la lista y se agregan con un toque.
 - **Sin licor, Suave o Cargado** sale de lo que escriba: un licor o cerveza es suave; dos licores, un shot, o "doble" o "cargado" junto a un licor es cargado. "Sin licor" solo aparece si lo dice el producto o su categoría, o si es agua, jugo, gaseosa o malteada.
 
