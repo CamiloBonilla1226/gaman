@@ -178,14 +178,6 @@ export function FormularioProducto({ categorias, productoInicial, onGuardar, onC
   const enviar = async (evento) => {
     evento.preventDefault()
 
-    // La imagen es obligatoria (nombre y precio ya lo son vía el atributo `required` nativo
-    // del input, pero no hay forma de marcar así un campo que se llena subiendo un archivo
-    // o pegando una URL, así que se valida a mano aquí).
-    if (!valores.imagen_url.trim()) {
-      setErrorImagen('La imagen es obligatoria: sube un archivo o pega una URL.')
-      return
-    }
-
     let variantesValidas = []
     if (tieneVariantes) {
       variantesValidas = variantes
@@ -484,7 +476,7 @@ export function FormularioProducto({ categorias, productoInicial, onGuardar, onC
       </div>
 
       <div className="campo campo-imagen">
-        <span>Imagen del producto (obligatoria)</span>
+        <span>Imagen del producto (opcional: sin ella se dibuja el vaso)</span>
 
         <ImagenProducto src={valores.imagen_url} alt={valores.nombre || 'Vista previa'} relacionAspecto="4 / 3" prioridad />
 
