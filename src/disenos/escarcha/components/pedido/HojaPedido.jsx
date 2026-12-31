@@ -38,7 +38,7 @@ const paraGuardar = (item) => ({
 
 // El pedido completo en una sola hoja: revisar → datos de entrega → enviado. `paso` llega de
 // afuera porque cada uno es una entrada del historial ("atrás" vuelve de los datos al pedido).
-export function HojaPedido({ abierta, paso, carrito, ofertas, datosPago, horario, sugerencias, puedeEditar, onEditar, onAbrir, onAgregar, onContinuar, onEnviado, onVolver, onCerrar }) {
+export function HojaPedido({ abierta, paso, carrito, ofertas, datosPago, horario, sugerencias, vasoDe, puedeEditar, onEditar, onAbrir, onAgregar, onContinuar, onEnviado, onVolver, onCerrar }) {
   // Sin esto cada pantalla que muestra el menú pediría la lista de pedidos.
   const { crearPedido } = usePedidos({ cargar: false })
   const [datos, setDatos] = useState(datosIniciales)
@@ -159,6 +159,7 @@ export function HojaPedido({ abierta, paso, carrito, ofertas, datosPago, horario
           total={total}
           ofertas={ofertas}
           sugerencias={sugerencias}
+          vasoDe={vasoDe}
           puedeEditar={puedeEditar}
           onEditar={onEditar}
           onCambiarCantidad={carrito.cambiarCantidad}

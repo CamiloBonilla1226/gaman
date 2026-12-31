@@ -5,13 +5,13 @@
   gap: 10px 12px;
   align-items: center;
   padding: 14px 16px;
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
   background: var(--e-superficie);
   font-size: 0.9375rem;
 }
 
 .e-avance svg {
-  color: var(--e-realce);
+  color: var(--e-tinta);
 }
 
 .e-avance__pista {
@@ -24,7 +24,7 @@
   content: '';
   display: block;
   height: 100%;
-  background: var(--e-marca);
+  background: var(--e-tinta);
   transform: scaleX(var(--avance));
   transform-origin: left;
   transition: transform 0.5s var(--e-curva);
@@ -37,12 +37,18 @@
   border-bottom: 1px solid var(--e-linea);
 }
 
-.e-linea__foto {
+.e-linea__retrato {
+  display: flex;
   flex: none;
-  width: 68px;
-  height: 68px;
-  border-radius: 14px;
-  font-size: 1.375rem;
+  justify-content: center;
+  width: 58px;
+  height: 80px;
+}
+
+.e-linea__retrato > .e-foto {
+  width: 58px;
+  height: 72px;
+  aspect-ratio: auto;
 }
 
 .e-linea__textos {
@@ -119,13 +125,29 @@
   text-align: left;
 }
 
-.e-sugerido__abrir .e-foto {
-  margin-bottom: 6px;
-  border-radius: 16px;
+.e-sugerido__retrato {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 132px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--e-tinta);
+}
+
+.e-sugerido__retrato > .e-vaso {
+  height: 122px;
+  margin-bottom: -2px;
+}
+
+.e-sugerido__retrato > .e-foto {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: var(--e-radio) var(--e-radio) 0 0;
 }
 
 .e-sugerido__abrir small {
-  color: var(--e-realce);
+  color: var(--e-tinta);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -142,7 +164,7 @@
 .e-sugerido__agregar svg {
   box-sizing: content-box;
   padding: 7px;
-  border-radius: 10px;
+  border-radius: var(--e-radio);
   background: var(--e-superficie);
 }
 
@@ -163,7 +185,7 @@
   height: 52px;
   padding: 0 16px;
   border: 1px solid color-mix(in srgb, var(--e-tinta-2) 45%, var(--e-fondo));
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
   background: var(--e-fondo);
   font-weight: 400;
 }
@@ -185,7 +207,7 @@
 
 .e-aviso {
   padding: 12px 14px !important;
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
   background: var(--e-superficie);
 }
 
@@ -238,8 +260,8 @@
 .e-app .e-efectivo__opciones button {
   min-height: 46px;
   border: 1px solid var(--e-linea);
-  border-radius: var(--e-radio-boton);
-  font-size: 0.9375rem;
+  border-radius: var(--e-radio);
+  font-size: 0.875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -265,7 +287,7 @@
   align-items: flex-start;
   gap: 10px;
   padding: 14px;
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
   border: 1px solid var(--e-linea);
   cursor: pointer;
 }
@@ -296,14 +318,14 @@
 .e-segmentos {
   display: flex;
   padding: 4px;
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
   background: var(--e-superficie);
 }
 
 .e-app .e-segmentos button {
   flex: 1;
   min-height: 40px;
-  border-radius: 9px;
+  border-radius: var(--e-radio);
   color: var(--e-tinta-2);
   font-weight: 500;
 }
@@ -319,7 +341,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
   background: var(--e-superficie);
   text-align: left;
 }
@@ -344,7 +366,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--e-realce);
+  color: var(--e-tinta);
   font-size: 0.9375rem;
   font-weight: 500;
 }
@@ -369,8 +391,9 @@
 }
 
 .e-app .e-enviado h2 {
-  font-size: 2rem;
-  letter-spacing: -0.02em;
+  font-size: 2.25rem;
+  font-weight: 300;
+  letter-spacing: -0.04em;
 }
 
 .e-enviado__marca {
@@ -379,7 +402,7 @@
   width: 56px;
   height: 56px;
   margin-bottom: 12px;
-  border-radius: 18px;
-  background: var(--e-marca);
-  color: var(--e-sobre-marca);
+  border-radius: var(--e-radio);
+  background: var(--e-tinta);
+  color: #fff;
 }

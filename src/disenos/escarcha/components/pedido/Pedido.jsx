@@ -1,6 +1,6 @@
 import { Contador } from '../comun/Contador'
-import { Foto } from '../comun/Foto'
 import { Icono } from '../comun/Icono'
+import { Retrato } from '../comun/Retrato'
 import { enPesos, precioTarjeta } from '../../lib/precios'
 import { evaluarOfertas } from '../../lib/tiposOferta'
 import { textoAdiciones } from '../../lib/adiciones'
@@ -19,7 +19,7 @@ function AvanceOferta({ ofertas, total }) {
   )
 }
 
-function Linea({ item, onEditar, onCambiarCantidad }) {
+function Linea({ item, vaso, onEditar, onCambiarCantidad }) {
   const { adiciones: elegidas, nota } = separarNota(item.opcionesElegidas)
   const adiciones = textoAdiciones(elegidas)
   const detalles = [
@@ -31,7 +31,9 @@ function Linea({ item, onEditar, onCambiarCantidad }) {
 
   return (
     <li className="e-linea">
-      <Foto src={item.imagenUrl} nombre={item.nombre} className="e-linea__foto" />
+      <span className="e-linea__retrato">
+        <Retrato producto={{ imagen_url: item.imagenUrl, nombre: item.nombre, vaso }} />
+      </span>
       <div className="e-linea__textos">
         <strong>{item.nombre}</strong>
         {detalles.map((detalle) => (
@@ -53,7 +55,8 @@ function Linea({ item, onEditar, onCambiarCantidad }) {
 
 // Contenido del pedido: el avance de la oferta, las líneas y sugerencias para completarlo.
 // `puedeEditar(item)`: si el producto sigue en el menú (una adición suelta no tiene detalle).
-export function Pedido({ items, total, ofertas, sugerencias, puedeEditar, onEditar, onCambiarCantidad, onAbrir, onAgregar, onVerMenu }) {
+// `vasoDe(item)`: su vaso, pintado con los sabores que eligió.
+export function Pedido({ items, total, ofertas, sugerencias, vasoDe, puedeEditar, onEditar, onCambiarCantidad, onAbrir, onAgregar, onVerMenu }) {
   if (items.length === 0) {
     return (
       <div className="e-vacio">
@@ -74,6 +77,7 @@ export function Pedido({ items, total, ofertas, sugerencias, puedeEditar, onEdit
           <Linea
             key={item.itemId}
             item={item}
+            vaso={vasoDe(item)}
             onEditar={puedeEditar(item) ? () => onEditar(item) : null}
             onCambiarCantidad={onCambiarCantidad}
           />
@@ -88,7 +92,9 @@ export function Pedido({ items, total, ofertas, sugerencias, puedeEditar, onEdit
             {sugerencias.map(({ producto, completa }) => (
               <article key={producto.id} className={`e-sugerido${completa ? ' e-sugerido--completa' : ''}`}>
                 <button type="button" className="e-sugerido__abrir" onClick={() => onAbrir(producto)}>
-                  <Foto src={producto.imagen_url} nombre={producto.nombre} />
+                  <span className="e-sugerido__retrato">
+                    <Retrato producto={producto} />
+                  </span>
                   <span>{producto.nombre}</span>
                   {completa && <small>Con esto el domicilio es gratis</small>}
                 </button>
