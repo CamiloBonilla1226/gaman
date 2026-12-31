@@ -1,0 +1,39 @@
+/* Diseño Persiana: menú digital y carta del local para negocios de granizados que venden de noche y
+   a pie de calle.
+
+   Es un local de esquina: afuera, la cortina metálica con los nombres pintados encima; adentro, una
+   sola luz naranja, como la de los postes. Esa luz (--p-luz) es el único color y solo se enciende en
+   lo que se puede tocar para pedir y en el local cuando está abierto.
+   La letra pintada (--p-letra-pintada) se estira o se aprieta para que cada nombre llene la cortina
+   (ver components/comun/Pintado.jsx). Esquinas rectas, sin sombras y sin tarjetas.
+   Todas las clases empiezan por "p-", para no cruzarse con las del panel (panel.css). */
+:root {
+  --p-fondo: #131416;
+  --p-acero: #212327;
+  --p-superficie: #1d1f22;
+  --p-linea: #33363b;
+  --p-tinta: #f1efea;
+  --p-tinta-2: #a6a8ab;
+  --p-luz: #ff8f2b;
+  --p-sobre-luz: #17110a;
+  --p-error: #ff9d8c;
+
+  /* Una lama de la cortina: brillo arriba, curva y la junta oscura. Se repite cada --p-lama. */
+  --p-lama: 16px;
+  --p-lamas: repeating-linear-gradient(
+    #35383d 0 1px,
+    #26282c 1px 5px,
+    #1e2023 11px,
+    #17181a 14px,
+    #0c0d0e 15px var(--p-lama)
+  );
+  /* Las mismas juntas, para pasar por encima de lo que está pintado. */
+  --p-juntas: repeating-linear-gradient(transparent 0 9px, rgb(12 13 14 / 0.28) 14px, rgb(12 13 14 / 0.85) 15px var(--p-lama));
+
+  --p-letra: 'Archivo', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --p-letra-pintada: 'Anybody', 'Arial Black', system-ui, sans-serif;
+
+  --p-margen: 20px;
+  --p-alto-barra: 56px;
+  --p-curva: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
