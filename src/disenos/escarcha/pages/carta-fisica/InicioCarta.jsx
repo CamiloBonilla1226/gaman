@@ -4,23 +4,22 @@ import { ListaCategorias } from '../../components/comun/ListaCategorias'
 import { negocioConfig } from '../../config/negocio.config'
 import { DESDE_ADENTRO } from '../../hooks/useVolver'
 
-// Portada de la carta del local: el nombre y las categorías en renglones grandes, como el tablero
-// que cuelga sobre el mostrador.
+// Portada de la carta del local: las categorías llenan la pantalla como las capas de un granizado.
 export function InicioCarta() {
   const { estado, secciones } = useOutletContext()
   return (
-    <main className="e-ancho e-carta-inicio">
-      <header className="e-carta-portada">
-        <img src={negocioConfig.logo} alt="" width="72" height="72" />
+    <main className="e-carta-inicio">
+      <header className="e-ancho e-encabezado">
+        <img src={negocioConfig.logo} alt="" width="36" height="36" />
         <div>
           <h1>{negocioConfig.nombre}</h1>
-          <p>Elige aquí y pide en el mostrador</p>
+          <span className="e-estado">Elige aquí y pide en el mostrador</span>
         </div>
         <Link to="/carta-fisica/buscar" state={DESDE_ADENTRO} className="e-boton-icono" aria-label="Buscar en la carta">
-          <Icono nombre="buscar" tamano={24} />
+          <Icono nombre="buscar" tamano={22} />
         </Link>
       </header>
-      {estado ?? <ListaCategorias secciones={secciones} raiz="/carta-fisica" forma="tablero" />}
+      {estado ? <div className="e-ancho">{estado}</div> : <ListaCategorias secciones={secciones} raiz="/carta-fisica" forma="completa" />}
     </main>
   )
 }

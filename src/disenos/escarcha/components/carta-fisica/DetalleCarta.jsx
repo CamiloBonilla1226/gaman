@@ -1,10 +1,12 @@
-import { Foto } from '../comun/Foto'
 import { Hoja } from '../comun/Hoja'
+import { Muestras } from '../comun/Muestras'
 import { Precio } from '../comun/Precio'
+import { Retrato, tieneRetrato } from '../comun/Retrato'
 import { cantidadAdiciones, admiteAdiciones } from '../../lib/adiciones'
 import { enPesos } from '../../lib/precios'
 import { varianteCartaFisica } from '../../lib/preciosCartaFisica'
 import { cuantos } from '../../lib/secciones'
+import { colorPrincipal } from '../../lib/vasos'
 import { variantesDisponibles } from '../../lib/variantes'
 
 function Lista({ titulo, nota, filas }) {
@@ -36,9 +38,13 @@ export function DetalleCarta({ abierta, producto, adiciones, sabores, onCerrar }
   const admite = (variantes.length > 0 ? variantes : [null]).some((variante) => admiteAdiciones(cantidadAdiciones(producto, variante)))
 
   return (
-    <Hoja abierta={abierta} titulo={producto.nombre} onCerrar={onCerrar}>
+    <Hoja abierta={abierta} titulo={producto.nombre} color={colorPrincipal(producto.vaso) ?? '#a9d3e6'} onCerrar={onCerrar}>
       <div className="e-detalle">
-        {producto.imagen_url && <Foto src={producto.imagen_url} nombre={producto.nombre} prioridad className="e-detalle__foto" />}
+        {tieneRetrato(producto) && (
+          <div className={`e-detalle__retrato${producto.imagen_url ? ' e-detalle__retrato--foto' : ''}`}>
+            <Retrato producto={producto} prioridad />
+          </div>
+        )}
         <div className="e-detalle__contenido">
           <div className="e-detalle__intro">
             <h2>{producto.nombre}</h2>
@@ -51,16 +57,17 @@ export function DetalleCarta({ abierta, producto, adiciones, sabores, onCerrar }
             filas={variantes.map((variante) => ({
               id: variante.id,
               nombre: variante.nombre,
-              detalle: [variante.descripcion, variante.cantidad_sabores > 0 && cuantos(variante.cantidad_sabores, 'sabor', 'sabores')].filter(Boolean).join(', '),
+              detalle: [variante.descripcion, variante.cantidad_sabores > 0 && !/sabor/i.test(variante.descripcion ?? '') && cuantos(variante.cantidad_sabores, 'sabor', 'sabores')].filter(Boolean).join(', '),
               precio: enPesos(variante.precio),
             }))}
           />
           {llevaSabores && (
-            <Lista
-              titulo="Sabores"
-              nota={variantes.length === 0 ? `Elige ${producto.cantidad_sabores}` : 'Los de hoy'}
-              filas={sabores.map(({ id, nombre, descripcion }) => ({ id, nombre, detalle: descripcion }))}
-            />
+            <section className="e-grupo">
+              <h3>
+                Sabores <span className="e-grupo__nota">{variantes.length === 0 ? `Elige ${producto.cantidad_sabores}` : 'Los de hoy'}</span>
+              </h3>
+              <Muestras sabores={sabores} />
+            </section>
           )}
           {admite && (
             <Lista

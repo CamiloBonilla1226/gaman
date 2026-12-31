@@ -1,5 +1,5 @@
 import { useOutletContext } from 'react-router-dom'
-import { FilaCarta } from '../../components/carta-fisica/FilaCarta'
+import { TablaCarta } from '../../components/carta-fisica/TablaCarta'
 import { ListaCategorias } from '../../components/comun/ListaCategorias'
 import { PaginaBuscar, SinResultados } from '../../components/comun/PaginaBuscar'
 
@@ -12,13 +12,7 @@ export function BuscarCarta() {
         if (!coincide) return <ListaCategorias secciones={secciones} raiz="/carta-fisica" />
         const productos = visibles.filter(coincide)
         if (productos.length === 0) return <SinResultados texto={texto} />
-        return (
-          <ul className="e-carta-lista">
-            {productos.map((producto) => (
-              <FilaCarta key={producto.id} producto={producto} onAbrir={abrirProducto} />
-            ))}
-          </ul>
-        )
+        return <TablaCarta productos={productos} onAbrir={abrirProducto} />
       }}
     </PaginaBuscar>
   )
