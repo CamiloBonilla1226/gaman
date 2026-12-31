@@ -1,19 +1,4 @@
-/* --- Portada --- */
-/* El bloque de color termina a media tarjeta: el producto estrella queda montado en el borde. */
-.b-portada {
-  background: linear-gradient(var(--b-marca) calc(100% - 96px), var(--b-fondo) 0);
-  color: var(--b-sobre-marca);
-}
-
-.b-portada--sola {
-  padding-bottom: 28px;
-  background: var(--b-marca);
-}
-
-.b-app .b-portada :focus-visible {
-  outline-color: var(--b-acento);
-}
-
+/* --- Portada: la frase y los productos que abren el menú --- */
 .b-encabezado {
   display: flex;
   align-items: center;
@@ -23,83 +8,133 @@
 
 .b-encabezado > img {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--b-radio-boton);
   object-fit: cover;
 }
 
 .b-encabezado > strong {
-  font: 800 1.5rem/1 var(--b-letra-titulos);
+  font: 500 1.1875rem/1.1 var(--b-letra-titulos);
+  letter-spacing: -0.02em;
 }
 
 .b-estado {
   display: grid;
+  flex: none;
   margin-left: auto;
-  font-size: 0.875rem;
-  line-height: 1.25;
+  color: var(--b-tinta-2);
+  font-size: 0.8125rem;
+  line-height: 1.35;
   text-align: right;
 }
 
-.b-estado--por-cerrar {
-  padding: 5px 9px;
-  border-radius: 6px;
-  background: var(--b-acento);
-  color: var(--b-sobre-acento);
+.b-estado strong {
+  color: var(--b-exito);
+  font-weight: 600;
+}
+
+.b-estado--cerrado strong {
+  color: var(--b-tinta);
+}
+
+.b-estado--por-cerrar > span {
+  color: var(--b-marca);
+  font-weight: 500;
 }
 
 .b-app .b-portada h1 {
-  padding-block: 14px 22px;
-  font-size: clamp(3.5rem, 18vw, 7.5rem);
-  line-height: 0.84;
-  letter-spacing: -0.015em;
+  max-width: 12ch;
+  padding-block: 18px 24px;
+  font-size: clamp(2.5rem, 12.4vw, 3.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Se deslizan de lado y el siguiente siempre se asoma, para que se note que hay más. */
+.b-estrellas {
+  display: grid;
+  grid-auto-columns: calc(100% - 28px);
+  grid-auto-flow: column;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--b-margen));
+  padding-inline: var(--b-margen);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--b-margen);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.b-estrellas--una {
+  grid-auto-columns: 100%;
 }
 
 .b-estrella {
-  display: grid;
-  overflow: hidden;
-  border-radius: var(--b-radio);
-  background: var(--b-acento);
-  color: var(--b-sobre-acento);
+  scroll-snap-align: start;
 }
 
 .b-estrella .b-foto {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1 / 1.08;
+  max-height: 52svh;
+  width: 100%;
 }
 
-.b-estrella .b-producto__textos {
-  padding: 14px 14px 0;
+/* El precio va al frente del nombre y, si no caben juntos, baja al renglón siguiente. */
+.b-estrella__textos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding-top: 14px;
 }
 
 .b-app .b-estrella h2 {
-  font-size: 2.125rem;
+  font-size: 1.5rem;
 }
 
-.b-app .b-estrella p {
-  color: inherit;
+.b-estrella .b-precio {
+  font-size: 1.125rem;
+}
+
+.b-estrella p {
+  display: -webkit-box;
+  flex-basis: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-width: 46ch;
+  color: var(--b-tinta-2);
   font-size: 0.9375rem;
 }
 
-.b-estrella__pie {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 12px 14px 14px;
-}
-
-.b-estrella__pie .b-precio {
-  font-size: 2.125rem;
-}
-
-.b-estrella__pie :is(.b-precio__desde, .b-precio s, .b-precio__oferta) {
-  color: inherit;
-}
-
-.b-app .b-estrella__pie :is(.b-accion, .b-accion-contador) {
+.b-app .b-estrella .b-accion {
   width: auto;
-  min-width: 150px;
-  min-height: 50px;
+  min-width: 52px;
+  height: 52px;
+  padding-inline: 18px 14px;
+}
+
+.b-estrella .b-contador > button {
+  height: 52px;
+}
+
+.b-estrellas__marcas {
+  display: flex;
+  gap: 6px;
+  padding-top: 18px;
+}
+
+.b-estrellas__marcas span {
+  width: 24px;
+  height: 2px;
+  background: var(--b-linea);
+  transition: background 0.3s;
+}
+
+.b-estrellas__marcas .b-estrellas__actual {
+  background: var(--b-tinta);
 }
 
 /* --- Bloques del inicio --- */
@@ -109,140 +144,119 @@
 
 .b-inicio__bloque {
   display: grid;
-  gap: 14px;
-  padding-block: 20px 36px;
+  gap: 32px;
+  padding-block: 32px 48px;
 }
 
 .b-app .b-inicio__categorias h2,
 .b-app .b-franja__titulo h2 {
-  font-size: 2.25rem;
+  font-size: 1.75rem;
 }
 
 .b-inicio__categorias {
-  padding-top: 14px;
-  scroll-margin-top: 12px;
+  scroll-margin-top: 16px;
 }
 
 .b-inicio__categorias h2 {
-  margin-bottom: 14px !important;
+  margin-bottom: 18px !important;
 }
 
 .b-repetir {
   display: grid;
-  gap: 12px;
-  padding: 16px;
+  gap: 16px;
+  padding: 20px;
   border-radius: var(--b-radio);
   background: var(--b-superficie);
 }
 
 .b-app .b-repetir h2 {
   margin-bottom: 4px;
-  font-size: 1.625rem;
+  font-size: 1.25rem;
 }
 
 .b-repetir p {
   color: var(--b-tinta-2);
+  font-size: 0.9375rem;
 }
 
 .b-app .b-repetir__cambio {
   color: var(--b-tinta);
 }
 
+.b-app .b-repetir .b-boton {
+  background: var(--b-solido);
+  color: var(--b-sobre-solido);
+}
+
 /* También es la vista previa del panel: por eso no depende de .b-app. */
 .b-oferta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   box-sizing: border-box;
   width: 100%;
-  padding: 12px 14px;
-  border: 0;
-  border-radius: var(--b-radio);
-  background: var(--b-tinta);
-  color: #fff;
+  padding: 16px 0;
+  border: solid #e8e6e4;
+  border-width: 1px 0;
+  background: none;
+  color: inherit;
   font: inherit;
   text-align: left;
 }
 
 .b-app .b-oferta {
-  padding: 12px 14px;
-  background: var(--b-tinta);
-  color: #fff;
+  padding: 16px 0;
+  border: solid var(--b-linea);
+  border-width: 1px 0;
 }
 
 .b-oferta__icono {
   display: grid;
   flex: none;
-  color: var(--b-acento);
+  color: var(--b-marca);
 }
 
 .b-oferta__texto {
   display: grid;
   min-width: 0;
-  line-height: 1.2;
+  line-height: 1.35;
 }
 
 .b-oferta__texto strong {
-  font: 800 1.5rem/1 var(--b-letra-titulos);
+  font-weight: 600;
 }
 
-/* --- Categorías del menú: el nombre sobre la foto --- */
-.b-categorias--mosaico {
+.b-oferta__texto span {
+  font-size: 0.9375rem;
+  opacity: 0.7;
+}
+
+/* --- Categorías del menú --- */
+/* Las que el dueño ancló, con foto grande. Las demás, en una lista corta y fácil de recorrer. */
+.b-categorias--grandes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 20px 12px;
 }
 
 /* Si queda una sola al final, ocupa la fila completa. */
-.b-categorias--mosaico > li:last-child:nth-child(odd) {
+.b-categorias--grandes > li:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 
-.b-app .b-categorias--mosaico .b-categoria {
-  position: relative;
-  display: grid;
-  overflow: hidden;
-  height: 104px;
-  border-radius: var(--b-radio);
-  background: var(--b-tinta);
-  color: #fff;
+.b-app .b-categoria {
+  color: inherit;
   text-decoration: none;
 }
 
-.b-categorias--mosaico .b-categorias__principal .b-categoria {
-  height: 148px;
-}
-
-.b-categorias--mosaico .b-foto {
-  position: absolute;
-  inset: 0;
-  aspect-ratio: auto;
-  /* El nombre se lee aunque la foto no haya cargado. */
-  background: var(--b-tinta);
-}
-
-.b-categorias--mosaico .b-foto--vacia {
-  background: var(--b-marca);
-}
-
-.b-categorias--mosaico .b-foto:not(.b-foto--vacia)::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgb(20 10 8 / 0.1), rgb(20 10 8 / 0.82));
-}
-
-.b-categoria__icono {
-  position: absolute;
-  top: 10px;
-  left: 10px;
+.b-categorias--grandes .b-categoria {
   display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--b-radio-boton);
-  background: var(--b-acento);
-  color: var(--b-sobre-acento);
+  gap: 10px;
+}
+
+.b-categorias--grandes .b-foto {
+  aspect-ratio: auto;
+  height: clamp(128px, 38vw, 200px);
 }
 
 .b-categoria__textos {
@@ -250,19 +264,51 @@
   min-width: 0;
 }
 
-.b-categorias--mosaico .b-categoria__textos {
-  position: relative;
-  align-self: end;
-  padding: 10px 12px;
-}
-
 .b-categoria__textos strong {
-  font: 800 clamp(1.3125rem, 6.6vw, 1.625rem) / 0.95 var(--b-letra-titulos);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 1.125rem/1.25 var(--b-letra-titulos);
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 
+.b-categoria__textos svg {
+  flex: none;
+  color: var(--b-marca);
+}
+
 .b-categoria__textos small {
+  color: var(--b-tinta-2);
   font-size: 0.875rem;
+}
+
+.b-categorias--lista .b-categoria {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 10px;
+}
+
+.b-categorias--grandes + .b-categorias--lista {
+  margin-top: 20px;
+}
+
+.b-categorias--lista .b-foto {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  font-size: 1.375rem;
+}
+
+.b-categorias--lista .b-categoria__textos {
+  flex: 1;
+}
+
+.b-categorias--lista .b-categoria > svg {
+  flex: none;
+  color: var(--b-tinta-2);
 }
 
 .b-categoria:active .b-foto {
@@ -271,14 +317,7 @@
 
 /* --- Franjas de productos --- */
 .b-franja {
-  padding-block: 0 36px;
-}
-
-.b-franja--acento {
-  margin-bottom: 36px;
-  padding-block: 28px 32px;
-  background: var(--b-acento);
-  color: var(--b-sobre-acento);
+  padding-bottom: 52px;
 }
 
 .b-franja__titulo {
@@ -286,19 +325,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-.b-app .b-franja--acento .b-enlace {
-  color: inherit;
+.b-app .b-franja__titulo .b-enlace {
+  color: var(--b-tinta-2);
 }
 
 /* La fila sale hasta el borde de la pantalla para que se note que sigue. */
 .b-franja__fila {
   display: grid;
-  grid-auto-columns: min(46vw, 230px);
+  grid-auto-columns: min(43vw, 240px);
   grid-auto-flow: column;
-  gap: 10px;
+  gap: 12px;
   margin-inline: calc(-1 * var(--b-margen));
   padding-inline: var(--b-margen);
   overflow-x: auto;
@@ -309,122 +348,132 @@
 }
 
 .b-franja__fila--ancha {
-  grid-auto-columns: min(80vw, 380px);
+  grid-auto-columns: min(76vw, 380px);
 }
 
 .b-franja__fila > * {
   scroll-snap-align: start;
 }
 
-.b-app .b-franja--acento .b-producto {
-  background: var(--b-fondo);
-  color: var(--b-tinta);
-}
-
 @media (hover: hover) {
   .b-categoria:hover .b-foto__imagen {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
 }
 
 @media (min-width: 768px) {
-  .b-categorias--mosaico {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  .b-categorias--grandes {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 24px 20px;
   }
 
-  /* Cada fila se reparte el ancho completo: nunca queda un hueco al final. */
-  .b-categorias--mosaico > li {
-    flex: 1 1 30%;
+  .b-app .b-categorias--grandes > li:last-child {
+    grid-column: auto;
   }
 
-  .b-categorias--mosaico > .b-categorias__principal {
-    flex-basis: 45%;
+  .b-categorias--lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
   }
 
-  .b-app .b-categorias--mosaico .b-categoria {
-    height: 140px;
-  }
-
-  .b-app .b-categorias--mosaico .b-categorias__principal .b-categoria {
-    height: 200px;
-  }
-
-  .b-categoria__textos strong {
-    font-size: 2rem;
-  }
-
-  .b-franja__fila {
-    gap: 16px;
+  .b-categorias--grandes + .b-categorias--lista {
+    margin-top: 32px;
   }
 
   .b-inicio__bloque {
-    gap: 18px;
-    padding-block: 28px 48px;
+    gap: 48px;
+    padding-block: 48px 72px;
   }
 
   .b-franja {
-    padding-bottom: 48px;
+    padding-bottom: 80px;
+  }
+
+  .b-franja__titulo {
+    margin-bottom: 18px;
+  }
+
+  .b-franja__fila {
+    gap: 20px;
   }
 
   .b-repetir {
     grid-template-columns: 1fr auto;
     align-items: center;
-    padding: 18px 20px;
+    padding: 24px 28px;
   }
 
   .b-repetir .b-boton {
     min-width: 240px;
   }
-}
 
-/* En computador la frase queda a la izquierda y el producto estrella a la derecha. */
-@media (min-width: 900px) {
-  .b-portada:not(.b-portada--sola) .b-portada__contenido {
-    display: grid;
-    grid-template: auto 1fr / 1fr minmax(0, 440px);
-    column-gap: 48px;
+  /* Con espacio se ven todos a la vez: el principal más ancho y los demás a su lado. */
+  .b-estrellas {
+    grid-template-columns: 1.7fr;
+    grid-auto-columns: 1fr;
+    gap: 20px;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
   }
 
-  .b-portada {
-    background: linear-gradient(var(--b-marca) calc(100% - 64px), var(--b-fondo) 0);
+  .b-estrella .b-foto {
+    aspect-ratio: auto;
+    height: clamp(320px, 38vw, 480px);
+    max-height: 60svh;
   }
 
-  .b-portada--sola {
-    background: var(--b-marca);
-  }
-
-  .b-encabezado {
-    grid-column: 1 / -1;
+  .b-estrellas__marcas {
+    display: none;
   }
 
   .b-app .b-portada h1 {
-    align-self: center;
-    padding-bottom: 80px;
-    font-size: clamp(5rem, 9.5vw, 8.5rem);
+    max-width: 18ch;
+    padding-block: 28px 36px;
+    font-size: clamp(3.5rem, 6.4vw, 5.25rem);
   }
 
+  /* Un solo producto: la frase a un lado y él al otro. */
+  .b-portada__contenido:has(.b-estrellas--una) {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    column-gap: 40px;
+  }
+
+  .b-portada__contenido:has(.b-estrellas--una) > .b-encabezado {
+    grid-column: 1 / -1;
+  }
+
+  .b-estrellas--una {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 900px) {
   .b-app .b-inicio__categorias h2,
   .b-app .b-franja__titulo h2 {
-    font-size: 3rem;
+    font-size: 2.25rem;
   }
 
-  .b-categorias--mosaico:has(> .b-categorias__principal:nth-child(4)) > .b-categorias__principal {
-    flex-basis: 22%;
+  .b-inicio__categorias h2 {
+    margin-bottom: 24px !important;
+  }
+
+  .b-categorias--lista {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 48px;
   }
 
   .b-franja__fila {
-    grid-auto-columns: calc((100% - 64px) / 5);
+    grid-auto-columns: calc((100% - 60px) / 4);
     margin-inline: 0;
     padding-inline: 0;
   }
 
-  .b-franja__fila:not(:has(> :nth-child(5))) {
-    grid-auto-columns: calc((100% - 48px) / 4);
-  }
-
+  .b-franja__fila:not(:has(> :nth-child(4))),
   .b-franja__fila.b-franja__fila--ancha {
-    grid-auto-columns: calc((100% - 32px) / 3);
+    grid-auto-columns: calc((100% - 40px) / 3);
   }
 }

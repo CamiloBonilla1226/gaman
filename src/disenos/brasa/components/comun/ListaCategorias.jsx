@@ -7,35 +7,39 @@ import { cuantos } from '../../lib/secciones'
 
 const cantidadDe = ({ cantidad, adiciones }) => (adiciones ? cuantos(cantidad, 'adición', 'adiciones') : cuantos(cantidad))
 
-// Entradas a las categorías; cada una abre su página. `forma`: "mosaico" (menú digital, con el
-// nombre sobre la foto) o "tablero" (carta del local, un renglón por categoría). En el mosaico,
-// las `principales` (las que el dueño ancló al inicio) van en grande y con su ícono.
-export function ListaCategorias({ secciones, principales = [], raiz, forma = 'mosaico' }) {
-  const esPrincipal = ({ id }) => principales.some((categoria) => categoria.id === id)
-  const orden = [...secciones.filter(esPrincipal), ...secciones.filter((seccion) => !esPrincipal(seccion))]
-  const mosaico = forma === 'mosaico'
+function Lista({ secciones, raiz, forma }) {
+  if (secciones.length === 0) return null
+  const grande = forma === 'grandes'
+  return (
+    <ul className={`b-categorias b-categorias--${forma}`}>
+      {secciones.map((seccion) => (
+        <li key={seccion.id}>
+          <Link to={`${raiz}/${seccion.ruta}`} state={DESDE_ADENTRO} className="b-categoria">
+            <Foto src={seccion.foto} nombre={seccion.nombre} />
+            <span className="b-categoria__textos">
+              <strong>
+                {grande && <IconoCategoria clave={seccion.icono} tamano={20} />}
+                {seccion.nombre}
+              </strong>
+              <small>{cantidadDe(seccion)}</small>
+            </span>
+            {!grande && <Icono nombre="adelante" />}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
+// Entradas a las categorías; cada una abre su página. `forma`: "lista" (menú digital) o "tablero"
+// (carta del local, renglones grandes). Las `principales` (las que el dueño ancló al inicio) van
+// antes, con foto grande y su ícono.
+export function ListaCategorias({ secciones, principales = [], raiz, forma = 'lista' }) {
+  const esPrincipal = ({ id }) => principales.some((categoria) => categoria.id === id)
   return (
     <nav aria-label="Categorías">
-      <ul className={`b-categorias b-categorias--${forma}`}>
-        {(mosaico ? orden : secciones).map((seccion) => (
-          <li key={seccion.id} className={mosaico && esPrincipal(seccion) ? 'b-categorias__principal' : undefined}>
-            <Link to={`${raiz}/${seccion.ruta}`} state={DESDE_ADENTRO} className="b-categoria">
-              <Foto src={seccion.foto} nombre={mosaico ? '' : seccion.nombre} />
-              {mosaico && esPrincipal(seccion) && (
-                <span className="b-categoria__icono">
-                  <IconoCategoria clave={seccion.icono} tamano={24} />
-                </span>
-              )}
-              <span className="b-categoria__textos">
-                <strong>{seccion.nombre}</strong>
-                <small>{cantidadDe(seccion)}</small>
-              </span>
-              {!mosaico && <Icono nombre="adelante" tamano={24} />}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <Lista secciones={secciones.filter(esPrincipal)} raiz={raiz} forma="grandes" />
+      <Lista secciones={secciones.filter((seccion) => !esPrincipal(seccion))} raiz={raiz} forma={forma} />
     </nav>
   )
 }
