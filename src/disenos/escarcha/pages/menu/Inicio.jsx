@@ -1,22 +1,21 @@
 import { useMemo } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { ListaCategorias } from '../../components/comun/ListaCategorias'
-import { Muestras } from '../../components/comun/Muestras'
 import { TarjetaOferta } from '../../components/layout/TarjetaOferta'
+import { ElegirLicor } from '../../components/menu/ElegirLicor'
 import { PieNegocio } from '../../components/menu/PieNegocio'
 import { Portada } from '../../components/menu/Portada'
 import { ProductosMenu } from '../../components/menu/ProductosMenu'
 import { RepetirPedido } from '../../components/menu/RepetirPedido'
 import { negocioConfig } from '../../config/negocio.config'
-import { conDescuento, papelDe, productoPorSabores, productosPortada } from '../../lib/ventas'
+import { conDescuento, papelDe, productosPortada } from '../../lib/ventas'
 
 const bajarACategorias = () => document.getElementById('categorias')?.scrollIntoView({ behavior: 'smooth' })
 
 // Inicio del menú, en el orden en que se decide: los destacados, el pedido de siempre, la oferta,
-// los sabores (tocar uno abre el producto que se arma, con ese sabor ya puesto), las categorías y,
-// para terminar, lo rebajado, los combos y lo demás destacado. Un producto sale una sola vez.
+// el licor que prefiere, las categorías y, para terminar, lo rebajado, los combos y lo demás destacado. Un producto sale una sola vez.
 export function Inicio() {
-  const { config, cargandoConfig, estado, ofertaActiva, destacados, visibles, sabores, secciones, ancladas, ultimoPedido, repetirPedido, cantidadDe, abrirProducto, agregarRapido, quitarUno } =
+  const { config, cargandoConfig, estado, ofertaActiva, destacados, visibles, secciones, ancladas, ultimoPedido, repetirPedido, cantidadDe, abrirProducto, agregarRapido, quitarUno } =
     useOutletContext()
 
   const { portada, otros } = useMemo(() => {
@@ -26,7 +25,6 @@ export function Inicio() {
     const candidatos = [...new Set([...conDescuento(visibles), ...combos, ...visibles.filter(({ destacado }) => destacado)])]
     return { portada: principales, otros: candidatos.filter(({ id }) => !vistos.has(id)).slice(0, 4) }
   }, [destacados, secciones, visibles])
-  const armable = useMemo(() => productoPorSabores(visibles), [visibles])
 
   return (
     <>
@@ -48,19 +46,14 @@ export function Inicio() {
               {ultimoPedido && <RepetirPedido pedido={ultimoPedido} onRepetir={repetirPedido} />}
               <TarjetaOferta oferta={ofertaActiva} onClick={bajarACategorias} />
             </div>
-            {armable && sabores.length > 0 && (
-              <section className="e-ancho" aria-labelledby="titulo-sabores">
-                <h2 id="titulo-sabores">Sabores de hoy</h2>
-                <Muestras sabores={sabores} onElegir={(sabor) => abrirProducto(armable, sabor)} />
-              </section>
-            )}
+            <ElegirLicor productos={visibles} />
             <section id="categorias" className="e-ancho" aria-labelledby="titulo-categorias">
-              <h2 id="titulo-categorias">Todo el menú</h2>
+              <h2 id="titulo-categorias">Toda la barra</h2>
               <ListaCategorias secciones={secciones} principales={ancladas} raiz="/menu" />
             </section>
             {otros.length > 0 && (
               <section className="e-ancho" aria-labelledby="titulo-otros">
-                <h2 id="titulo-otros">Vale la pena probar</h2>
+                <h2 id="titulo-otros">Para esta noche</h2>
                 <ProductosMenu productos={otros} cantidadDe={cantidadDe} onAbrir={(producto) => abrirProducto(producto)} onAgregar={agregarRapido} onQuitar={quitarUno} />
               </section>
             )}

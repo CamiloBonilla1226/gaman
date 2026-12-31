@@ -85,6 +85,7 @@ export function DatosEntrega({ id, datos, onCambiar, medios, total, aviso, error
         </p>
       )}
       <p className="e-suave e-datos__nota">
+        Quien recibe debe ser mayor de edad y tener su documento a la mano.{' '}
         {esTransferencia
           ? 'Se abre WhatsApp con tu pedido escrito. Envía el mensaje y adjunta la captura del comprobante.'
           : 'Se abre WhatsApp con tu pedido escrito, solo falta que lo envíes.'}

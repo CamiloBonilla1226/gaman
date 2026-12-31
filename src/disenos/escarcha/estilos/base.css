@@ -14,7 +14,7 @@ html:has(.e-hoja[open]) {
   min-height: 100svh;
   background: var(--e-fondo);
   color: var(--e-tinta);
-  color-scheme: light;
+  color-scheme: dark;
   font: 400 16px/1.45 var(--e-letra);
   -webkit-font-smoothing: antialiased;
 }
@@ -42,9 +42,10 @@ html:has(.e-hoja[open]) {
 
 .e-app :is(h1, h2, h3) {
   font-family: var(--e-letra);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-stretch: 78%;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -108,7 +109,7 @@ html:has(.e-hoja[open]) {
   padding: 0 20px;
   border-radius: var(--e-radio);
   background: var(--e-tinta);
-  color: #fff;
+  color: var(--e-sobre-tinta);
   font-weight: 500;
   text-decoration: none;
   transition:
@@ -164,7 +165,7 @@ html:has(.e-hoja[open]) {
 
 @media (hover: hover) {
   .e-app .e-boton:not(:disabled, .e-boton--suave, .e-boton--pendiente):hover {
-    background: color-mix(in srgb, var(--e-tinta) 84%, #fff);
+    background: #fff;
   }
 
   .e-app .e-enlace:hover {
@@ -203,7 +204,7 @@ html:has(.e-hoja[open]) {
   border-radius: var(--e-radio);
   background: var(--e-superficie);
   color: var(--e-tinta-2);
-  font: 300 2rem/1 var(--e-letra);
+  font: 500 2rem/1 var(--e-letra);
 }
 
 .e-foto__imagen {
@@ -212,6 +213,8 @@ html:has(.e-hoja[open]) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Las fotos suelen venir con luz de día: se bajan un poco para que no encandilen. */
+  filter: brightness(0.84) saturate(0.88);
   opacity: 0;
   transition:
     opacity 0.4s,
@@ -228,7 +231,7 @@ html:has(.e-hoja[open]) {
   justify-content: space-between;
   flex: none;
   border-radius: var(--e-radio);
-  border: 1px solid var(--e-tinta);
+  border: 1px solid color-mix(in srgb, var(--e-tinta) 42%, var(--e-fondo));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -301,6 +304,19 @@ html:has(.e-hoja[open]) {
   margin-top: 10px;
 }
 
+/* Donde se apoya una bebida: la línea de luz y el resplandor que deja en su color. */
+:is(.e-producto__retrato, .e-detalle__retrato, .e-acompanante__retrato, .e-sugerido__retrato, .e-edad__barra) {
+  border-bottom: 1px solid var(--e-luz);
+  background: radial-gradient(58% 62% at 50% 100%, color-mix(in srgb, var(--e-tono) 34%, transparent), transparent);
+}
+
+.e-legal {
+  max-width: 62ch;
+  color: var(--e-tinta-2);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
 .e-hueso {
   display: block;
   border-radius: var(--e-radio);
@@ -330,6 +346,64 @@ html:has(.e-hoja[open]) {
     opacity: 0;
     transform: translateY(8px);
   }
+}
+
+/* --- Pregunta de la edad --- */
+.e-edad {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.e-edad__marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+  padding-inline: var(--e-margen);
+  font-weight: 500;
+}
+
+.e-edad__marca img {
+  border-radius: var(--e-radio);
+}
+
+.e-edad__barra {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.e-edad__barra .e-vaso {
+  height: min(40svh, 340px);
+  margin-bottom: -1.5%;
+}
+
+.e-edad__pregunta {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 32px var(--e-margen) max(32px, env(safe-area-inset-bottom));
+}
+
+.e-edad__pregunta h1 {
+  font-size: 2.75rem;
+}
+
+.e-edad__pregunta p {
+  color: var(--e-tinta-2);
+}
+
+.e-edad__respuestas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.e-edad__pregunta .e-boton {
+  margin-top: 14px;
 }
 
 @media (min-width: 768px) {

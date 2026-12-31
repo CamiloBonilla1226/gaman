@@ -1,54 +1,64 @@
 import { normalizarTexto } from './texto'
 
-// El color de cada sabor sale de su nombre: el dueño escribe "Maracuyá" en el panel y el menú ya
-// sabe de qué color es. Para enseñarle uno nuevo, agrega una línea aquí. Los nombres compuestos van
-// antes que los simples ("mora azul" antes que "mora").
-const COLORES = [
-  [/mora azul|arandano|blue ?berr|blue|curazao|curacao/, '#4a78dc'],
-  [/frutos rojos|frutos del bosque|berries/, '#c02a55'],
-  [/manzana verde/, '#9ccc45'],
-  [/mango/, '#fba524'],
-  [/maracuya|parchita/, '#f4bd1c'],
-  [/mandarina|naranja|salpicon/, '#fa7f2c'],
-  [/durazno|melocoton/, '#fca878'],
-  [/pina|ananas/, '#f8d74e'],
-  [/banano|platano/, '#f6dd80'],
-  [/lulo|feijoa/, '#c3cf3f'],
-  [/limon|lima|mojito|margarita/, '#cfe46a'],
-  [/kiwi/, '#8fbe42'],
-  [/hierbabuena|menta|pistacho/, '#86d6ae'],
-  [/sandia|patilla/, '#f4566a'],
-  [/fresa|frutilla/, '#ee4a62'],
-  [/cereza|granadina/, '#c21f3c'],
-  [/tomate de arbol|corozo|jamaica|flor/, '#b3243f'],
-  [/mora|zarzamora/, '#8a2f66'],
-  [/uva|vino|tinto|sangria/, '#6d3a86'],
-  [/chicle|algodon|unicornio/, '#f79ac2'],
-  [/guayaba|lichi|rosa/, '#f58c97'],
-  [/tamarindo/, '#96552a'],
-  [/chocolate|brownie/, '#6b4030'],
-  [/cafe|capuchino|mocca|moka/, '#7a4e35'],
-  [/galleta|oreo/, '#857a76'],
-  [/arequipe|caramelo|panela|whisky|ron\b/, '#c98a45'],
-  [/cola/, '#5a2f22'],
-  [/cerveza|michelad/, '#e8b13c'],
-  [/vainilla|milo|leche/, '#f3e2b8'],
-  [/coco|guanabana|yogur/, '#f6f2e6'],
+// El color de cada bebida sale de su nombre: el dueño escribe "Maracuyá" en el panel y el menú ya
+// sabe de qué color es. Son tonos profundos, como se ven a contraluz en una barra: ninguno es
+// brillante. Para enseñarle uno nuevo, agrega una línea aquí. Los nombres compuestos van antes que
+// los simples ("mora azul" antes que "mora").
+const FRUTAS = [
+  [/mora azul|arandano|blue ?berr|blue|curazao|curacao/, '#33548f'],
+  [/frutos rojos|frutos del bosque|berries/, '#8a2340'],
+  [/manzana verde/, '#6d8440'],
+  [/mango/, '#b87026'],
+  [/maracuya|parchita/, '#b08a2a'],
+  [/mandarina|naranja|salpicon/, '#b0592a'],
+  [/durazno|melocoton/, '#c98a5e'],
+  [/pina|ananas/, '#b39c4c'],
+  [/banano|platano/, '#c4ad66'],
+  [/lulo|feijoa/, '#7f8638'],
+  [/pepino/, '#7f9a63'],
+  [/limon|lima|mojito|margarita|limonada/, '#868d52'],
+  [/kiwi/, '#73923a'],
+  [/hierbabuena|menta|pistacho/, '#5f9478'],
+  [/sandia|patilla/, '#b5404a'],
+  [/fresa|frutilla/, '#ad3140'],
+  [/cereza|granadina|negroni|campari/, '#96202f'],
+  [/tomate de arbol|corozo|jamaica|flor/, '#8c2233'],
+  [/mora|zarzamora/, '#5c1f42'],
+  [/uva|sangria|vino|tinto/, '#5a2442'],
+  [/guayaba|lichi|rosa|chicle/, '#b8666f'],
+  [/tamarindo/, '#83491f'],
+  [/chocolate|brownie/, '#5e3a29'],
+  [/cafe|capuchino|mocca|moka/, '#68432c'],
+  [/arequipe|caramelo|panela/, '#a87038'],
+  [/cola/, '#54291c'],
+  [/vainilla|leche/, '#c7b68f'],
+  [/coco|guanabana|yogur/, '#c9c3b2'],
+  [/cerveza negra|stout|porter/, '#3f2417'],
+  [/cerveza roja|\bale\b/, '#96451d'],
+  [/cervezas?|michelad|chelad|barril/, '#bd8126'],
+]
+
+// El licor solo da el color cuando no hay fruta: en "Mora y vodka" manda la mora.
+const LICORES = [
+  [/whisk|bourbon|old fashioned|brandy/, '#a8622a'],
+  [/ron\b/, '#94552a'],
+  [/tequila|mezcal/, '#b89a5a'],
+  [/aguardiente|guaro|vodka|ginebra|gin\b|agua\b/, '#8fa6a3'],
 ]
 
 // Para nombres que no están en la lista ("Tropical", "El de la casa"): siempre el mismo color para
 // el mismo nombre.
-const RESERVA = ['#5fb7e5', '#f77f8b', '#f9b63f', '#7ecfb0', '#a58be0', '#f58d54']
+const RESERVA = ['#4f7f86', '#a34c55', '#b98330', '#5a8a70', '#6d5a8c', '#b0633a']
 
-export const HIELO = '#dcebf2'
+// Hielo sin pintar.
+export const HIELO = '#64807c'
 
 export const claveColor = (nombre) => normalizarTexto(nombre ?? '')
 
-// Colores nombrados en un texto, en el orden en que aparecen: "Mora y maracuyá" → dos.
-export function coloresEn(texto) {
+function buscarColores(texto, lista) {
   let resto = claveColor(texto)
   const hallados = []
-  for (const [patron, color] of COLORES) {
+  for (const [patron, color] of lista) {
     const global = new RegExp(`\\b(?:${patron.source})`, 'g')
     resto = resto.replace(global, (palabra, posicion) => {
       if (!hallados.some((otro) => otro.color === color)) hallados.push({ color, posicion })
@@ -57,6 +67,12 @@ export function coloresEn(texto) {
     })
   }
   return hallados.sort((a, b) => a.posicion - b.posicion).map(({ color }) => color)
+}
+
+// Colores nombrados en un texto, en el orden en que aparecen: "Mora y maracuyá" → dos.
+export function coloresEn(texto) {
+  const frutas = buscarColores(texto, FRUTAS)
+  return frutas.length > 0 ? frutas : buscarColores(texto, LICORES)
 }
 
 export function colorDe(nombre) {
@@ -78,16 +94,15 @@ function luminancia(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-const NOCHE = '#0f1e27'
+const NOCHE = '#0c1513'
+const LUZ = '#ece8dc'
 
-// Variables CSS que pintan una parte de la página con un color: el color pleno (`tono`), la letra
-// que se lee encima (`sobre-tono`) y su versión aguada, para fondos (`aguado`).
+// Variables CSS que le dan a una parte de la página el color de una bebida: el color pleno
+// (`tono`), la letra que se lee encima (`sobre-tono`) y su brillo claro para detalles (`tono-luz`).
 export function tono(color) {
-  const oscuro = mezclar(color, NOCHE, 0.16)
   return {
     '--e-tono': color,
-    '--e-tono-tinta': oscuro,
-    '--e-sobre-tono': luminancia(color) > 0.23 ? oscuro : '#ffffff',
-    '--e-aguado': mezclar(color, '#ffffff', 0.26),
+    '--e-sobre-tono': luminancia(color) > 0.18 ? NOCHE : '#ffffff',
+    '--e-tono-luz': mezclar(color, LUZ, 0.45),
   }
 }

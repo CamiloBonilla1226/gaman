@@ -1,7 +1,7 @@
 import { Icono } from '../comun/Icono'
 import { colorDe, tono } from '../../lib/color'
 
-// Los sabores como muestras de color. Con uno solo por elegir, tocar otro lo cambia; con varios,
+// Los sabores en dos columnas, cada uno con un toque de su color. Con uno solo por elegir, tocar otro lo cambia; con varios,
 // cada toque suma uno (se pueden repetir) y el "−" de la muestra lo quita. `lleno`: ya no caben más.
 export function SelectorSabores({ sabores, conteo, unico, lleno, onCambiar }) {
   return (
@@ -19,10 +19,12 @@ export function SelectorSabores({ sabores, conteo, unico, lleno, onCambiar }) {
               onClick={() => (lleno && !unico ? onCambiar(id, -1) : onCambiar(id, 1))}
             >
               <span className="e-muestra__color">
-                {veces > 0 && <span className="e-muestra__veces">{unico || veces === 1 ? <Icono nombre="listo" tamano={20} /> : veces}</span>}
+                {veces > 0 && <span className="e-muestra__veces">{unico || veces === 1 ? <Icono nombre="listo" tamano={18} /> : veces}</span>}
               </span>
-              <span className="e-muestra__nombre">{nombre}</span>
-              {descripcion && <small>{descripcion}</small>}
+              <span className="e-muestra__nombre">
+                {nombre}
+                {descripcion && <small>{descripcion}</small>}
+              </span>
             </button>
             {!unico && veces > 0 && (
               <button type="button" className="e-muestra__quitar" onClick={() => onCambiar(id, -1)} aria-label={`Quitar ${nombre}`}>

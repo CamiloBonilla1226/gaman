@@ -1,3 +1,4 @@
+import { AvisoLegal } from '../comun/AvisoLegal'
 import { Icono } from '../comun/Icono'
 import { negocioConfig } from '../../config/negocio.config'
 import { agruparHorario, DIAS } from '../../lib/horario'
@@ -69,6 +70,7 @@ export function PieNegocio({ config }) {
               ))}
           </section>
         )}
+        <AvisoLegal />
       </div>
     </footer>
   )

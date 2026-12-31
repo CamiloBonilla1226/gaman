@@ -1,10 +1,10 @@
 import { almendro } from './almendro'
 import { armarDatos } from './armar'
 import { chispa } from './chispa'
-import { nieva } from './nieva'
+import { penumbra } from './penumbra'
 
 // Negocio de ejemplo de cada muestra, por la ruta del diseño.
-const NEGOCIOS = { 'diseno-vitrina': almendro, 'diseno-brasa': chispa, 'diseno-escarcha': nieva }
+const NEGOCIOS = { 'diseno-vitrina': almendro, 'diseno-brasa': chispa, 'diseno-escarcha': penumbra }
 
 export function crearDatos(slug) {
   const negocio = NEGOCIOS[slug]

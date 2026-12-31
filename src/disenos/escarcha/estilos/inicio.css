@@ -1,9 +1,6 @@
-/* --- Portada: los destacados, de pie sobre una línea, y la página del color del que se mira --- */
+/* --- Portada: los destacados sobre la barra; el que se mira recibe la luz --- */
 .e-portada {
   overflow: hidden;
-  background: var(--e-aguado);
-  color: var(--e-tono-tinta);
-  transition: background-color 0.6s;
 }
 
 .e-portada__contenido {
@@ -50,10 +47,9 @@
 
 .e-app .e-portada h1 {
   padding-top: 10px;
-  font-size: clamp(2.75rem, 13.5vw, 4rem);
-  font-weight: 300;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
+  font-size: clamp(3rem, 15vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 0.94;
 }
 
 .e-desfile {
@@ -63,7 +59,7 @@
   min-height: 250px;
   margin-inline: calc(-1 * var(--e-margen));
   padding: 16px 27vw 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--e-tono-tinta) 28%, transparent);
+  border-bottom: 1px solid var(--e-luz);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -85,10 +81,13 @@
   position: absolute;
   bottom: 0;
   height: 100%;
-  max-height: 400px;
+  max-height: 380px;
+  opacity: 0.42;
   transform: scale(0.62);
   transform-origin: bottom;
-  transition: transform 0.5s var(--e-curva);
+  transition:
+    transform 0.5s var(--e-curva),
+    opacity 0.5s;
 }
 
 /* El fondo del recipiente queda justo sobre la línea: el dibujo termina 4 unidades antes. */
@@ -103,7 +102,22 @@
 }
 
 .e-desfile__vaso[aria-current] > * {
+  opacity: 1;
   transform: none;
+}
+
+/* El resplandor de la bebida que está en el centro. Va más ancho que ella, por detrás. */
+.e-app .e-desfile__vaso::before {
+  content: '';
+  position: absolute;
+  inset: 0 -34% 0;
+  background: radial-gradient(50% 78% at 50% 100%, color-mix(in srgb, var(--e-tono) 46%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.e-app .e-desfile__vaso[aria-current]::before {
+  opacity: 1;
 }
 
 .e-app .e-desfile__vaso:focus-visible {
@@ -150,7 +164,7 @@
 .e-app .e-portada .e-accion:not(.e-accion--con) {
   border-color: var(--e-tinta);
   background: var(--e-tinta);
-  color: #fff;
+  color: var(--e-sobre-tinta);
 }
 
 /* --- Bloques del inicio --- */
@@ -166,8 +180,8 @@
 }
 
 .e-inicio h2 {
-  margin-bottom: 20px !important;
-  font-size: 1.75rem;
+  margin-bottom: 14px !important;
+  font-size: 1.875rem;
 }
 
 #categorias {
@@ -259,11 +273,43 @@
   opacity: 0.75;
 }
 
-/* --- Sabores como carta de colores --- */
+/* --- Licores: palabras grandes, cada una lleva a lo que lo tiene --- */
+.e-licores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  column-gap: 24px;
+}
+
+.e-app .e-licores a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--e-linea);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.3s;
+}
+
+.e-licores strong {
+  font-size: 1.5rem;
+  font-stretch: 78%;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.e-licores span {
+  color: var(--e-tinta-2);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Sabores: el nombre manda, el color es solo una seña --- */
 .e-muestras {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .e-muestras > li {
@@ -271,138 +317,136 @@
 }
 
 .e-app .e-muestra {
-  display: grid;
-  align-content: start;
-  gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  font-size: 0.875rem;
+  min-height: 52px;
   line-height: 1.25;
   text-align: left;
 }
 
-.e-muestra__color {
-  position: relative;
-  display: block;
-  aspect-ratio: 1 / 1.15;
-  overflow: hidden;
+.e-app button.e-muestra {
+  height: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--e-linea);
   border-radius: var(--e-radio);
-  background: var(--e-hielo) 0 0 / 110px, var(--e-tono);
+  transition: border-color 0.2s;
+}
+
+.e-muestra__color {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--e-radio);
+  background: linear-gradient(to top, var(--e-tono), color-mix(in srgb, var(--e-tono) 45%, var(--e-fondo)));
   color: var(--e-sobre-tono);
-  transition: transform 0.3s var(--e-curva);
 }
 
 .e-muestra__nombre {
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .e-muestra small {
-  margin-top: -6px;
+  display: block;
   color: var(--e-tinta-2);
   font-size: 0.8125rem;
 }
 
 .e-app .e-muestra:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: default;
 }
 
-.e-muestra--elegida {
-  font-weight: 500;
+.e-app .e-muestra--elegida {
+  border-color: var(--e-tinta);
 }
 
 .e-muestra--elegida .e-muestra__color {
-  box-shadow: inset 0 0 0 2px var(--e-tinta);
+  background: var(--e-tinta);
+  color: var(--e-sobre-tinta);
 }
 
 .e-muestra__veces {
-  position: absolute;
-  top: 0;
-  left: 0;
   display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  background: var(--e-tinta);
-  color: #fff;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-/* Se toca en 44 px aunque el cuadro sea menor. */
 .e-app .e-muestra__quitar {
   position: absolute;
-  top: 0;
-  right: 0;
+  inset: 0 0 0 auto;
   display: grid;
-  place-items: start end;
+  place-items: center;
   width: 44px;
-  height: 44px;
 }
 
-.e-muestra__quitar svg {
-  box-sizing: content-box;
-  padding: 7px;
-  background: #fff;
+.e-muestras > li:has(.e-muestra__quitar) .e-muestra {
+  padding-right: 44px;
 }
 
-/* --- Categorías como capas --- */
-.e-capa {
-  background: var(--e-tono);
-  color: var(--e-sobre-tono);
-}
-
-.e-app .e-capa a {
+/* --- Categorías como repisas: el nombre y sus bebidas, de pie sobre la línea --- */
+.e-app .e-repisa a {
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 72px;
-  padding: 14px 16px;
+  gap: 12px;
+  min-height: 112px;
+  border-bottom: 1px solid color-mix(in srgb, var(--e-luz) 38%, var(--e-fondo));
   color: inherit;
   text-decoration: none;
+  transition: border-color 0.4s;
 }
 
-.e-app .e-capa--principal a {
-  min-height: 108px;
+.e-repisa__textos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding-block: 14px;
 }
 
-.e-capa strong {
-  font-size: 1.625rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
+.e-repisa strong {
+  font-size: 1.875rem;
+  font-stretch: 78%;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.05;
 }
 
-.e-capa--principal strong {
-  font-size: 2rem;
-}
-
-.e-capa span {
-  flex: none;
+.e-repisa__textos > span {
+  color: var(--e-tinta-2);
   font-size: 0.875rem;
 }
 
-.e-app .e-capa a:focus-visible {
-  outline-color: currentcolor;
-  outline-offset: -6px;
+.e-repisa__bebidas {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: flex-end;
+  padding-top: 14px;
+  background: radial-gradient(56% 74% at 50% 100%, color-mix(in srgb, var(--e-tono) 30%, transparent), transparent);
 }
 
-.e-capas--capas {
-  overflow: hidden;
-  border-radius: var(--e-radio);
+.e-repisa__bebidas .e-vaso {
+  height: 88px;
+  margin: 0 -7px -1.3px;
+}
+
+.e-app .e-repisa a:focus-visible {
+  outline-offset: -3px;
 }
 
 @media (hover: hover) {
-  .e-app .e-capa a {
-    transition: padding-left 0.4s var(--e-curva);
+  .e-app :is(.e-repisa, .e-licores) a:hover {
+    border-color: var(--e-luz);
   }
 
-  .e-app .e-capa a:hover {
-    padding-left: 32px;
-  }
-
-  button.e-muestra:not(:disabled):hover .e-muestra__color {
-    transform: translateY(-4px);
+  .e-app button.e-muestra:not(:disabled):hover {
+    border-color: var(--e-tinta-2);
   }
 }
 
@@ -436,18 +480,19 @@
     grid-column: auto;
   }
 
-  .e-muestras {
-    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-    gap: 20px 10px;
+  .e-app .e-repisas--repisas a {
+    min-height: 156px;
   }
 
-  .e-app .e-capa a {
-    padding-inline: 24px;
+  .e-repisas--repisas .e-vaso {
+    height: 124px;
+    margin-inline: -8px;
   }
 
-  .e-capa--principal strong {
-    font-size: 2.5rem;
+  .e-repisa strong {
+    font-size: 2.25rem;
   }
+
 }
 
 @media (min-width: 600px) and (max-width: 1023px) {
@@ -461,8 +506,14 @@
 }
 
 @media (min-width: 1024px) {
+  .e-repisas--repisas > ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+  }
+
   .e-portada {
-    border-bottom: 1px solid color-mix(in srgb, var(--e-tono-tinta) 28%, transparent);
+    border-bottom: 1px solid var(--e-luz);
   }
 
   /* Con espacio, la frase y el producto a la izquierda, y todos los vasos a la vista. */
@@ -479,7 +530,7 @@
 
   .e-app .e-portada h1 {
     padding-top: 40px;
-    font-size: clamp(3.25rem, 6vw, 5.5rem);
+    font-size: clamp(3.75rem, 7vw, 6.25rem);
   }
 
   .e-desfile {
@@ -504,7 +555,7 @@
 
   .e-desfile__vaso > * {
     max-height: 440px;
-    transform: scale(0.6);
+    transform: scale(0.54);
   }
 
   .e-portada__producto {

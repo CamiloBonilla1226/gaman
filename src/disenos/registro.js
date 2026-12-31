@@ -25,8 +25,8 @@ export const disenos = [
   {
     slug: 'diseno-escarcha',
     carpeta: 'escarcha',
-    nombre: 'Nieva',
-    negocioId: 'demo-escarcha',
+    nombre: 'Penumbra',
+    negocioId: 'demo-escarcha-bar',
   },
 ]
 

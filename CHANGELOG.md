@@ -1,5 +1,20 @@
 # Registro de cambios
 
+## 1.5.0 — 2026-12-30
+
+### Cambió en el diseño Escarcha
+- Ahora es para bares: **granizados con licor, cocteles, cervezas y shots**. Fondo verde botella casi negro, letra color hueso y una línea de luz donde se apoyan las bebidas, dibujadas en tonos profundos. Reemplaza la versión clara y de colores.
+- **Cristalería nueva:** vaso, vaso largo, copa, en las rocas, shot, botella, cerveza con espuma y balde. Sale del nombre del producto o de su categoría.
+- **Pregunta de edad** antes del menú y de la carta. Se recuerda en el celular.
+- **¿Qué tomas hoy?:** cada licor del menú lleva a todo lo que lo tiene. Sale de los nombres y descripciones; no hay nada que configurar.
+- Advertencias de ley sobre el alcohol, y aviso de que quien recibe debe ser mayor de edad.
+- La búsqueda también mira la descripción.
+- Las sugerencias ofrecen primero comida y bebidas sin alcohol, después shots.
+- La muestra es otro negocio de ejemplo, Penumbra.
+
+### Sin cambios
+- El panel, ZÉRO, PAR CHAOS, Vitrina, Brasa y Supabase.
+
 ## 1.4.0 — 2026-12-30
 
 ### Nuevo

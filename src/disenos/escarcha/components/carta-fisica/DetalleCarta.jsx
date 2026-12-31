@@ -3,6 +3,7 @@ import { Muestras } from '../comun/Muestras'
 import { Precio } from '../comun/Precio'
 import { Retrato, tieneRetrato } from '../comun/Retrato'
 import { cantidadAdiciones, admiteAdiciones } from '../../lib/adiciones'
+import { HIELO } from '../../lib/color'
 import { enPesos } from '../../lib/precios'
 import { varianteCartaFisica } from '../../lib/preciosCartaFisica'
 import { cuantos } from '../../lib/secciones'
@@ -38,7 +39,7 @@ export function DetalleCarta({ abierta, producto, adiciones, sabores, onCerrar }
   const admite = (variantes.length > 0 ? variantes : [null]).some((variante) => admiteAdiciones(cantidadAdiciones(producto, variante)))
 
   return (
-    <Hoja abierta={abierta} titulo={producto.nombre} color={colorPrincipal(producto.vaso) ?? '#a9d3e6'} onCerrar={onCerrar}>
+    <Hoja abierta={abierta} titulo={producto.nombre} color={colorPrincipal(producto.vaso) ?? HIELO} onCerrar={onCerrar}>
       <div className="e-detalle">
         {tieneRetrato(producto) && (
           <div className={`e-detalle__retrato${producto.imagen_url ? ' e-detalle__retrato--foto' : ''}`}>

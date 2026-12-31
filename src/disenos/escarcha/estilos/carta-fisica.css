@@ -1,5 +1,5 @@
 /* --- Carta del local --- */
-/* Las capas llenan la pantalla; con muchas categorías conservan un alto cómodo y se desplaza. */
+/* Las repisas llenan la pantalla; con muchas categorías conservan un alto cómodo y se desplaza. */
 .e-carta-inicio {
   display: flex;
   flex-direction: column;
@@ -10,39 +10,38 @@
   flex: none;
 }
 
-.e-capas--completa,
-.e-capas--completa > ul {
+.e-carta-inicio .e-legal {
+  padding-block: 20px;
+}
+
+.e-repisas--completa,
+.e-repisas--completa > ul {
   display: flex;
   flex: 1;
   flex-direction: column;
 }
 
-.e-capas--completa .e-capa {
+.e-repisas--completa .e-repisa {
   display: flex;
-  flex: 1 0 84px;
+  flex: 1 0 96px;
 }
 
-.e-app .e-capas--completa .e-capa a {
+.e-app .e-repisas--completa .e-repisa a {
   flex: 1;
   width: 100%;
   max-width: 1200px;
+  min-height: 0;
   margin-inline: auto;
-  padding: 16px var(--e-margen);
+  padding-inline: var(--e-margen);
 }
 
-.e-capas--completa .e-capa strong {
-  font-size: clamp(2rem, 9.5vw, 4.25rem);
-  font-weight: 300;
-  letter-spacing: -0.045em;
-  line-height: 1;
+.e-repisas--completa .e-repisa strong {
+  font-size: clamp(2rem, 9.5vw, 3.5rem);
+  line-height: 0.96;
 }
 
-/* Cada categoría es una hoja de su color. */
-.e-carta .e-pagina-categoria {
-  display: flow-root;
-  min-height: 100svh;
-  background: var(--e-aguado);
-  color: var(--e-tono-tinta);
+.e-repisas--completa .e-vaso {
+  height: 82px;
 }
 
 .e-carta .e-pagina__titulo {
@@ -68,7 +67,7 @@
 
 .e-tabla tbody tr {
   position: relative;
-  border-top: 1px solid color-mix(in srgb, var(--e-tono-tinta) 24%, transparent);
+  border-top: 1px solid var(--e-linea);
 }
 
 .e-tabla tbody th {
@@ -96,8 +95,7 @@
 }
 
 .e-tabla .e-precio s {
-  color: inherit;
-  opacity: 0.75;
+  color: var(--e-tinta-2);
 }
 
 .e-tabla__producto {
@@ -134,9 +132,9 @@
 
 .e-tabla__descripcion {
   margin-top: 2px;
+  color: var(--e-tinta-2);
   font-size: 0.875rem;
   line-height: 1.35;
-  opacity: 0.8;
 }
 
 .e-tabla__opcion {

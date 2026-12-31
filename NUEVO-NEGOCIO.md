@@ -23,7 +23,7 @@ Guarda el `id` que devuelve. Es el `negocio_id`.
 | Clásico | El de ZÉRO y PAR CHAOS | `/zero` | `src/plantilla-negocio` |
 | Vitrina | Claro, con fotos grandes y una página para cada categoría | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
 | Brasa | Comidas rápidas: minimalista, con las fotos como protagonistas y herramientas para vender más por pedido. Carta física en oscuro | `/diseno-brasa` y `/diseno-brasa/carta-fisica` | `src/disenos/brasa` |
-| Escarcha | Granizados, raspados y bebidas frías: vasos dibujados con el color de cada sabor. No necesita fotos | `/diseno-escarcha` y `/diseno-escarcha/carta-fisica` | `src/disenos/escarcha` |
+| Escarcha | Bares de granizados con licor, cocteles y cervezas: oscuro, con las bebidas dibujadas. Pregunta la edad. No necesita fotos | `/diseno-escarcha` y `/diseno-escarcha/carta-fisica` | `src/disenos/escarcha` |
 
 El panel es igual en todos.
 
@@ -81,8 +81,9 @@ En Brasa, además, conviene explicarle al dueño qué mueve la portada:
 En Escarcha, conviene explicarle al dueño:
 
 - El color sale del nombre: "Mora y maracuyá" se dibuja morado y amarillo. Si el nombre no dice ningún sabor, se busca en la descripción.
-- El recipiente sale de la categoría: Granizados (vaso), Cremosos (vaso alto), Con licor (copa) y Raspados (cono).
-- Un producto que pide **sabores** abre la sección "Sabores de hoy" del inicio. Los sabores se manejan en **Sabores**, en el panel.
+- El recipiente sale del nombre del producto (Balde, Michelada, Margarita, Mojito…) o de su categoría: Granizados (vaso), Cocteles (copa), Cervezas (botella), Shots y Sin alcohol (vaso largo).
+- Si el licor está escrito en el nombre o la descripción, el producto sale al elegir ese licor en "¿Qué tomas hoy?".
+- Un producto que pide **sabores** se dibuja como hielo hasta que el cliente elige. Los sabores se manejan en **Sabores**, en el panel.
 - Los **destacados** (hasta cinco) salen en la portada; el que tiene la etiqueta **Más pedido** va primero.
 
 ## 5. Probarlo

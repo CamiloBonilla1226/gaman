@@ -34,7 +34,7 @@ function Encabezado({ horario }) {
 }
 
 // Lo primero que se ve: los productos destacados, de pie sobre una misma línea. El que queda en el
-// centro pinta la página de su color y se puede pedir ahí mismo. En el celular se deslizan; en
+// centro es el que recibe la luz y se puede pedir ahí mismo. En el celular se deslizan; en
 // computador están todos a la vista y basta con pasar por encima.
 export function Portada({ frase, horario, productos, cantidadDe, onAbrir, ...acciones }) {
   const [actual, setActual] = useState(0)
@@ -67,6 +67,7 @@ export function Portada({ frase, horario, productos, cantidadDe, onAbrir, ...acc
                   key={otro.id}
                   type="button"
                   className="e-desfile__vaso"
+                  style={tono(colorPrincipal(otro.vaso) ?? colorDe(otro.nombre))}
                   aria-label={`Ver ${otro.nombre}`}
                   aria-current={otro === producto || undefined}
                   onPointerEnter={(evento) => evento.pointerType === 'mouse' && setActual(indice)}

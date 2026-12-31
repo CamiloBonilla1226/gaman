@@ -10,13 +10,12 @@ import { Icono } from '../comun/Icono'
 import { Precio } from '../comun/Precio'
 import { Retrato, tieneRetrato } from '../comun/Retrato'
 import { useOpcionesProducto } from '../../hooks/useOpcionesProducto'
+import { HIELO } from '../../lib/color'
 import { compartirProducto } from '../../lib/compartir'
 import { crearNota, NOTA_MAX, separarNota } from '../../lib/nota'
 import { enPesos, precioTarjeta } from '../../lib/precios'
 import { colorPrincipal, vasoConSabores } from '../../lib/vasos'
 import { mejoraDe } from '../../lib/ventas'
-
-const COLOR_HIELO = '#a9d3e6'
 
 function BotonCompartir({ producto }) {
   const [copiado, setCopiado] = useState(false)
@@ -32,10 +31,10 @@ function BotonCompartir({ producto }) {
 // Detalle de un producto para agregarlo o, con `itemInicial`, modificar su línea del pedido. Las
 // reglas de lo que se puede elegir están en useOpcionesProducto. Si falta algo obligatorio, el
 // botón lo dice y al tocarlo lleva hasta ese grupo en vez de quedar apagado. `sugeridos`: con qué
-// acompañarlo (solo al agregar). `saborInicial`: el que tocó en la paleta del inicio.
+// acompañarlo (solo al agregar).
 // El vaso de arriba se pinta con lo que se va eligiendo y crece con el tamaño.
-export function DetalleProducto({ abierta, producto, adiciones, sabores, sugeridos, itemInicial, saborInicial, onConfirmar, onCerrar }) {
-  const opciones = useOpcionesProducto({ producto, adiciones, sabores, itemInicial, saborInicial })
+export function DetalleProducto({ abierta, producto, adiciones, sabores, sugeridos, itemInicial, onConfirmar, onCerrar }) {
+  const opciones = useOpcionesProducto({ producto, adiciones, sabores, itemInicial })
   const { variante, saboresPedidos, saboresElegidos, maximoAdiciones, adicionesElegidas, pendiente } = opciones
   const [nota, setNota] = useState(() => separarNota(itemInicial?.opcionesElegidas).nota)
   const [acompanantes, setAcompanantes] = useState(() => new Set())
@@ -82,7 +81,7 @@ export function DetalleProducto({ abierta, producto, adiciones, sabores, sugerid
     <Hoja
       abierta={abierta}
       titulo={producto.nombre}
-      color={colorPrincipal(vaso) ?? COLOR_HIELO}
+      color={colorPrincipal(vaso) ?? HIELO}
       onCerrar={onCerrar}
       pie={
         <>
@@ -185,7 +184,7 @@ export function DetalleProducto({ abierta, producto, adiciones, sabores, sugerid
             <span>
               ¿Algo que debamos saber? <small className="e-suave">Opcional</small>
             </span>
-            <input type="text" value={nota} maxLength={NOTA_MAX} onChange={(evento) => setNota(evento.target.value)} placeholder="Con poco hielo, sin pitillo…" enterKeyHint="done" />
+            <input type="text" value={nota} maxLength={NOTA_MAX} onChange={(evento) => setNota(evento.target.value)} placeholder="Con poco hielo, bien cargado…" enterKeyHint="done" />
           </label>
         </div>
       </div>

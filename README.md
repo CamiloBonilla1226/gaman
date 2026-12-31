@@ -10,7 +10,7 @@ Gaman desarrolla sitios web y paneles de administración para negocios locales. 
 | `/parchaos` · `/parchaos/admin` | PAR CHAOS: sitio público y panel |
 | `/diseno-vitrina` · `/diseno-vitrina/carta-fisica` · `/diseno-vitrina/admin` | Muestra del diseño Vitrina, con datos de ejemplo |
 | `/diseno-brasa` · `/diseno-brasa/carta-fisica` · `/diseno-brasa/admin` | Muestra del diseño Brasa (comidas rápidas), con datos de ejemplo |
-| `/diseno-escarcha` · `/diseno-escarcha/carta-fisica` · `/diseno-escarcha/admin` | Muestra del diseño Escarcha (granizados), con datos de ejemplo |
+| `/diseno-escarcha` · `/diseno-escarcha/carta-fisica` · `/diseno-escarcha/admin` | Muestra del diseño Escarcha (granizados con licor, cocteles y cervezas), con datos de ejemplo |
 
 ## Instalar y correr
 
