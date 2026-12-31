@@ -129,3 +129,26 @@
 .campo__con-boton { position: relative; }
 .campo__con-boton .campo__control { padding-right: 72px; }
 .campo__con-boton .boton { position: absolute; right: 5px; top: 5px; }
+
+/* ---------- Plantillas ---------- */
+.plantillas__filtros { margin-bottom: 16px; }
+.plantillas { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .plantillas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .plantillas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.plantilla { display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--linea); min-width: 0; }
+.plantilla__vista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px 16px 12px; background: var(--superficie-2); border-bottom: 1px solid var(--linea); }
+.captura { display: grid; gap: 8px; min-width: 0; text-decoration: none; color: var(--texto-2); }
+.captura__marco { display: block; overflow: hidden; aspect-ratio: 1 / 2; background: var(--superficie); outline: 1px solid var(--linea-fuerte); transition: outline-color 120ms ease; }
+.captura img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.captura__falta { display: grid; place-items: center; height: 100%; padding: 8px; text-align: center; font-size: 12.5px; color: var(--texto-3); }
+.captura__pie { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 500; }
+.captura__pie svg { width: 14px; height: 14px; flex: none; }
+.captura:hover { color: var(--texto); }
+.captura:hover .captura__marco { outline-color: var(--texto); }
+.plantilla__cuerpo { flex: 1; padding: 14px 16px 0; }
+.plantilla__tipo { font-size: 12.5px; font-weight: 500; color: var(--texto-2); }
+.plantilla h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+.plantilla__resumen { font-size: 14px; margin-top: 6px; }
+.plantilla__nota { font-size: 12.5px; color: var(--texto-2); margin-top: 6px; }
+.plantilla__acciones { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 16px 16px; }
+.plantilla__acciones .boton { padding-inline: 9px; }
