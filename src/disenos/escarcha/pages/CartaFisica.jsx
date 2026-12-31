@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { Outlet } from 'react-router-dom'
 import { DetalleCarta } from '../components/carta-fisica/DetalleCarta'
 import { estadoCarga } from '../components/comun/estadoCarga'
-import { negocioConfig } from '../config/negocio.config'
 import { useAdiciones } from '../hooks/useAdiciones'
 import { useCategorias } from '../hooks/useCategorias'
 import { useHojas } from '../hooks/useHojas'
@@ -14,8 +13,6 @@ import { filtrarProductosVisibles } from '../lib/productosVisibles'
 import { armarSecciones } from '../lib/secciones'
 import { conVasos } from '../lib/vasos'
 
-// Textura de las muestras de sabor. Va aquí porque su dirección depende del slug.
-const HIELO_PICADO = { '--e-hielo': `url(${negocioConfig.base}/hielo.webp)` }
 const EN_LOCAL = { soloVisibleCartaFisica: true }
 
 // Carta del local (QR en la mesa): solo para leer, sin pedido ni datos de domicilio. Envuelve
@@ -27,8 +24,8 @@ export function CartaFisica() {
   const { sabores, cargando: cargandoSabores } = useSabores({ soloDisponibles: true })
 
   const visibles = useMemo(
-    () => conVasos(filtrarProductosVisibles(productos, 'visible_carta_fisica'), categorias, sabores),
-    [productos, categorias, sabores]
+    () => conVasos(filtrarProductosVisibles(productos, 'visible_carta_fisica'), categorias),
+    [productos, categorias]
   )
   const secciones = useMemo(() => armarSecciones(categorias, visibles, adiciones), [categorias, visibles, adiciones])
 
@@ -43,7 +40,7 @@ export function CartaFisica() {
       error: errorCategorias || errorProductos,
       vacio: secciones.length === 0,
       cosa: 'la carta',
-      consejo: 'Mientras tanto, pregúntanos en el mostrador.',
+      consejo: 'Mientras tanto, pregúntanos en la barra.',
       onReintentar: () => {
         recargarCategorias()
         recargarProductos()
@@ -56,7 +53,7 @@ export function CartaFisica() {
   }
 
   return (
-    <div className="e-app e-carta" style={HIELO_PICADO}>
+    <div className="e-app e-carta">
       <Outlet context={contexto} />
 
       {ultimoProducto && (

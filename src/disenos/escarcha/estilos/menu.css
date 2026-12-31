@@ -12,7 +12,6 @@
   align-items: flex-end;
   justify-content: center;
   height: 210px;
-  border-bottom: 1px solid var(--e-tinta);
 }
 
 .e-producto__retrato > .e-vaso {
@@ -82,18 +81,13 @@
   outline-offset: 3px;
 }
 
-/* Subrayada con el color del sabor, sin tocar la letra. */
 .e-etiqueta {
   justify-self: start;
-  margin-bottom: 7px;
+  margin-bottom: 4px;
+  color: var(--e-tono-luz);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.35;
-  border-bottom: 2px solid var(--e-tono);
-}
-
-.e-portada .e-etiqueta {
-  margin-bottom: 8px;
 }
 
 /* El botón y el contador miden lo mismo: al agregar, nada se mueve. */
@@ -106,7 +100,7 @@
   gap: 10px;
   height: 46px;
   padding: 0 12px 0 14px;
-  border: 1px solid var(--e-tinta);
+  border: 1px solid color-mix(in srgb, var(--e-tinta) 42%, var(--e-fondo));
   border-radius: var(--e-radio);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -117,8 +111,8 @@
 
 .e-app .e-accion--con {
   border-color: transparent;
-  background: var(--e-tono);
-  color: var(--e-sobre-tono);
+  background: var(--e-superficie);
+  color: var(--e-tinta);
 }
 
 .e-accion-contador {
@@ -131,8 +125,8 @@
   display: flex;
   height: 46px;
   border-color: transparent;
-  background: var(--e-tono);
-  color: var(--e-sobre-tono);
+  background: var(--e-superficie);
+  color: var(--e-tinta);
 }
 
 .e-producto :is(.e-accion, .e-accion-contador) {
@@ -142,7 +136,7 @@
 @media (hover: hover) {
   .e-app .e-accion:not(.e-accion--con):hover {
     background: var(--e-tinta);
-    color: #fff;
+    color: var(--e-sobre-tinta);
   }
 
   .e-producto:hover .e-producto__retrato > .e-vaso {
@@ -172,13 +166,12 @@
   gap: 32px;
 }
 
-/* --- Páginas de categoría: la barra y el título, del color del sabor --- */
+/* --- Páginas de categoría --- */
 .e-barra {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--e-aguado);
-  color: var(--e-tono-tinta);
+  background: var(--e-fondo);
 }
 
 .e-app .e-barra :focus-visible {
@@ -232,16 +225,13 @@
 }
 
 .e-pagina__titulo {
-  padding-block: 34px 26px;
-  background: var(--e-aguado);
-  color: var(--e-tono-tinta);
+  padding-block: 30px 14px;
 }
 
 .e-app .e-pagina__titulo h1 {
-  font-size: clamp(2.75rem, 13vw, 5.5rem);
-  font-weight: 300;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
+  font-size: clamp(3rem, 15vw, 6rem);
+  letter-spacing: -0.02em;
+  line-height: 0.94;
 }
 
 .e-pagina {
@@ -255,17 +245,21 @@
   gap: 14px;
   margin: 64px calc(-1 * var(--e-margen)) 0;
   padding: 26px var(--e-margen);
-  background: var(--e-tono);
-  color: var(--e-sobre-tono);
+  border-top: 1px solid var(--e-linea);
+  color: inherit;
   text-decoration: none;
+}
+
+.e-siguiente small {
+  color: var(--e-tinta-2);
 }
 
 .e-siguiente strong {
   flex: 1;
   min-width: 0;
-  font-size: 1.75rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-size: 1.875rem;
+  font-stretch: 78%;
+  font-weight: 500;
   line-height: 1.1;
 }
 
@@ -273,13 +267,13 @@
   align-self: center;
 }
 
-/* --- Barra del pedido: se va llenando --- */
+/* --- Barra del pedido: su línea se enciende hasta el domicilio gratis --- */
 .e-barra-pedido {
   position: fixed;
   inset: auto 0 0;
   z-index: 10;
-  border-top: 1px solid var(--e-tinta);
-  background: var(--e-fondo);
+  border-top: 1px solid var(--e-linea);
+  background: var(--e-superficie);
   padding-bottom: env(safe-area-inset-bottom);
   animation: subir 0.4s var(--e-curva);
 }
@@ -304,10 +298,9 @@
 
 .e-barra-pedido__nivel {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, var(--colores));
-  opacity: 0.42;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--e-luz);
   transform: scaleX(var(--avance));
   transform-origin: left;
   transition: transform 0.7s var(--e-curva);
@@ -321,7 +314,7 @@
   padding-inline: 6px;
   border-radius: var(--e-radio);
   background: var(--e-tinta);
-  color: #fff;
+  color: var(--e-sobre-tinta);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   animation: entrar 0.35s var(--e-curva);
@@ -366,8 +359,8 @@
 
 .e-pie__marca strong {
   font-size: 1.375rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-stretch: 78%;
+  font-weight: 500;
 }
 
 .e-pie__marca img {
@@ -401,6 +394,10 @@
 
 .e-pie__horario .e-pie__hoy {
   color: var(--e-tinta);
+}
+
+.e-pie .e-legal {
+  grid-column: 1 / -1;
 }
 
 .e-app .e-pie .e-enlace {
@@ -450,7 +447,7 @@
 
   .e-app .e-siguiente {
     margin: 96px 0 64px;
-    padding: 36px 24px;
+    padding: 36px 0;
   }
 
   .e-siguiente strong {

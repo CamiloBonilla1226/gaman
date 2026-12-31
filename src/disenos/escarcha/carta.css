@@ -1,29 +1,32 @@
-/* Diseño Escarcha: menú digital y carta del local para granizados, raspados y bebidas frías.
+/* Diseño Escarcha: menú digital y carta del local para bares de granizados con licor, cocteles y
+   cervezas. Está pensado para mirarse de noche, dentro del local.
 
-   El color lo pone el sabor. Los productos son vasos dibujados que se tiñen con lo que llevan (ver
-   lib/color.js), y la página toma, muy aguado, el color del que se está mirando. Todo lo demás se
-   calla: una sola letra en pesos ligeros, líneas finas y esquinas casi rectas, como hielo cortado.
-   Los vasos siempre están de pie sobre una línea. No hay sombras, tarjetas ni recuadros.
+   Todo pasa en una barra a oscuras: la única luz es la línea sobre la que se apoyan las bebidas, que
+   las enciende desde abajo (--e-luz). El fondo es verde botella casi negro, la letra es color hueso y
+   no hay otro color de marca: el poco color que hay es el de cada trago (ver lib/color.js).
+   Una sola letra: angosta en los títulos, normal en lo demás. Esquinas casi rectas, sin neón, sin
+   tarjetas y sin recuadros alrededor de los productos.
    Todas las clases empiezan por "e-", para no cruzarse con las del panel (panel.css).
 
    --e-tono y sus compañeros los pone cada pieza con tono() (lib/color.js); los de aquí son los de
-   una parte sin sabor. El color de los botones es --e-tinta. */
+   una parte sin bebida. El color de los botones es --e-tinta. */
 :root {
-  --e-tinta: #0f1e27;
-  --e-tinta-2: #56666f;
-  --e-linea: #dde4e8;
-  --e-fondo: #ffffff;
-  --e-superficie: #f1f5f7;
-  --e-error: #b3261e;
+  --e-tinta: #ece8dc;
+  --e-tinta-2: #9da8a1;
+  --e-sobre-tinta: #0c1513;
+  --e-linea: #26332f;
+  --e-fondo: #0c1513;
+  --e-superficie: #16221f;
+  --e-error: #f0a08e;
+  --e-luz: #f1e6cb;
 
-  --e-tono: #a9d3e6;
-  --e-tono-tinta: #0f1e27;
-  --e-sobre-tono: #0f1e27;
-  --e-aguado: #eaf4f8;
+  --e-tono: #64807c;
+  --e-sobre-tono: #0c1513;
+  --e-tono-luz: #b0bab1;
 
-  --e-letra: 'Host Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --e-letra: 'Instrument Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
 
-  --e-radio: 3px;
+  --e-radio: 2px;
   --e-margen: 20px;
   --e-alto-barra: 60px;
   --e-curva: cubic-bezier(0.22, 1, 0.36, 1);

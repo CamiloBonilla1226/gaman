@@ -28,7 +28,7 @@
 }
 
 .e-hoja::backdrop {
-  background: rgb(15 30 39 / 0.45);
+  background: rgb(4 8 7 / 0.72);
   opacity: 0;
   transition:
     opacity 0.3s,
@@ -133,9 +133,6 @@
   justify-content: center;
   height: 290px;
   margin-inline: calc(-1 * var(--e-margen));
-  border-bottom: 1px solid var(--e-tinta);
-  background: var(--e-aguado);
-  transition: background-color 0.5s;
 }
 
 .e-detalle__retrato > .e-vaso {
@@ -166,9 +163,7 @@
 }
 
 .e-app .e-detalle__intro h2 {
-  font-size: 2.25rem;
-  font-weight: 300;
-  letter-spacing: -0.04em;
+  font-size: 2.5rem;
 }
 
 .e-detalle:not(:has(.e-detalle__retrato)) .e-detalle__intro h2 {
@@ -271,8 +266,7 @@ label.e-opcion:has(:focus-visible) {
 
 .e-opcion--elegida .e-contador {
   border-color: transparent;
-  background: var(--e-tono);
-  color: var(--e-sobre-tono);
+  background: var(--e-superficie);
 }
 
 /* La marca de elegido es un cuadro, igual en las opciones únicas y en las casillas. */
@@ -299,7 +293,7 @@ label.e-opcion:has(:focus-visible) {
   width: 6px;
   height: 11px;
   margin-top: -3px;
-  border: solid #fff;
+  border: solid var(--e-sobre-tinta);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -364,7 +358,7 @@ label.e-opcion:has(:focus-visible) {
 
 .e-tamano:has(:checked) {
   border-color: var(--e-tinta);
-  background: var(--e-aguado);
+  background: var(--e-superficie);
 }
 
 .e-tamano:has(:focus-visible) {
@@ -419,7 +413,6 @@ label.e-opcion:has(:focus-visible) {
   justify-content: center;
   height: 128px;
   margin-bottom: 8px;
-  border-bottom: 1px solid var(--e-tinta);
 }
 
 .e-acompanante__retrato > .e-vaso {
@@ -459,7 +452,7 @@ label.e-opcion:has(:focus-visible) {
 
 .e-acompanante[aria-pressed='true'] .e-acompanante__marca {
   background: var(--e-tinta);
-  color: #fff;
+  color: var(--e-sobre-tinta);
 }
 
 @media (min-width: 768px) {
@@ -520,7 +513,7 @@ label.e-opcion:has(:focus-visible) {
     position: sticky;
     top: 0;
     align-self: start;
-    height: calc(min(760px, 100dvh - 64px) - 79px);
+    height: calc(min(760px, 100dvh - 64px) - 86px);
     margin-right: 0;
   }
 

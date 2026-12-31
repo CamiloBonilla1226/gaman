@@ -25,11 +25,11 @@ const repetir = (lista, conteo, convertir) =>
 //   variante (null = sin límite, 0 = no admite). Con variantes aparecen al elegir una, porque
 //   antes no se sabe cuántas caben.
 // `itemInicial`: línea del pedido que se está modificando. Solo cuentan los sabores y las
-// adiciones que siguen disponibles. `saborInicial`: el que tocó en la paleta del inicio.
-export function useOpcionesProducto({ producto, adiciones, sabores, itemInicial, saborInicial }) {
+// adiciones que siguen disponibles.
+export function useOpcionesProducto({ producto, adiciones, sabores, itemInicial }) {
   const variantes = variantesDisponibles(producto)
   const [varianteId, setVarianteId] = useState(itemInicial?.varianteId ?? null)
-  const [conteoSabores, setConteoSabores] = useState(() => contar(itemInicial?.saboresElegidos ?? (saborInicial ? [saborInicial] : [])))
+  const [conteoSabores, setConteoSabores] = useState(() => contar(itemInicial?.saboresElegidos))
   const [conteoAdiciones, setConteoAdiciones] = useState(() => contar(separarNota(itemInicial?.opcionesElegidas).adiciones))
   const [cantidad, setCantidad] = useState(itemInicial?.cantidad ?? 1)
 
