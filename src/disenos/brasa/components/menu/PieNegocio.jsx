@@ -19,7 +19,7 @@ export function PieNegocio({ config }) {
     <footer className="b-pie">
       <div className="b-ancho b-pie__contenido">
         <div className="b-pie__marca">
-          <img src={negocioConfig.logo} alt="" width="56" height="56" loading="lazy" />
+          <img src={negocioConfig.logo} alt="" width="44" height="44" loading="lazy" />
           <strong>{negocioConfig.nombre}</strong>
         </div>
 
