@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { Outlet } from 'react-router-dom'
 import { estadoCarga } from '../components/comun/estadoCarga'
-import { Dock } from '../components/layout/Dock'
+import { BarraPedido } from '../components/pedido/BarraPedido'
 import { HojaPedido } from '../components/pedido/HojaPedido'
 import { DetalleProducto } from '../components/producto/DetalleProducto'
+import { negocioConfig } from '../config/negocio.config'
 import { useAdiciones } from '../hooks/useAdiciones'
 import { useCarrito } from '../hooks/useCarrito'
 import { useCategorias } from '../hooks/useCategorias'
@@ -17,11 +18,15 @@ import { useScrollPorPagina } from '../hooks/useScrollPorPagina'
 import { useUltimo } from '../hooks/useUltimo'
 import { categoriasDeInicio } from '../lib/categoriasInicio'
 import { PARAMETRO_PRODUCTO } from '../lib/compartir'
+import { HIELO } from '../lib/color'
 import { categoriasConProductos, filtrarProductosVisibles, productosDestacados } from '../lib/productosVisibles'
 import { armarSecciones } from '../lib/secciones'
 import { evaluarOfertas } from '../lib/tiposOferta'
+import { colorPrincipal, conVasos, vasoConSabores } from '../lib/vasos'
 import { acompanantesDe, esDirecto, sugerenciasPedido } from '../lib/ventas'
 
+// Textura de las muestras de sabor. Va aquí porque su dirección depende del slug.
+const HIELO_PICADO = { '--e-hielo': `url(${negocioConfig.base}/hielo.webp)` }
 const PARA_DOMICILIO = { soloVisibleDomicilios: true }
 
 // Menú digital (domicilios). Envuelve sus páginas (inicio, una por categoría y buscar; ver
@@ -36,10 +41,14 @@ export function Menu() {
   const { ofertaActiva } = useOfertas({ soloActivas: true })
   const ofertas = useMemo(() => (ofertaActiva ? [ofertaActiva] : []), [ofertaActiva])
   // Se espera todo lo que decide qué categorías hay: si no, un enlace a "Adiciones" no la encontraría.
-  const cargando = cargandoCategorias || cargandoProductos || cargandoConfig || cargandoAdiciones
+  // Los sabores, además, pintan los vasos.
+  const cargando = cargandoCategorias || cargandoProductos || cargandoConfig || cargandoAdiciones || cargandoSabores
   const error = errorCategorias || errorProductos
 
-  const visibles = useMemo(() => filtrarProductosVisibles(productos, 'visible_domicilios'), [productos])
+  const visibles = useMemo(
+    () => conVasos(filtrarProductosVisibles(productos, 'visible_domicilios'), categorias, sabores),
+    [productos, categorias, sabores]
+  )
   // Las adiciones solo salen sueltas si el dueño lo activa en Admin → Adiciones.
   const adicionesSueltas = useMemo(() => (config?.adiciones_en_menu ? adiciones : []), [config?.adiciones_en_menu, adiciones])
   const secciones = useMemo(() => armarSecciones(categorias, visibles, adicionesSueltas), [categorias, visibles, adicionesSueltas])
@@ -59,7 +68,7 @@ export function Menu() {
   }, [carrito.items])
   const cantidadDe = useCallback((id) => enPedido.get(id) ?? 0, [enPedido])
   const catalogo = useMemo(() => ({ productos: visibles, adiciones, adicionesSueltas, sabores }), [visibles, adiciones, adicionesSueltas, sabores])
-  const listo = !cargando && !cargandoSabores && !error
+  const listo = !cargando && !error
   const { ultimo, recordarUltimo } = usePedidoGuardado({ carrito, catalogo, listo })
 
   const sugerencias = useMemo(() => {
@@ -69,12 +78,17 @@ export function Menu() {
   }, [visibles, secciones, ofertas, carrito.items, carrito.total])
 
   const { pila, abrir, cerrar, cerrarTodo } = useHojas()
-  const abrirProducto = (producto) => abrir('producto', { producto, sugeridos: acompanantesDe(secciones, producto) })
+  const abrirProducto = (producto, sabor = null) => abrir('producto', { producto, sabor, sugeridos: acompanantesDe(secciones, producto) })
   const agregarRapido = (producto) => {
     if (esDirecto(producto)) carrito.agregarProducto(producto)
     else abrirProducto(producto)
   }
   const buscarProducto = (item) => visibles.find((producto) => producto.id === item.productoId)
+  const vasoDe = (item) => {
+    const vaso = buscarProducto(item)?.vaso
+    return vaso?.porElegir ? vasoConSabores(vaso, item.saboresElegidos ?? []) : vaso
+  }
+  const coloresPedido = [...new Set(carrito.items.map((item) => colorPrincipal(vasoDe(item)) ?? HIELO))]
 
   // Enlace compartido a un producto (ver lib/compartir.js): se abre una vez y se quita de la
   // dirección, para que recargar no lo vuelva a abrir.
@@ -127,6 +141,7 @@ export function Menu() {
     ancladas,
     destacados,
     visibles,
+    sabores,
     adicionesSueltas,
     ultimoPedido: ultimo,
     repetirPedido,
@@ -138,10 +153,10 @@ export function Menu() {
   }
 
   return (
-    <div className="e-app e-app--menu">
+    <div className="e-app e-app--menu" style={HIELO_PICADO}>
       <Outlet context={contexto} />
 
-      <Dock cantidad={carrito.cantidadTotal} total={carrito.total} ofertas={ofertas} onAbrirPedido={() => abrir('pedido')} />
+      <BarraPedido cantidad={carrito.cantidadTotal} total={carrito.total} ofertas={ofertas} colores={coloresPedido} onAbrir={() => abrir('pedido')} />
 
       <HojaPedido
         abierta={hayPedido}
@@ -151,6 +166,7 @@ export function Menu() {
         datosPago={config?.datos_pago}
         horario={config?.horario}
         sugerencias={sugerencias}
+        vasoDe={vasoDe}
         puedeEditar={(item) => Boolean(buscarProducto(item))}
         onEditar={(item) => abrir('producto', { producto: buscarProducto(item), item })}
         onAbrir={abrirProducto}
@@ -167,6 +183,7 @@ export function Menu() {
           abierta={Boolean(hojaProducto)}
           producto={ultimoProducto.datos.producto}
           itemInicial={ultimoProducto.datos.item}
+          saborInicial={ultimoProducto.datos.sabor}
           adiciones={adiciones}
           sabores={sabores}
           sugeridos={ultimoProducto.datos.sugeridos ?? []}
