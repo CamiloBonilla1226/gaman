@@ -1,5 +1,20 @@
 # Registro de cambios
 
+## 1.6.0 — 2026-12-31
+
+### Nuevo
+- Diseño **Persiana**, para negocios de granizados nocturnos con público joven: urbano y minimalista. Muestra en `/diseno-persiana`, `/diseno-persiana/carta-fisica` y `/diseno-persiana/admin`, con el negocio de ejemplo Rebote.
+- **Cómo se ve:** una cortina metálica con la frase y las categorías pintadas de lado a lado, y una sola luz naranja. Con el negocio abierto la luz está prendida; cerrado, apagada. Al entrar a una categoría, la cortina sube.
+- **Pedir con un toque:** los tamaños salen en la lista y se agregan sin abrir nada.
+- **¿Qué tan cargado?:** sin licor, suave o cargado, según lo que dice cada producto.
+- No necesita fotos: lo que no la tiene lleva una plantilla de un solo color.
+
+### Cambió en el diseño Escarcha
+- Ya no pregunta la edad al entrar.
+
+### Sin cambios
+- ZÉRO, PAR CHAOS, Vitrina, Brasa y Supabase. El panel tiene el mismo aspecto.
+
 ## 1.5.0 — 2026-12-30
 
 ### Cambió en el diseño Escarcha
