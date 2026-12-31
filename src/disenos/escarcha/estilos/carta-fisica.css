@@ -1,0 +1,200 @@
+/* --- Carta del local --- */
+.e-carta-inicio {
+  padding-bottom: 56px;
+}
+
+.e-carta-portada {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 28px 24px;
+}
+
+.e-carta-portada > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.e-carta-portada img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.e-app .e-carta-portada h1 {
+  font-size: clamp(1.75rem, 8vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+.e-carta-portada p {
+  margin-top: 2px !important;
+  color: var(--e-tinta-2);
+  font-size: 0.9375rem;
+}
+
+.e-app .e-carta-portada .e-boton-icono {
+  background: var(--e-superficie);
+}
+
+/* Un renglón por categoría, con el nombre en grande. */
+.e-app .e-categorias--tablero .e-categoria {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 12px;
+  border-top: 1px solid var(--e-linea);
+}
+
+.e-categorias--tablero .e-foto {
+  order: 1;
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+
+.e-categorias--tablero .e-categoria > svg {
+  display: none;
+}
+
+.e-categorias--tablero .e-categoria__textos {
+  flex: 1;
+}
+
+.e-categorias--tablero .e-categoria__textos strong {
+  font-size: clamp(1.5rem, 7vw, 2.125rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.e-categorias--tablero .e-categoria__textos small {
+  margin-top: 4px;
+}
+
+.e-carta-fila {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding-block: 20px;
+  border-top: 1px solid var(--e-linea);
+}
+
+.e-carta-fila .e-foto {
+  flex: none;
+  width: 104px;
+  height: 104px;
+}
+
+.e-carta-fila__textos {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.e-carta-fila__textos .e-etiqueta {
+  margin-bottom: 4px;
+}
+
+.e-app .e-carta-fila h3 {
+  font-size: 1.25rem;
+}
+
+.e-carta-fila p {
+  color: var(--e-tinta-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.e-carta-fila .e-precio {
+  margin-top: 2px;
+  font-size: 1.125rem;
+}
+
+/* El principal abre la página con su foto en grande. */
+.e-carta-fila--destacada {
+  display: grid;
+  padding-top: 0;
+  border: 0;
+}
+
+.e-carta-fila--destacada .e-foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+}
+
+.e-app .e-carta-fila--destacada h3 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+/* Cada opción con su precio al frente, para comparar de un vistazo. */
+.e-carta-precios {
+  font-variant-numeric: tabular-nums;
+}
+
+.e-carta-precios li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 7px;
+}
+
+.e-carta-precios li + li {
+  border-top: 1px solid var(--e-linea);
+}
+
+.e-carta-precios strong {
+  flex: none;
+  font-weight: 600;
+}
+
+.e-carta-precios--adiciones li {
+  padding-block: 14px;
+}
+
+.e-carta-detalle li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--e-linea);
+}
+
+@media (hover: hover) {
+  .e-carta-fila:hover .e-foto__imagen {
+    transform: scale(1.03);
+  }
+}
+
+@media (min-width: 768px) {
+  .e-categorias--tablero,
+  .e-carta-lista,
+  .e-carta-precios--adiciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
+  }
+
+  .e-carta-fila--destacada {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding-bottom: 40px;
+  }
+
+  .e-carta-fila--destacada .e-foto {
+    height: clamp(300px, 36vw, 440px);
+    aspect-ratio: auto;
+  }
+
+  .e-app .e-carta-fila--destacada h3 {
+    font-size: 2.5rem;
+  }
+}

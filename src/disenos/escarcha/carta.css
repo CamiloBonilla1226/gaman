@@ -1,0 +1,49 @@
+/* Diseño Brasa: menú digital y carta del local para comidas rápidas.
+
+   La comida pone el color y la página se queda quieta: fondo claro, letra fina, mucho aire y un
+   solo color de marca, reservado para lo que se toca (agregar, pagar) y para lo que se ahorra.
+   Ni recuadros alrededor de los productos ni degradados sobre las fotos.
+   Su sello es la muesca: la esquina de la foto se abre y ahí encaja el botón de agregar.
+   Esquinas redondeadas, nunca óvalos.
+   Todas las clases empiezan por "b-", para no cruzarse con las del panel (panel.css).
+
+   Los colores y las letras de cada negocio se cambian aquí: con --e-marca basta. */
+:root {
+  --e-marca: #d8370f;
+  --e-sobre-marca: #ffffff;
+  --e-fondo: #ffffff;
+  --e-superficie: #f5f5f4;
+  --e-tinta: #171615;
+  --e-tinta-2: #6c6865;
+  --e-linea: #e8e6e4;
+  --e-exito: #1a7340;
+  --e-error: #b3261e;
+  /* La barra del pedido, los contadores y lo que ya se eligió. */
+  --e-solido: #171615;
+  --e-sobre-solido: #ffffff;
+  /* Precios rebajados y enlaces. */
+  --e-realce: var(--e-marca);
+
+  --e-letra: 'Funnel Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --e-letra-titulos: 'Funnel Display', var(--e-letra);
+
+  --e-radio: 20px;
+  --e-radio-boton: 12px;
+  --e-margen: 20px;
+  --e-alto-barra: 60px;
+  --e-alto-dock: 64px;
+  --e-curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* La carta del local es el mismo diseño con las luces apagadas. */
+:root:has(.e-tablero) {
+  --e-fondo: #141312;
+  --e-superficie: #211f1e;
+  --e-tinta: #f7f5f3;
+  --e-tinta-2: #a8a29e;
+  --e-linea: #2e2b29;
+  --e-exito: #6fd598;
+  --e-solido: #f7f5f3;
+  --e-sobre-solido: #141312;
+  --e-realce: color-mix(in srgb, var(--e-marca) 60%, #ffd9c4);
+}
