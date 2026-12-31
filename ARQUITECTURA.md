@@ -74,7 +74,6 @@ Escarcha parte de la lógica de pedido de Brasa, con clases que empiezan por `e-
 - `lib/color.js`: de qué color es cada sabor, según su nombre, y las variables CSS con las que cada pieza se pinta (`tono()`). Para un sabor nuevo se agrega una línea; los que no están en la lista reciben siempre el mismo color de reserva.
 - `lib/vasos.js`: en qué se sirve cada producto (vaso, copa, botella, shot, balde…), según su nombre o el de su categoría.
 - `lib/licores.js`: los licores que se reconocen en los productos, para "¿Qué tomas hoy?".
-- `components/comun/SoloMayores.jsx`: la pregunta de edad. Envuelve el menú y la carta en `App.jsx`; el panel no la tiene.
 - `components/comun/Vaso.jsx`: el dibujo. `Retrato.jsx` decide entre la foto y el vaso.
 - `publico/hielo.webp`: la textura del hielo. Si se cambia el logo, este archivo se deja.
 - En su panel la imagen del producto es opcional (`FormularioProducto.jsx`).

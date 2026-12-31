@@ -23,7 +23,7 @@ Guarda el `id` que devuelve. Es el `negocio_id`.
 | Clásico | El de ZÉRO y PAR CHAOS | `/zero` | `src/plantilla-negocio` |
 | Vitrina | Claro, con fotos grandes y una página para cada categoría | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
 | Brasa | Comidas rápidas: minimalista, con las fotos como protagonistas y herramientas para vender más por pedido. Carta física en oscuro | `/diseno-brasa` y `/diseno-brasa/carta-fisica` | `src/disenos/brasa` |
-| Escarcha | Bares de granizados con licor, cocteles y cervezas: oscuro, con las bebidas dibujadas. Pregunta la edad. No necesita fotos | `/diseno-escarcha` y `/diseno-escarcha/carta-fisica` | `src/disenos/escarcha` |
+| Escarcha | Bares de granizados con licor, cocteles y cervezas: oscuro, con las bebidas dibujadas. No necesita fotos | `/diseno-escarcha` y `/diseno-escarcha/carta-fisica` | `src/disenos/escarcha` |
 
 El panel es igual en todos.
 
