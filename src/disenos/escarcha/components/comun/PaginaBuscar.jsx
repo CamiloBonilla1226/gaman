@@ -1,16 +1,19 @@
 import { useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Icono } from './Icono'
 import { useVolver } from '../../hooks/useVolver'
-import { normalizarTexto } from '../../lib/texto'
+import { empiezaPalabra, normalizarTexto } from '../../lib/texto'
 
 // Página de búsqueda. `children(coincide, texto)` pinta los resultados; `coincide` es null
-// mientras no se ha escrito nada.
+// mientras no se ha escrito nada. Busca también en la descripción, donde suele estar el licor. Con
+// `?q=ron` en la dirección abre con esa búsqueda ya hecha.
 export function PaginaBuscar({ inicio, placeholder, children }) {
   const volver = useVolver(inicio)
   const campoRef = useRef(null)
-  const [busqueda, setBusqueda] = useState('')
-  const texto = normalizarTexto(busqueda)
-  const coincide = texto ? ({ nombre }) => normalizarTexto(nombre).includes(texto) : null
+  const [parametros] = useSearchParams()
+  const inicial = parametros.get('q') ?? ''
+  const [busqueda, setBusqueda] = useState(inicial)
+  const coincide = normalizarTexto(busqueda) ? (elemento) => empiezaPalabra(elemento, busqueda) : null
 
   return (
     <>
@@ -30,7 +33,7 @@ export function PaginaBuscar({ inicio, placeholder, children }) {
               aria-label={placeholder}
               enterKeyHint="search"
               onKeyDown={(evento) => evento.key === 'Enter' && evento.currentTarget.blur()}
-              autoFocus
+              autoFocus={!inicial}
             />
             {busqueda && (
               <button
