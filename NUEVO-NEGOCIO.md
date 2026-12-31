@@ -25,6 +25,7 @@ Guarda el `id` que devuelve. Es el `negocio_id`.
 | Brasa | Comidas rápidas: minimalista, con las fotos como protagonistas y herramientas para vender más por pedido. Carta física en oscuro | `/diseno-brasa` y `/diseno-brasa/carta-fisica` | `src/disenos/brasa` |
 | Escarcha | Bares de granizados con licor, cocteles y cervezas: oscuro, con las bebidas dibujadas. No necesita fotos | `/diseno-escarcha` y `/diseno-escarcha/carta-fisica` | `src/disenos/escarcha` |
 | Persiana | Granizados de esquina para público joven: urbano y minimalista, con letra pequeña, mucho aire y una sola línea de luz naranja. Se pide con un toque. No necesita fotos | `/diseno-persiana` y `/diseno-persiana/carta-fisica` | `src/disenos/persiana` |
+| Mostaza | Comidas rápidas: minimalista, gris plata con un solo color, fotos de borde a borde y categorías con dibujo. Necesita al menos una foto buena por destacado | `/diseno-mostaza` y `/diseno-mostaza/carta-fisica` | `src/disenos/mostaza` |
 
 El panel es igual en todos.
 
@@ -32,7 +33,7 @@ El panel es igual en todos.
 Copy-Item -Recurse src/disenos/vitrina src/negocios/copo
 ```
 
-Para el Clásico, cambia `src/disenos/vitrina` por `src/plantilla-negocio`; para Brasa, por `src/disenos/brasa`; para Escarcha, por `src/disenos/escarcha`; para Persiana, por `src/disenos/persiana`.
+Para el Clásico, cambia `src/disenos/vitrina` por `src/plantilla-negocio`; para Brasa, por `src/disenos/brasa`; para Escarcha, por `src/disenos/escarcha`; para Persiana, por `src/disenos/persiana`; para Mostaza, por `src/disenos/mostaza`.
 
 ## 3. Agregarlo al registro
 
@@ -52,7 +53,7 @@ No hay que tocar el enrutador, Vite ni `vercel.json`.
 
 Todo dentro de `src/negocios/copo/`:
 
-1. **`config/negocio.config.js`:** cambia `SLUG` a `'copo'`, la frase (`lema`) y `whatsappContacto`. En Vitrina, Brasa, Escarcha y Persiana, `whatsappContacto` viene vacío: sin él, los pedidos no llegan al negocio.
+1. **`config/negocio.config.js`:** cambia `SLUG` a `'copo'`, la frase (`lema`) y `whatsappContacto`. En Vitrina, Brasa, Escarcha, Persiana y Mostaza, `whatsappContacto` viene vacío: sin él, los pedidos no llegan al negocio.
 2. **`publico/`:** reemplaza estas imágenes con el mismo nombre y tamaño.
 
    | Archivo | Tamaño |
@@ -69,6 +70,7 @@ Todo dentro de `src/negocios/copo/`:
    - Brasa: `--b-marca` al inicio de `carta.css`; los demás tonos son neutros.
    - Escarcha: los colores salen del nombre de cada sabor (`lib/color.js`). El de los botones es `--e-tinta`, al inicio de `carta.css`.
    - Persiana: `--p-luz` al inicio de `carta.css`; es el único color.
+   - Mostaza: `--m-marca` al inicio de `carta.css`; si el color es oscuro, también `--m-sobre-marca`.
 4. **`html/sitio.html` y `html/admin.html`:** ajusta la descripción y los colores de la pantalla de carga. `%SLUG%` y `%NOMBRE%` se llenan solos.
 5. **`publico/*.webmanifest`:** ajusta los colores de la app instalable.
 
@@ -94,6 +96,11 @@ En Persiana, conviene explicarle al dueño:
 - La frase de inicio se ve mejor corta, de tres a cinco palabras.
 - Si un producto tiene de dos a tres tamaños y no pide sabores, los tamaños salen en la lista y se agregan con un toque.
 - **Sin licor, Suave o Cargado** sale de lo que escriba: un licor o cerveza es suave; dos licores, un shot, o "doble" o "cargado" junto a un licor es cargado. "Sin licor" solo aparece si lo dice el producto o su categoría, o si es agua, jugo, gaseosa o malteada.
+
+En Mostaza, conviene explicarle al dueño:
+
+- Los **destacados** con foto (hasta cuatro) salen en la portada; el que tiene la etiqueta **Más pedido** va primero. Los nombres cortos se leen mejor en el índice.
+- El dibujo de cada categoría sale de su nombre: hamburguesas, perros, pizzas, tacos, pollo, papas, bebidas, postres, combos y adiciones. Para otras se usa el ícono que elija en el panel.
 
 ## 5. Probarlo
 

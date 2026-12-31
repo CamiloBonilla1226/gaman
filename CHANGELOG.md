@@ -1,5 +1,17 @@
 # Registro de cambios
 
+## 1.7.0 — 2026-12-31
+
+### Nuevo
+- Diseño **Mostaza**, segundo para comidas rápidas: minimalista, gris plata y un solo color. Muestra en `/diseno-mostaza`, `/diseno-mostaza/carta-fisica` y `/diseno-mostaza/admin`, con el negocio de ejemplo Bis.
+- **El hilo de mostaza:** una línea ondulada marca dónde está el cliente y se llena hasta el domicilio gratis.
+- **Portada con índice:** los nombres de hasta cuatro destacados cambian la foto, y el que se ve se puede pedir ahí mismo.
+- **Categorías con dibujo propio**, según su nombre.
+- Al abrir un producto, su foto crece hasta el detalle.
+
+### Sin cambios
+- ZÉRO, PAR CHAOS, los demás diseños, el panel y Supabase.
+
 ## 1.6.1 — 2026-12-31
 
 ### Cambió en el diseño Persiana
