@@ -32,11 +32,9 @@ export function AdicionesMenu({ adiciones, cantidadDe, onAgregar, onQuitar }) {
         <article key={adicion.id} className="b-producto b-producto--fila">
           <div className="b-producto__textos">
             <h3>{adicion.nombre}</h3>
-          </div>
-          <div className="b-producto__pie">
             <span className="b-precio">{adicion.precio > 0 ? enPesos(adicion.precio) : 'Sin costo'}</span>
-            <AccionDirecta nombre={adicion.nombre} cantidad={cantidadDe(adicion.id)} onAgregar={() => onAgregar(adicion)} onQuitar={() => onQuitar(adicion)} />
           </div>
+          <AccionDirecta nombre={adicion.nombre} cantidad={cantidadDe(adicion.id)} onAgregar={() => onAgregar(adicion)} onQuitar={() => onQuitar(adicion)} />
         </article>
       ))}
     </div>

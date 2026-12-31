@@ -14,16 +14,19 @@ export function Etiqueta({ producto, enLocal = false }) {
   return texto ? <span className="b-etiqueta">{texto}</span> : null
 }
 
-// Producto del menú. Toda la tarjeta abre el detalle, menos su botón. `forma`: "tarjeta" (en
+// Producto del menú. Toda la tarjeta abre el detalle, menos su botón, que encaja en la muesca de la
+// foto. `forma`: "tarjeta" (en
 // cuadrícula), "ancha" (combos: foto grande) o "fila" (categorías sin ninguna foto).
 export function TarjetaProducto({ producto, cantidad = 0, forma = 'tarjeta', prioridad = false, onAbrir, onAgregar, onQuitar }) {
   const fila = forma === 'fila'
+  const accion = <AccionProducto producto={producto} cantidad={cantidad} onAgregar={onAgregar} onQuitar={onQuitar} />
   return (
     <article className={`b-producto b-producto--${forma}`}>
       {!fila && (
         <span className="b-producto__foto">
           <Foto src={producto.imagen_url} nombre={producto.nombre} prioridad={prioridad} />
           <Etiqueta producto={producto} />
+          <span className="b-muesca">{accion}</span>
         </span>
       )}
       <div className="b-producto__textos">
@@ -34,11 +37,9 @@ export function TarjetaProducto({ producto, cantidad = 0, forma = 'tarjeta', pri
           </button>
         </h3>
         {producto.descripcion && <p>{producto.descripcion}</p>}
-      </div>
-      <div className="b-producto__pie">
         <Precio producto={producto} />
-        <AccionProducto producto={producto} cantidad={cantidad} onAgregar={onAgregar} onQuitar={onQuitar} />
       </div>
+      {fila && accion}
     </article>
   )
 }
