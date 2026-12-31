@@ -1,5 +1,6 @@
 import './carta.css'
 import './estilos/base.css'
+import './estilos/vaso.css'
 import './estilos/hoja.css'
 import './estilos/menu.css'
 import './estilos/inicio.css'
