@@ -1,0 +1,375 @@
+/* --- Pedido --- */
+.m-avance {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  font-size: 0.9375rem;
+}
+
+.m-avance svg {
+  color: var(--m-tinta);
+}
+
+.m-avance .m-hilo--pista {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.m-linea {
+  display: flex;
+  gap: 14px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--m-linea);
+}
+
+.m-linea__foto {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--m-radio);
+  font-size: 1.375rem;
+}
+
+.m-linea__textos {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+
+.m-linea strong {
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.m-linea__textos small {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+}
+
+.m-app .m-linea .m-enlace {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--m-linea);
+  text-underline-offset: 4px;
+}
+
+.m-linea__cantidad {
+  display: grid;
+  align-content: space-between;
+  justify-items: end;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-linea__cantidad .m-contador > button {
+  width: 40px;
+  height: 40px;
+}
+
+.m-sugeridos {
+  padding-top: 24px;
+}
+
+.m-app .m-sugeridos h3 {
+  margin-bottom: 12px;
+  font-size: 1.0625rem;
+}
+
+.m-sugeridos__fila {
+  display: grid;
+  grid-auto-columns: 132px;
+  grid-auto-flow: column;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--m-margen));
+  padding-inline: var(--m-margen);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.m-sugerido {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.m-app .m-sugerido__abrir {
+  display: grid;
+  gap: 3px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.m-sugerido__abrir .m-foto {
+  margin-bottom: 6px;
+  border-radius: var(--m-radio);
+}
+
+.m-sugerido__abrir small {
+  color: var(--m-tinta);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.m-app .m-sugerido__agregar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.m-sugerido__agregar svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+}
+
+/* --- Datos de entrega --- */
+.m-datos {
+  display: grid;
+  gap: 18px;
+}
+
+.m-campo {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.m-app .m-campo input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--m-tinta-2) 45%, var(--m-fondo));
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  font-weight: 400;
+}
+
+.m-app .m-campo input:focus {
+  border-color: var(--m-tinta);
+  outline: 1px solid var(--m-tinta);
+}
+
+.m-app .m-campo--error input {
+  border-color: var(--m-error);
+}
+
+.m-campo > small {
+  color: var(--m-error);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.m-aviso {
+  padding: 12px 14px !important;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+}
+
+.m-recordar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.m-recordar span {
+  display: grid;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.m-recordar small {
+  color: var(--m-tinta-2);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.m-app :is(.m-recordar, .m-pago) input:focus-visible {
+  outline: 2px solid var(--m-tinta);
+  outline-offset: 2px;
+}
+
+.m-efectivo {
+  display: grid;
+  gap: 8px;
+}
+
+.m-efectivo > p {
+  font-weight: 500;
+}
+
+.m-efectivo > p span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.m-efectivo__opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.m-app .m-efectivo__opciones button {
+  min-height: 46px;
+  border: 1px solid transparent;
+  background: var(--m-superficie);
+  border-radius: var(--m-radio);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-app .m-efectivo__opciones button[aria-pressed='true'] {
+  border-color: var(--m-tinta);
+}
+
+.m-pagos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px !important;
+}
+
+.m-app .m-pagos legend {
+  padding: 0 0 8px;
+  font-weight: 500;
+}
+
+.m-pago {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--m-radio);
+  border: 1px solid transparent;
+  background: var(--m-superficie);
+  cursor: pointer;
+}
+
+.m-pago:only-of-type {
+  grid-column: 1 / -1;
+}
+
+.m-pago:has(:checked) {
+  border-color: var(--m-tinta);
+}
+
+.m-pago strong {
+  display: block;
+  font-weight: 500;
+}
+
+.m-pago small {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+}
+
+.m-transferencia {
+  display: grid;
+  gap: 14px;
+}
+
+.m-segmentos {
+  display: flex;
+  padding: 4px;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+}
+
+.m-app .m-segmentos button {
+  flex: 1;
+  min-height: 40px;
+  border-radius: var(--m-radio);
+  color: var(--m-tinta-2);
+  font-weight: 500;
+}
+
+.m-app .m-segmentos button[aria-pressed='true'] {
+  background: var(--m-marca);
+  color: var(--m-tinta);
+}
+
+.m-app .m-copiable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  text-align: left;
+}
+
+.m-copiable > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+
+.m-copiable small {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+}
+
+.m-copiable strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.m-copiable__accion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--m-tinta);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.m-qr {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.m-qr img {
+  width: min(220px, 70%);
+}
+
+.m-datos__nota {
+  font-size: 0.875rem;
+}
+
+/* --- Pedido registrado --- */
+.m-enviado {
+  padding-top: 88px;
+}
+
+.m-app .m-enviado h2 {
+  font-size: 1.5rem;
+}
+
+.m-enviado__marca {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: var(--m-radio);
+  background: var(--m-marca);
+  color: var(--m-sobre-marca);
+}
