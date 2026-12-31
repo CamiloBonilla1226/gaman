@@ -2,12 +2,12 @@ import { Contador } from '../comun/Contador'
 
 // Grupo del detalle (opciones, sabores o adiciones). `nota` dice la regla a la derecha del título:
 // "Obligatorio", "2 de 3"…
-export function GrupoOpciones({ id, titulo, nota, completo = false, children }) {
+export function GrupoOpciones({ id, titulo, nota, children }) {
   return (
     <fieldset className="e-grupo" id={id}>
       <legend>
         {titulo}
-        {nota && <span className={`e-grupo__nota${completo ? ' e-grupo__nota--listo' : ''}`}>{nota}</span>}
+        {nota && <span className="e-grupo__nota">{nota}</span>}
       </legend>
       {children}
     </fieldset>
@@ -23,7 +23,7 @@ function Textos({ nombre, detalle }) {
   )
 }
 
-// Se elige una sola: variantes, o el sabor cuando el producto lleva uno.
+// Se elige una sola: las variantes que no son tamaños de una bebida.
 export function OpcionUnica({ grupo, nombre, detalle, precio, elegida, onElegir }) {
   return (
     <label className="e-opcion">
@@ -34,7 +34,7 @@ export function OpcionUnica({ grupo, nombre, detalle, precio, elegida, onElegir 
   )
 }
 
-// Se puede repetir: sabores (varios) y adiciones.
+// Se puede repetir: las adiciones.
 export function OpcionRepetible({ nombre, detalle, veces, lleno, onCambiar }) {
   return (
     <div className={`e-opcion${veces > 0 ? ' e-opcion--elegida' : ''}`}>

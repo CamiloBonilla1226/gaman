@@ -28,7 +28,7 @@
 }
 
 .e-hoja::backdrop {
-  background: rgb(20 19 18 / 0.5);
+  background: rgb(15 30 39 / 0.45);
   opacity: 0;
   transition:
     opacity 0.3s,
@@ -98,7 +98,10 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
+}
+
+.e-hoja:has(.e-detalle__retrato--foto) .e-hoja__cerrar {
   background: var(--e-fondo);
 }
 
@@ -123,11 +126,31 @@
 }
 
 /* --- Detalle de producto --- */
-.e-detalle__foto {
-  width: calc(100% + 2 * var(--e-margen));
+/* El vaso, sobre la misma línea que en la portada y con el fondo de su sabor. */
+.e-detalle__retrato {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 290px;
   margin-inline: calc(-1 * var(--e-margen));
+  border-bottom: 1px solid var(--e-tinta);
+  background: var(--e-aguado);
+  transition: background-color 0.5s;
+}
+
+.e-detalle__retrato > .e-vaso {
+  height: 262px;
+  margin-bottom: -3.7px;
+  transform: scale(var(--escala, 1));
+  transform-origin: bottom;
+  transition: transform 0.5s var(--e-curva);
+}
+
+.e-detalle__retrato > .e-foto {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
   border-radius: 0;
-  aspect-ratio: 5 / 4;
 }
 
 .e-detalle__contenido {
@@ -143,11 +166,12 @@
 }
 
 .e-app .e-detalle__intro h2 {
-  font-size: 2rem;
-  letter-spacing: -0.02em;
+  font-size: 2.25rem;
+  font-weight: 300;
+  letter-spacing: -0.04em;
 }
 
-.e-detalle:not(:has(.e-detalle__foto)) .e-detalle__intro h2 {
+.e-detalle:not(:has(.e-detalle__retrato)) .e-detalle__intro h2 {
   padding-right: 48px;
 }
 
@@ -187,18 +211,14 @@
   gap: 12px;
   width: 100%;
   padding: 0 0 12px;
-  font: 500 1.1875rem/1.2 var(--e-letra-titulos);
-  letter-spacing: -0.015em;
+  font: 500 1.1875rem/1.2 var(--e-letra);
+  letter-spacing: -0.02em;
 }
 
 .e-grupo__nota {
   color: var(--e-tinta-2);
   font: 400 0.875rem/1.2 var(--e-letra);
   letter-spacing: 0;
-}
-
-.e-grupo__nota--listo {
-  color: var(--e-exito);
 }
 
 .e-opcion {
@@ -215,7 +235,7 @@
   margin-bottom: 8px;
   padding: 12px 16px;
   border: 1px solid var(--e-linea);
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
   cursor: pointer;
   transition: border-color 0.15s;
 }
@@ -250,8 +270,9 @@ label.e-opcion:has(:focus-visible) {
 }
 
 .e-opcion--elegida .e-contador {
-  background: var(--e-solido);
-  color: var(--e-sobre-solido);
+  border-color: transparent;
+  background: var(--e-tono);
+  color: var(--e-sobre-tono);
 }
 
 /* La marca de elegido es un cuadro, igual en las opciones únicas y en las casillas. */
@@ -263,14 +284,14 @@ label.e-opcion:has(:focus-visible) {
   width: 22px;
   height: 22px;
   border: 1.5px solid color-mix(in srgb, var(--e-tinta-2) 75%, var(--e-fondo));
-  border-radius: 7px;
+  border-radius: 2px;
   outline: 0;
   cursor: pointer;
 }
 
 .e-app input:is([type='radio'], [type='checkbox']):checked {
-  border-color: var(--e-marca);
-  background: var(--e-marca);
+  border-color: var(--e-tinta);
+  background: var(--e-tinta);
 }
 
 .e-app input:is([type='radio'], [type='checkbox']):checked::after {
@@ -278,7 +299,7 @@ label.e-opcion:has(:focus-visible) {
   width: 6px;
   height: 11px;
   margin-top: -3px;
-  border: solid var(--e-sobre-marca);
+  border: solid #fff;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -291,7 +312,7 @@ label.e-opcion:has(:focus-visible) {
   min-height: 60px;
   margin-top: 4px;
   padding: 12px 16px;
-  border-radius: var(--e-radio-boton);
+  border-radius: var(--e-radio);
   background: var(--e-superficie);
   text-align: left;
   animation: entrar 0.3s var(--e-curva);
@@ -305,7 +326,7 @@ label.e-opcion:has(:focus-visible) {
 }
 
 .e-mejora__textos strong {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .e-mejora__textos small {
@@ -314,8 +335,62 @@ label.e-opcion:has(:focus-visible) {
 }
 
 .e-mejora__accion {
-  color: var(--e-realce);
-  font-weight: 600;
+  color: var(--e-tinta);
+  font-weight: 500;
+}
+
+.e-tamanos {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 6px;
+}
+
+.e-tamano {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 12px 6px 14px;
+  border: 1px solid var(--e-linea);
+  border-radius: var(--e-radio);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.4s;
+}
+
+.e-tamano:has(:checked) {
+  border-color: var(--e-tinta);
+  background: var(--e-aguado);
+}
+
+.e-tamano:has(:focus-visible) {
+  outline: 2px solid var(--e-tinta);
+  outline-offset: 2px;
+}
+
+.e-tamano__vaso {
+  display: flex;
+  align-items: flex-end;
+  height: 92px;
+  margin-bottom: 10px;
+}
+
+.e-tamano__vaso > .e-vaso {
+  transform: scale(var(--escala));
+  transform-origin: bottom;
+}
+
+.e-tamano strong {
+  font-weight: 500;
+}
+
+.e-tamano small {
+  color: var(--e-tinta-2);
+  font-size: 0.8125rem;
 }
 
 .e-acompanantes {
@@ -338,16 +413,25 @@ label.e-opcion:has(:focus-visible) {
   text-align: left;
 }
 
-.e-acompanante[aria-pressed='true'] .e-foto {
-  box-shadow:
-    0 0 0 2px var(--e-fondo),
-    0 0 0 3.5px var(--e-tinta);
+.e-acompanante__retrato {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 128px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--e-tinta);
 }
 
-.e-acompanante > .e-foto {
+.e-acompanante__retrato > .e-vaso {
+  height: 120px;
+  margin-bottom: -2px;
+}
+
+.e-acompanante__retrato > .e-foto {
   width: 100%;
-  margin-bottom: 6px;
-  border-radius: 16px;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: var(--e-radio) var(--e-radio) 0 0;
 }
 
 .e-acompanante__nombre {
@@ -369,13 +453,13 @@ label.e-opcion:has(:focus-visible) {
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 10px;
+  border-radius: var(--e-radio);
   background: var(--e-fondo);
 }
 
 .e-acompanante[aria-pressed='true'] .e-acompanante__marca {
-  background: var(--e-marca);
-  color: var(--e-sobre-marca);
+  background: var(--e-tinta);
+  color: #fff;
 }
 
 @media (min-width: 768px) {
@@ -422,24 +506,27 @@ label.e-opcion:has(:focus-visible) {
 
 /* En computador la foto queda quieta a la izquierda mientras se recorren las opciones. */
 @media (min-width: 1024px) {
-  .e-app .e-hoja--centro:has(.e-detalle__foto) {
+  .e-app .e-hoja--centro:has(.e-detalle__retrato) {
     width: 960px;
   }
 
-  .e-detalle:has(.e-detalle__foto) {
+  .e-detalle:has(.e-detalle__retrato) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
   }
 
-  .e-detalle__foto {
+  .e-detalle__retrato {
     position: sticky;
     top: 0;
     align-self: start;
-    width: calc(100% + var(--e-margen));
     height: calc(min(760px, 100dvh - 64px) - 79px);
     margin-right: 0;
-    aspect-ratio: auto;
+  }
+
+  .e-detalle__retrato > .e-vaso {
+    height: min(480px, 84%);
+    margin-bottom: -6.8px;
   }
 
   .e-detalle__contenido {
@@ -448,5 +535,10 @@ label.e-opcion:has(:focus-visible) {
 
   .e-app .e-detalle__intro h2 {
     padding-right: 44px;
+  }
+
+  /* El desvanecido va solo bajo las opciones: el vaso llega entero a su línea. */
+  .e-hoja--centro:has(.e-detalle__retrato) .e-hoja__pie::before {
+    left: 50%;
   }
 }

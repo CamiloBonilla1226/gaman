@@ -2,16 +2,21 @@ import { useMemo, useRef, useState } from 'react'
 import { Acompanantes } from './Acompanantes'
 import { GrupoOpciones, OpcionRepetible, OpcionUnica } from './GrupoOpciones'
 import { Mejora } from './Mejora'
+import { SelectorSabores } from './SelectorSabores'
+import { SelectorTamano } from './SelectorTamano'
 import { Contador } from '../comun/Contador'
-import { Foto } from '../comun/Foto'
 import { Hoja } from '../comun/Hoja'
 import { Icono } from '../comun/Icono'
 import { Precio } from '../comun/Precio'
+import { Retrato, tieneRetrato } from '../comun/Retrato'
 import { useOpcionesProducto } from '../../hooks/useOpcionesProducto'
 import { compartirProducto } from '../../lib/compartir'
 import { crearNota, NOTA_MAX, separarNota } from '../../lib/nota'
 import { enPesos, precioTarjeta } from '../../lib/precios'
+import { colorPrincipal, vasoConSabores } from '../../lib/vasos'
 import { mejoraDe } from '../../lib/ventas'
+
+const COLOR_HIELO = '#a9d3e6'
 
 function BotonCompartir({ producto }) {
   const [copiado, setCopiado] = useState(false)
@@ -27,9 +32,10 @@ function BotonCompartir({ producto }) {
 // Detalle de un producto para agregarlo o, con `itemInicial`, modificar su línea del pedido. Las
 // reglas de lo que se puede elegir están en useOpcionesProducto. Si falta algo obligatorio, el
 // botón lo dice y al tocarlo lleva hasta ese grupo en vez de quedar apagado. `sugeridos`: con qué
-// acompañarlo (solo al agregar).
-export function DetalleProducto({ abierta, producto, adiciones, sabores, sugeridos, itemInicial, onConfirmar, onCerrar }) {
-  const opciones = useOpcionesProducto({ producto, adiciones, sabores, itemInicial })
+// acompañarlo (solo al agregar). `saborInicial`: el que tocó en la paleta del inicio.
+// El vaso de arriba se pinta con lo que se va eligiendo y crece con el tamaño.
+export function DetalleProducto({ abierta, producto, adiciones, sabores, sugeridos, itemInicial, saborInicial, onConfirmar, onCerrar }) {
+  const opciones = useOpcionesProducto({ producto, adiciones, sabores, itemInicial, saborInicial })
   const { variante, saboresPedidos, saboresElegidos, maximoAdiciones, adicionesElegidas, pendiente } = opciones
   const [nota, setNota] = useState(() => separarNota(itemInicial?.opcionesElegidas).nota)
   const [acompanantes, setAcompanantes] = useState(() => new Set())
@@ -39,6 +45,15 @@ export function DetalleProducto({ abierta, producto, adiciones, sabores, sugerid
   const contenidoRef = useRef(null)
   const faltanSabores = saboresElegidos.length < saboresPedidos
   const total = opciones.subtotal + elegidos.reduce((suma, otro) => suma + precioTarjeta(otro).actual, 0)
+
+  const vaso = useMemo(() => {
+    if (!producto.vaso) return null
+    const base = producto.vaso.porElegir ? vasoConSabores(producto.vaso, saboresElegidos, Math.max(1, saboresPedidos, saboresElegidos.length)) : producto.vaso
+    return { ...base, adiciones: adicionesElegidas.map(({ nombre }) => nombre) }
+  }, [producto.vaso, saboresElegidos, saboresPedidos, adicionesElegidas])
+  const tamano = opciones.variantes.indexOf(variante)
+  const escala = tamano === -1 ? 1 : 1 - (opciones.variantes.length - 1 - tamano) * 0.1
+  const porTamanos = Boolean(producto.vaso) && opciones.variantes.length > 1 && opciones.variantes.length <= 4
 
   const cambiarAcompanante = (id) =>
     setAcompanantes((actuales) => {
@@ -67,6 +82,7 @@ export function DetalleProducto({ abierta, producto, adiciones, sabores, sugerid
     <Hoja
       abierta={abierta}
       titulo={producto.nombre}
+      color={colorPrincipal(vaso) ?? COLOR_HIELO}
       onCerrar={onCerrar}
       pie={
         <>
@@ -91,7 +107,11 @@ export function DetalleProducto({ abierta, producto, adiciones, sabores, sugerid
       }
     >
       <div className="e-detalle" ref={contenidoRef}>
-        {producto.imagen_url && <Foto src={producto.imagen_url} nombre={producto.nombre} prioridad className="e-detalle__foto" />}
+        {tieneRetrato(producto) && (
+          <div className={`e-detalle__retrato${producto.imagen_url ? ' e-detalle__retrato--foto' : ''}`} style={{ '--escala': escala }}>
+            <Retrato producto={producto} vaso={vaso} prioridad />
+          </div>
+        )}
         <div className="e-detalle__contenido">
           <div className="e-detalle__intro">
             <h2>{producto.nombre}</h2>
@@ -103,18 +123,22 @@ export function DetalleProducto({ abierta, producto, adiciones, sabores, sugerid
           </div>
 
           {opciones.variantes.length > 0 && (
-            <GrupoOpciones id="grupo-variantes" titulo="Elige una opción" nota={variante ? 'Listo' : 'Obligatorio'} completo={Boolean(variante)}>
-              {opciones.variantes.map((opcion) => (
-                <OpcionUnica
-                  key={opcion.id}
-                  grupo="variante"
-                  nombre={opcion.nombre}
-                  detalle={opcion.descripcion}
-                  precio={enPesos(opcion.precio)}
-                  elegida={variante?.id === opcion.id}
-                  onElegir={() => opciones.elegirVariante(opcion)}
-                />
-              ))}
+            <GrupoOpciones id="grupo-variantes" titulo={porTamanos ? 'Tamaño' : 'Elige una opción'} nota={variante ? null : 'Obligatorio'}>
+              {porTamanos ? (
+                <SelectorTamano variantes={opciones.variantes} elegida={variante} vaso={vaso} onElegir={opciones.elegirVariante} />
+              ) : (
+                opciones.variantes.map((opcion) => (
+                  <OpcionUnica
+                    key={opcion.id}
+                    grupo="variante"
+                    nombre={opcion.nombre}
+                    detalle={opcion.descripcion}
+                    precio={enPesos(opcion.precio)}
+                    elegida={variante?.id === opcion.id}
+                    onElegir={() => opciones.elegirVariante(opcion)}
+                  />
+                ))
+              )}
               <MejoraDisponible opciones={opciones} />
             </GrupoOpciones>
           )}
@@ -123,31 +147,16 @@ export function DetalleProducto({ abierta, producto, adiciones, sabores, sugerid
             <GrupoOpciones
               id="grupo-sabores"
               titulo={saboresPedidos === 1 ? 'Elige un sabor' : `Elige ${saboresPedidos} sabores`}
-              nota={!faltanSabores ? 'Listo' : saboresPedidos === 1 ? 'Obligatorio' : `${saboresElegidos.length} de ${saboresPedidos}, puedes repetir`}
-              completo={!faltanSabores}
+              nota={!faltanSabores ? null : saboresPedidos === 1 ? 'Obligatorio' : `${saboresElegidos.length} de ${saboresPedidos}, puedes repetir`}
             >
               {sabores.length === 0 && <p className="e-suave">Hoy no hay sabores disponibles.</p>}
-              {sabores.map((sabor) =>
-                saboresPedidos === 1 ? (
-                  <OpcionUnica
-                    key={sabor.id}
-                    grupo="sabor"
-                    nombre={sabor.nombre}
-                    detalle={sabor.descripcion}
-                    elegida={saboresElegidos[0]?.id === sabor.id}
-                    onElegir={() => opciones.cambiarSabor(sabor.id, 1)}
-                  />
-                ) : (
-                  <OpcionRepetible
-                    key={sabor.id}
-                    nombre={sabor.nombre}
-                    detalle={sabor.descripcion}
-                    veces={opciones.conteoSabores[sabor.id] ?? 0}
-                    lleno={!faltanSabores}
-                    onCambiar={(delta) => opciones.cambiarSabor(sabor.id, delta)}
-                  />
-                )
-              )}
+              <SelectorSabores
+                sabores={sabores}
+                conteo={opciones.conteoSabores}
+                unico={saboresPedidos === 1}
+                lleno={!faltanSabores}
+                onCambiar={opciones.cambiarSabor}
+              />
             </GrupoOpciones>
           )}
 
@@ -176,7 +185,7 @@ export function DetalleProducto({ abierta, producto, adiciones, sabores, sugerid
             <span>
               ¿Algo que debamos saber? <small className="e-suave">Opcional</small>
             </span>
-            <input type="text" value={nota} maxLength={NOTA_MAX} onChange={(evento) => setNota(evento.target.value)} placeholder="Sin cebolla, salsas aparte…" enterKeyHint="done" />
+            <input type="text" value={nota} maxLength={NOTA_MAX} onChange={(evento) => setNota(evento.target.value)} placeholder="Con poco hielo, sin pitillo…" enterKeyHint="done" />
           </label>
         </div>
       </div>

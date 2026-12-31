@@ -1,8 +1,8 @@
-import { Foto } from '../comun/Foto'
+import { Retrato } from '../comun/Retrato'
 import { Icono } from '../comun/Icono'
 import { enPesos, precioTarjeta } from '../../lib/precios'
 
-// Papas, bebida o postre para sumar en el mismo paso. Se marcan con un toque y entran al pedido
+// Algo de picar, otra bebida o un postre para sumar en el mismo paso. Se marcan con un toque y entran al pedido
 // junto con el producto, cada uno en su línea.
 export function Acompanantes({ productos, elegidos, onCambiar }) {
   if (productos.length === 0) return null
@@ -17,7 +17,9 @@ export function Acompanantes({ productos, elegidos, onCambiar }) {
           const elegido = elegidos.has(producto.id)
           return (
             <button key={producto.id} type="button" className="e-acompanante" aria-pressed={elegido} onClick={() => onCambiar(producto.id)}>
-              <Foto src={producto.imagen_url} nombre={producto.nombre} />
+              <span className="e-acompanante__retrato">
+                <Retrato producto={producto} />
+              </span>
               <span className="e-acompanante__marca">
                 <Icono nombre={elegido ? 'listo' : 'mas'} tamano={18} />
               </span>

@@ -25,11 +25,11 @@ const repetir = (lista, conteo, convertir) =>
 //   variante (null = sin límite, 0 = no admite). Con variantes aparecen al elegir una, porque
 //   antes no se sabe cuántas caben.
 // `itemInicial`: línea del pedido que se está modificando. Solo cuentan los sabores y las
-// adiciones que siguen disponibles.
-export function useOpcionesProducto({ producto, adiciones, sabores, itemInicial }) {
+// adiciones que siguen disponibles. `saborInicial`: el que tocó en la paleta del inicio.
+export function useOpcionesProducto({ producto, adiciones, sabores, itemInicial, saborInicial }) {
   const variantes = variantesDisponibles(producto)
   const [varianteId, setVarianteId] = useState(itemInicial?.varianteId ?? null)
-  const [conteoSabores, setConteoSabores] = useState(() => contar(itemInicial?.saboresElegidos))
+  const [conteoSabores, setConteoSabores] = useState(() => contar(itemInicial?.saboresElegidos ?? (saborInicial ? [saborInicial] : [])))
   const [conteoAdiciones, setConteoAdiciones] = useState(() => contar(separarNota(itemInicial?.opcionesElegidas).adiciones))
   const [cantidad, setCantidad] = useState(itemInicial?.cantidad ?? 1)
 
@@ -78,7 +78,7 @@ export function useOpcionesProducto({ producto, adiciones, sabores, itemInicial 
 
   // Lo primero que falta para poder agregar: { grupo, texto }, o null si ya está todo.
   let pendiente = null
-  if (faltaVariante) pendiente = { grupo: 'variantes', texto: 'Elige una opción' }
+  if (faltaVariante) pendiente = { grupo: 'variantes', texto: producto.vaso ? 'Elige el tamaño' : 'Elige una opción' }
   else if (faltanSabores) {
     pendiente = { grupo: 'sabores', texto: `Elige ${faltanSabores} ${faltanSabores === 1 ? 'sabor' : 'sabores'}${saboresElegidos.length ? ' más' : ''}` }
   } else if (sobranAdiciones) {
