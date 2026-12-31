@@ -1,0 +1,446 @@
+/* --- Portada: el local visto desde la calle --- */
+.p-portada {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.p-encabezado {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 68px;
+}
+
+.p-encabezado > img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+}
+
+.p-encabezado > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.p-app .p-encabezado :is(strong, h1) {
+  font: 700 1.0625rem/1.25 var(--p-letra-pintada);
+  letter-spacing: -0.01em;
+}
+
+.p-encabezado .p-boton-icono {
+  margin-right: -12px;
+}
+
+.p-estado {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--p-tinta-2);
+  font-size: clamp(0.8125rem, 3.7vw, 0.875rem);
+  letter-spacing: -0.01em;
+}
+
+.p-estado__punto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentcolor;
+}
+
+.p-estado__punto--abierto {
+  border-color: var(--p-luz);
+  background: var(--p-luz);
+}
+
+.p-portada__cortina {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  /* La última lama, más gruesa, es la que toca el piso. */
+  border-bottom: 12px solid #0a0b0c;
+  background: var(--p-lamas);
+}
+
+.p-portada__cortina::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--p-juntas);
+  pointer-events: none;
+}
+
+.p-app .p-portada__cortina h1 {
+  padding-block: 32px 24px;
+  font-size: clamp(4rem, 17.5vw, 5.25rem);
+}
+
+.p-portada__cortina .p-pintado {
+  line-height: 0.98;
+}
+
+.p-app .p-portada__frase {
+  display: block;
+  font-size: 2.25rem;
+}
+
+/* Adentro. La luz naranja es la del local prendido. */
+.p-portada__local {
+  position: relative;
+  flex: none;
+  background: var(--p-luz);
+  color: var(--p-sobre-luz);
+}
+
+/* La luz se escapa por debajo de la cortina. */
+.p-portada:not(.p-portada--cerrada) .p-portada__cortina::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 96px;
+  background: linear-gradient(transparent, rgb(255 143 43 / 0.2));
+}
+
+.p-portada__local > .p-ancho {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px 20px;
+  align-items: center;
+  padding-block: 22px 26px;
+}
+
+.p-portada__retrato > .p-plantilla {
+  height: 148px;
+}
+
+.p-portada__retrato > .p-foto {
+  width: 128px;
+  height: 148px;
+}
+
+.p-portada__textos {
+  display: grid;
+  gap: 5px;
+}
+
+.p-app .p-portada__local h2 {
+  font-size: 1.875rem;
+}
+
+.p-app .p-portada__local h2 button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+.p-portada__local p {
+  line-height: 1.35;
+}
+
+.p-portada__local :is(.p-etiqueta, .p-precio__desde, .p-precio s) {
+  color: inherit;
+}
+
+.p-app .p-portada__local :focus-visible {
+  outline-color: var(--p-sobre-luz);
+}
+
+.p-app .p-portada__local :is(.p-directo, .p-accion, .p-contador) {
+  border-color: var(--p-sobre-luz);
+  background: var(--p-sobre-luz);
+  color: var(--p-tinta);
+}
+
+.p-portada__local .p-directo > span {
+  color: inherit;
+}
+
+.p-app .p-portada__local .p-directo--con b {
+  color: var(--p-luz);
+}
+
+/* Cerrado: la luz está apagada. */
+.p-portada--cerrada .p-portada__local {
+  background: var(--p-acero);
+  color: var(--p-tinta);
+}
+
+.p-portada--cerrada .p-portada__retrato {
+  color: var(--p-tinta-2);
+}
+
+.p-app .p-portada--cerrada .p-portada__local :is(.p-directo, .p-accion, .p-contador) {
+  border-color: var(--p-linea);
+  background: var(--p-fondo);
+}
+
+.p-app .p-portada--cerrada .p-portada__local :focus-visible {
+  outline-color: var(--p-tinta);
+}
+
+/* Al entrar, la cortina sube y deja ver el local. */
+@media (prefers-reduced-motion: no-preference) {
+  .p-portada__local {
+    animation: prender 0.8s 0.15s cubic-bezier(0.65, 0, 0.2, 1) backwards;
+  }
+}
+
+@keyframes prender {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* --- Inicio --- */
+.p-inicio {
+  display: grid;
+  gap: 48px;
+  padding-top: 36px;
+}
+
+.p-inicio > * {
+  min-width: 0;
+}
+
+.p-app .p-inicio section > h2 {
+  margin-bottom: 14px;
+  font-size: 1.375rem;
+}
+
+.p-inicio__avisos {
+  display: grid;
+  gap: 24px;
+}
+
+.p-repetir {
+  display: grid;
+  gap: 14px;
+}
+
+.p-app .p-repetir h2 {
+  margin-bottom: 4px;
+  font-size: 1.125rem;
+}
+
+.p-repetir p {
+  color: var(--p-tinta-2);
+  font-size: 0.9375rem;
+}
+
+/* También es la vista previa del panel: por eso no depende de .p-app. */
+.p-oferta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.p-app .p-oferta {
+  padding: 16px 0;
+  border-block: 1px solid var(--p-linea);
+}
+
+.p-oferta__icono {
+  display: grid;
+  flex: none;
+}
+
+.p-app .p-oferta__icono {
+  color: var(--p-luz);
+}
+
+.p-oferta__texto {
+  display: grid;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.p-oferta__texto strong {
+  font-weight: 600;
+}
+
+.p-oferta__texto span {
+  font-size: 0.9375rem;
+  opacity: 0.75;
+}
+
+/* --- Qué tan cargado --- */
+.p-niveles {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.p-app .p-niveles a {
+  display: grid;
+  gap: 18px;
+  padding: 14px 12px;
+  background: var(--p-superficie);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.p-niveles .p-marcas {
+  gap: 4px;
+  width: 34px;
+}
+
+.p-niveles .p-marcas > span {
+  height: 9px;
+}
+
+.p-niveles strong {
+  font-weight: 600;
+}
+
+.p-app .p-niveles a:active {
+  background: var(--p-luz);
+  color: var(--p-sobre-luz);
+}
+
+/* --- Categorías: una cuadra de cortinas --- */
+.p-cortinas > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Lo naranja es la luz de adentro, que se ve cuando la cortina se levanta. */
+.p-app .p-cortina {
+  display: block;
+  overflow: hidden;
+  background: var(--p-luz);
+  color: inherit;
+  text-decoration: none;
+}
+
+.p-cortina__lamas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 128px;
+  padding-inline: var(--p-margen);
+  border-bottom: 8px solid #0a0b0c;
+  background: var(--p-lamas);
+  transition: transform 0.35s var(--p-curva);
+}
+
+.p-cortina__lamas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--p-juntas);
+}
+
+.p-cortina strong {
+  font-size: 3.25rem;
+}
+
+.p-cortina__pie {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--p-tinta-2);
+  font-size: 0.9375rem;
+}
+
+.p-app .p-cortina:focus-visible {
+  outline-offset: -4px;
+}
+
+.p-cortina:active .p-cortina__lamas {
+  transform: translateY(-14px);
+}
+
+/* En la búsqueda las cortinas salen de los márgenes de la página. */
+.p-pagina > .p-cortinas {
+  margin-inline: calc(-1 * var(--p-margen));
+}
+
+@media (hover: hover) {
+  .p-cortina:hover .p-cortina__lamas {
+    transform: translateY(-14px);
+  }
+
+  .p-app .p-niveles a:hover {
+    background: var(--p-luz);
+    color: var(--p-sobre-luz);
+  }
+}
+
+@media (min-width: 768px) {
+  .p-app .p-portada__cortina h1 {
+    font-size: 8.5rem;
+  }
+
+  .p-portada__local > .p-ancho {
+    grid-template-columns: auto minmax(0, 1fr) minmax(300px, 420px);
+    gap: 40px;
+    padding-block: 28px;
+  }
+
+  .p-app .p-portada__local :is(.p-directos, .p-producto__compra) {
+    grid-column: auto;
+  }
+
+  .p-app .p-portada__local h2 {
+    font-size: 2.5rem;
+  }
+
+  .p-inicio {
+    gap: 72px;
+    padding-top: 56px;
+  }
+
+  .p-app .p-inicio section > h2 {
+    font-size: 1.75rem;
+  }
+
+  .p-inicio__avisos {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: center;
+    gap: 48px;
+  }
+
+  .p-niveles strong {
+    font-size: 1.125rem;
+  }
+
+  .p-cortinas > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .p-cortinas li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .p-cortina__lamas {
+    height: 192px;
+  }
+
+  .p-cortina strong {
+    font-size: 5rem;
+  }
+}
