@@ -1,18 +1,19 @@
 import { AccionDirecta } from './AccionProducto'
 import { TarjetaProducto } from './TarjetaProducto'
+import { tieneRetrato } from '../comun/Retrato'
 import { enPesos } from '../../lib/precios'
 
-// Productos de una categoría o de una búsqueda. Sin ninguna foto se muestran como lista: una
-// cuadrícula de recuadros vacíos ocuparía mucho para decir poco.
-export function ProductosMenu({ productos, forma = 'tarjeta', cantidadDe, onAbrir, onAgregar, onQuitar }) {
-  const formaFinal = productos.some((producto) => producto.imagen_url) ? forma : 'fila'
+// Productos de una categoría o de una búsqueda. Si ninguno tiene foto ni vaso se
+// muestran como lista: una repisa vacía ocuparía mucho para decir poco.
+export function ProductosMenu({ productos, cantidadDe, onAbrir, onAgregar, onQuitar }) {
+  const forma = productos.some(tieneRetrato) ? 'repisa' : 'fila'
   return (
-    <div className={`e-productos e-productos--${formaFinal}`}>
+    <div className={`e-productos e-productos--${forma}`}>
       {productos.map((producto, indice) => (
         <TarjetaProducto
           key={producto.id}
           producto={producto}
-          forma={formaFinal}
+          forma={forma}
           cantidad={cantidadDe(producto.id)}
           prioridad={indice < 4}
           onAbrir={onAbrir}
