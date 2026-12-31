@@ -14,7 +14,7 @@ export const negocioConfig = {
   negocioId,
   nombre,
   logo: `/${SLUG}/logo.webp`,
-  // Frase grande con la que abre el menú. Solo se usa si el dueño no escribió una en /admin/negocio
+  // Frase con la que abre el menú. Solo se usa si el dueño no escribió una en /admin/negocio
   // ("Frase de inicio", columna negocio_config.descripcion).
   // CAMBIAR.
   lema: 'La frase de tu negocio',

@@ -43,7 +43,7 @@ export function Inicio() {
               </div>
             )}
             <ElegirNivel productos={visibles} />
-            <section id="categorias" aria-label="Categorías">
+            <section id="categorias" className="p-ancho" aria-label="Categorías">
               <ListaCategorias secciones={secciones} principales={ancladas} raiz="/menu" />
             </section>
             {otros.length > 0 && (

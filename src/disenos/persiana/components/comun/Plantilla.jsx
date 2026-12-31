@@ -1,5 +1,5 @@
-// Dibujos de plantilla, como los que se pintan con aerosol en la calle: un solo color y cortes
-// ("puentes") donde el cartón sostiene la figura. Todos caben en 100 × 140 y se apoyan abajo.
+// Dibujos de plantilla, como los que se pintan con aerosol en la calle: solo el contorno y cortes
+// ("puentes") donde el cartón sostiene la figura. Todos caben en 100 × 138 y se apoyan abajo.
 const FIGURAS = {
   // Vaso desechable con domo y pitillo.
   vaso: 'M57 2 L79 2 L79 9 L63 9 L60 24 L52 24 Z M14 46 C16 31 31 27 47 27 L47 46 Z M53 27 C69 27 84 31 86 46 L53 46 Z M10 50 H90 V58 H10 Z M15 62 H85 L82 84 H18 Z M19 88 H81 L78 110 H22 Z M23 114 H77 L74 138 H26 Z',
@@ -20,7 +20,7 @@ const FIGURAS = {
 // La figura de un producto sin foto. Es decorativa: el nombre siempre está escrito al lado.
 export function Plantilla({ figura, className = '' }) {
   return (
-    <svg className={`p-plantilla ${className}`.trim()} viewBox="0 0 100 140" aria-hidden="true" focusable="false">
+    <svg className={`p-plantilla ${className}`.trim()} viewBox="0 0 100 138" aria-hidden="true" focusable="false">
       <path d={FIGURAS[figura]} />
     </svg>
   )
