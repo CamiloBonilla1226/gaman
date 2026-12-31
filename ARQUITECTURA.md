@@ -27,7 +27,8 @@ gaman/
 │   │   ├── registro.js       Lista de diseños con muestra
 │   │   ├── _demo/            Datos de ejemplo de las muestras, en el navegador
 │   │   ├── vitrina/          Diseño Vitrina: se copia igual que la plantilla
-│   │   └── brasa/            Diseño Brasa, para comidas rápidas
+│   │   ├── brasa/            Diseño Brasa, para comidas rápidas
+│   │   └── escarcha/         Diseño Escarcha, para granizados
 │   └── plantilla-negocio/    Diseño Clásico, para copiar (no se compila)
 ├── supabase/                 Edge Functions y scripts SQL
 ├── vite/                     Plugins propios de compilación
@@ -55,6 +56,7 @@ Un diseño es una carpeta completa de negocio (menú, carta física y panel) que
 | Clásico | `src/plantilla-negocio` | `/zero`, `/parchaos` |
 | Vitrina | `src/disenos/vitrina` | `/diseno-vitrina` |
 | Brasa | `src/disenos/brasa` | `/diseno-brasa` |
+| Escarcha | `src/disenos/escarcha` | `/diseno-escarcha` |
 
 La muestra de un diseño **no usa Supabase**: `vite/datosDemo.js` cambia `core/supabase.js` por `disenos/_demo/cliente.js`, que guarda todo en el navegador del visitante. Al copiar la carpeta a `src/negocios/`, el mismo código usa Supabase sin cambiar nada. `?reiniciar` al final de la ruta devuelve los datos de ejemplo. Vercel les pide a los buscadores no indexar las muestras.
 
@@ -66,6 +68,14 @@ Brasa tiene la misma estructura, con clases que empiezan por `b-`. Lo propio:
 - La muesca (`.b-muesca` en `estilos/menu.css`): el hueco de la foto donde encaja el botón de agregar. Usa el color de fondo de la página, así que las tarjetas van siempre directo sobre él.
 - `lib/pedidoGuardado.js` y `hooks/usePedidoGuardado.js`: el pedido a medias, el último enviado y los datos de entrega quedan en el celular del cliente. Se guarda qué pidió, no el precio: al volver se usa el de hoy.
 - `lib/nota.js`: la nota de un producto se guarda como una adición sin costo, para que llegue al panel y a WhatsApp sin cambiar la base de datos.
+
+Escarcha parte de la lógica de pedido de Brasa, con clases que empiezan por `e-`. Lo propio:
+
+- `lib/color.js`: de qué color es cada sabor, según su nombre, y las variables CSS con las que cada pieza se pinta (`tono()`). Para un sabor nuevo se agrega una línea; los que no están en la lista reciben siempre el mismo color de reserva.
+- `lib/vasos.js`: qué recipiente lleva cada producto (vaso, vaso alto, copa o cono), según el nombre o el ícono de su categoría.
+- `components/comun/Vaso.jsx`: el dibujo. `Retrato.jsx` decide entre la foto y el vaso.
+- `publico/hielo.webp`: la textura del hielo. Si se cambia el logo, este archivo se deja.
+- En su panel la imagen del producto es opcional (`FormularioProducto.jsx`).
 
 ## Qué va en `core/`
 
