@@ -23,7 +23,8 @@ Guarda el `id` que devuelve. Es el `negocio_id`.
 | Clásico | El de ZÉRO y PAR CHAOS | `/zero` | `src/plantilla-negocio` |
 | Vitrina | Claro, con fotos grandes y una página para cada categoría | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
 | Brasa | Comidas rápidas: minimalista, con las fotos como protagonistas y herramientas para vender más por pedido. Carta física en oscuro | `/diseno-brasa` y `/diseno-brasa/carta-fisica` | `src/disenos/brasa` |
-| Escarcha | Bares de granizados con licor, cocteles y cervezas: oscuro, con las bebidas dibujadas. Pregunta la edad. No necesita fotos | `/diseno-escarcha` y `/diseno-escarcha/carta-fisica` | `src/disenos/escarcha` |
+| Escarcha | Bares de granizados con licor, cocteles y cervezas: oscuro, con las bebidas dibujadas. No necesita fotos | `/diseno-escarcha` y `/diseno-escarcha/carta-fisica` | `src/disenos/escarcha` |
+| Persiana | Granizados de esquina para público joven: urbano, con nombres pintados sobre una cortina metálica y una sola luz naranja. Se pide con un toque. No necesita fotos | `/diseno-persiana` y `/diseno-persiana/carta-fisica` | `src/disenos/persiana` |
 
 El panel es igual en todos.
 
@@ -31,7 +32,7 @@ El panel es igual en todos.
 Copy-Item -Recurse src/disenos/vitrina src/negocios/copo
 ```
 
-Para el Clásico, cambia `src/disenos/vitrina` por `src/plantilla-negocio`; para Brasa, por `src/disenos/brasa`; para Escarcha, por `src/disenos/escarcha`.
+Para el Clásico, cambia `src/disenos/vitrina` por `src/plantilla-negocio`; para Brasa, por `src/disenos/brasa`; para Escarcha, por `src/disenos/escarcha`; para Persiana, por `src/disenos/persiana`.
 
 ## 3. Agregarlo al registro
 
@@ -51,7 +52,7 @@ No hay que tocar el enrutador, Vite ni `vercel.json`.
 
 Todo dentro de `src/negocios/copo/`:
 
-1. **`config/negocio.config.js`:** cambia `SLUG` a `'copo'`, la frase (`lema`) y `whatsappContacto`. En Vitrina, Brasa y Escarcha `whatsappContacto` viene vacío: sin él, los pedidos no llegan al negocio.
+1. **`config/negocio.config.js`:** cambia `SLUG` a `'copo'`, la frase (`lema`) y `whatsappContacto`. En Vitrina, Brasa, Escarcha y Persiana, `whatsappContacto` viene vacío: sin él, los pedidos no llegan al negocio.
 2. **`publico/`:** reemplaza estas imágenes con el mismo nombre y tamaño.
 
    | Archivo | Tamaño |
@@ -67,6 +68,7 @@ Todo dentro de `src/negocios/copo/`:
    - Vitrina: `--v-marca` al inicio de `carta.css`; los tonos claros salen solos. Los del panel están al inicio de `panel.css`.
    - Brasa: `--b-marca` al inicio de `carta.css`; los demás tonos son neutros.
    - Escarcha: los colores salen del nombre de cada sabor (`lib/color.js`). El de los botones es `--e-tinta`, al inicio de `carta.css`.
+   - Persiana: `--p-luz` al inicio de `carta.css`; es el único color.
 4. **`html/sitio.html` y `html/admin.html`:** ajusta la descripción y los colores de la pantalla de carga. `%SLUG%` y `%NOMBRE%` se llenan solos.
 5. **`publico/*.webmanifest`:** ajusta los colores de la app instalable.
 
@@ -85,6 +87,13 @@ En Escarcha, conviene explicarle al dueño:
 - Si el licor está escrito en el nombre o la descripción, el producto sale al elegir ese licor en "¿Qué tomas hoy?".
 - Un producto que pide **sabores** se dibuja como hielo hasta que el cliente elige. Los sabores se manejan en **Sabores**, en el panel.
 - Los **destacados** (hasta cinco) salen en la portada; el que tiene la etiqueta **Más pedido** va primero.
+
+En Persiana, conviene explicarle al dueño:
+
+- El producto **destacado** con la etiqueta **Más pedido** es el que se ve bajo la cortina al abrir el menú. Con el negocio cerrado, la luz sale apagada.
+- La frase de inicio se pinta en la cortina si tiene hasta 40 letras; más larga, sale en letra normal.
+- Si un producto tiene de dos a tres tamaños y no pide sabores, los tamaños salen en la lista y se agregan con un toque.
+- **Sin licor, Suave o Cargado** sale de lo que escriba: un licor o cerveza es suave; dos licores, un shot, o "doble" o "cargado" junto a un licor es cargado. "Sin licor" solo aparece si lo dice el producto o su categoría, o si es agua, jugo, gaseosa o malteada.
 
 ## 5. Probarlo
 

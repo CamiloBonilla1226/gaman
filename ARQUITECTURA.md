@@ -28,7 +28,8 @@ gaman/
 │   │   ├── _demo/            Datos de ejemplo de las muestras, en el navegador
 │   │   ├── vitrina/          Diseño Vitrina: se copia igual que la plantilla
 │   │   ├── brasa/            Diseño Brasa, para comidas rápidas
-│   │   └── escarcha/         Diseño Escarcha, para bares de granizados
+│   │   ├── escarcha/         Diseño Escarcha, para bares de granizados
+│   │   └── persiana/         Diseño Persiana, para granizados de esquina
 │   └── plantilla-negocio/    Diseño Clásico, para copiar (no se compila)
 ├── supabase/                 Edge Functions y scripts SQL
 ├── vite/                     Plugins propios de compilación
@@ -57,6 +58,7 @@ Un diseño es una carpeta completa de negocio (menú, carta física y panel) que
 | Vitrina | `src/disenos/vitrina` | `/diseno-vitrina` |
 | Brasa | `src/disenos/brasa` | `/diseno-brasa` |
 | Escarcha | `src/disenos/escarcha` | `/diseno-escarcha` |
+| Persiana | `src/disenos/persiana` | `/diseno-persiana` |
 
 La muestra de un diseño **no usa Supabase**: `vite/datosDemo.js` cambia `core/supabase.js` por `disenos/_demo/cliente.js`, que guarda todo en el navegador del visitante. Al copiar la carpeta a `src/negocios/`, el mismo código usa Supabase sin cambiar nada. `?reiniciar` al final de la ruta devuelve los datos de ejemplo. Vercel les pide a los buscadores no indexar las muestras.
 
@@ -74,10 +76,17 @@ Escarcha parte de la lógica de pedido de Brasa, con clases que empiezan por `e-
 - `lib/color.js`: de qué color es cada sabor, según su nombre, y las variables CSS con las que cada pieza se pinta (`tono()`). Para un sabor nuevo se agrega una línea; los que no están en la lista reciben siempre el mismo color de reserva.
 - `lib/vasos.js`: en qué se sirve cada producto (vaso, copa, botella, shot, balde…), según su nombre o el de su categoría.
 - `lib/licores.js`: los licores que se reconocen en los productos, para "¿Qué tomas hoy?".
-- `components/comun/SoloMayores.jsx`: la pregunta de edad. Envuelve el menú y la carta en `App.jsx`; el panel no la tiene.
 - `components/comun/Vaso.jsx`: el dibujo. `Retrato.jsx` decide entre la foto y el vaso.
 - `publico/hielo.webp`: la textura del hielo. Si se cambia el logo, este archivo se deja.
 - En su panel la imagen del producto es opcional (`FormularioProducto.jsx`).
+
+Persiana usa la misma lógica de pedido, con clases que empiezan por `p-`. Lo propio:
+
+- `components/comun/Pintado.jsx`: estira o aprieta la letra (Anybody, letra variable) para que cada nombre llene la cortina.
+- Las lamas (`--p-lamas` y `--p-juntas` en `carta.css`): la cortina metálica es solo CSS, sin imágenes.
+- `components/comun/Plantilla.jsx`: los dibujos de un color para lo que no tiene foto. `lib/plantillas.js` decide cuál, según el nombre del producto o el de su categoría.
+- `lib/nivel.js`: si una bebida va sin licor, suave o cargada, según lo que dice su nombre, descripción o categoría. Cada nivel tiene su página en `/nivel/<nivel>`. Si no se puede saber, no se dice nada.
+- `tamanosDirectos()` en `lib/ventas.js`: cuándo se muestran los tamaños en la lista para agregar con un toque.
 
 ## Qué va en `core/`
 

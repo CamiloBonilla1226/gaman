@@ -1,0 +1,232 @@
+/* --- Carta del local --- */
+/* Las cortinas llenan la pantalla; con muchas categorías conservan un alto cómodo y se desplaza. */
+.p-carta-inicio {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.p-carta-inicio .p-legal {
+  padding-block: 18px;
+}
+
+.p-cortinas--completa,
+.p-cortinas--completa > ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.p-app .p-cortinas--completa > ul {
+  display: flex;
+}
+
+.p-cortinas--completa li {
+  display: flex;
+  flex: 1 0 96px;
+}
+
+.p-app .p-cortinas--completa .p-cortina {
+  flex: 1;
+  width: 100%;
+}
+
+.p-app .p-cortinas--completa .p-cortina__lamas {
+  height: 100%;
+}
+
+.p-carta .p-pagina-categoria .p-pagina {
+  padding-top: 12px;
+}
+
+.p-tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.p-tabla thead th {
+  padding: 8px 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.p-tabla tbody tr {
+  position: relative;
+  border-top: 1px solid var(--p-linea);
+}
+
+.p-tabla tbody th {
+  padding: 14px 8px 14px 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.p-tabla tbody td {
+  padding: 14px 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.p-tabla td:not([colspan]),
+.p-tabla thead th {
+  width: 1%;
+  padding-left: 14px;
+  white-space: nowrap;
+}
+
+.p-tabla .p-precio {
+  justify-content: flex-end;
+}
+
+.p-tabla .p-precio s {
+  color: var(--p-tinta-2);
+}
+
+.p-tabla__producto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.p-tabla__retrato {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 50px;
+}
+
+.p-tabla__retrato > .p-foto {
+  width: 44px;
+  height: 56px;
+  aspect-ratio: auto;
+}
+
+.p-tabla__textos {
+  display: grid;
+  min-width: 0;
+}
+
+.p-app .p-tabla .p-producto__abrir {
+  font: 700 1.0625rem/1.2 var(--p-letra-pintada);
+  letter-spacing: -0.02em;
+}
+
+.p-tabla__descripcion {
+  margin-top: 2px;
+  color: var(--p-tinta-2);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.p-tabla__opcion {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.p-carta-sabores {
+  padding-top: 40px;
+}
+
+.p-app .p-carta-sabores h2 {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+}
+
+.p-carta-precios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--p-linea);
+  font-size: 1.125rem;
+}
+
+.p-carta-precios strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.p-carta-detalle li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--p-linea);
+}
+
+/* Con columnas, en el celular mandan los precios: la descripción se lee en el detalle. */
+@media (max-width: 599px) {
+  .p-tabla--columnas .p-tabla__descripcion {
+    display: none;
+  }
+
+  .p-tabla--columnas .p-tabla__producto {
+    gap: 6px;
+  }
+
+  .p-tabla--columnas .p-tabla__retrato {
+    width: 34px;
+  }
+
+  .p-app .p-tabla--columnas .p-producto__abrir {
+    font-size: 1rem;
+  }
+
+  .p-tabla--columnas tbody td {
+    font-size: 0.9375rem;
+  }
+
+  .p-tabla--columnas :is(td:not([colspan]), thead th) {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  .p-tabla--columnas .p-tabla__retrato {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .p-tabla__retrato {
+    width: 64px;
+    height: 90px;
+  }
+
+  .p-tabla__retrato > .p-foto {
+    width: 60px;
+    height: 76px;
+  }
+
+  .p-app .p-tabla .p-producto__abrir {
+    font-size: 1.375rem;
+  }
+
+  .p-tabla :is(td, thead th) {
+    font-size: 1.125rem;
+  }
+
+  .p-tabla td:not([colspan]),
+  .p-tabla thead th {
+    padding-left: 48px;
+  }
+
+  .p-tabla__producto {
+    gap: 20px;
+  }
+}
+
+/* En una pantalla ancha las cortinas van de a dos y llenan el alto entre todas. */
+@media (min-width: 768px) {
+  .p-app .p-cortinas--completa > ul {
+    display: grid;
+    grid-auto-rows: minmax(150px, 1fr);
+  }
+}

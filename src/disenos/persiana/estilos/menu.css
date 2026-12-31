@@ -1,0 +1,471 @@
+/* --- Producto: un renglón a todo lo ancho, con sus tamaños a la mano --- */
+.p-producto {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--p-linea);
+}
+
+.p-producto__textos {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.p-app .p-producto h3 {
+  font-size: 1.375rem;
+}
+
+.p-producto__textos > p {
+  max-width: 46ch;
+  color: var(--p-tinta-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.p-app .p-producto__abrir {
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+/* El nombre es el botón, pero se puede tocar en toda la ficha. */
+.p-producto__abrir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.p-app .p-producto__abrir:focus-visible {
+  outline: 0;
+}
+
+.p-producto__abrir:focus-visible::after {
+  outline: 2px solid var(--p-tinta);
+  outline-offset: -2px;
+}
+
+.p-producto__retrato > .p-plantilla {
+  height: 84px;
+  margin-right: 6px;
+  color: var(--p-tinta);
+  transition: color 0.2s;
+}
+
+.p-producto__retrato > .p-foto {
+  width: 104px;
+}
+
+.p-etiqueta {
+  justify-self: start;
+  color: var(--p-luz);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.p-producto__compra {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.p-producto__compra .p-precio {
+  font-size: 1.0625rem;
+}
+
+/* Tamaños que se agregan con un toque. */
+.p-directos {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.p-app .p-directo {
+  display: grid;
+  align-content: center;
+  min-height: 58px;
+  padding: 6px 12px;
+  border: 1px solid var(--p-linea);
+  background: var(--p-superficie);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-align: left;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.p-directo > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--p-tinta-2);
+  font-size: 0.875rem;
+}
+
+.p-directo strong {
+  font-weight: 600;
+}
+
+.p-directo b {
+  font-weight: 700;
+  animation: golpe 0.25s var(--p-curva);
+}
+
+.p-app .p-directo--con,
+.p-app .p-directo:active {
+  border-color: var(--p-luz);
+  background: var(--p-luz);
+  color: var(--p-sobre-luz);
+}
+
+:is(.p-directo--con, .p-directo:active) > span {
+  color: inherit;
+}
+
+@keyframes golpe {
+  from {
+    transform: scale(1.5);
+  }
+}
+
+/* El botón y el contador miden lo mismo: al agregar, nada se mueve. */
+.p-app .p-accion {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 136px;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--p-linea);
+  background: var(--p-superficie);
+  font-weight: 600;
+}
+
+.p-app .p-accion:active,
+.p-app .p-accion--con {
+  border-color: var(--p-luz);
+  background: var(--p-luz);
+  color: var(--p-sobre-luz);
+}
+
+.p-accion-contador {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-width: 136px;
+}
+
+.p-accion-contador .p-contador {
+  display: flex;
+  height: 48px;
+  border-color: var(--p-luz);
+  background: var(--p-luz);
+  color: var(--p-sobre-luz);
+}
+
+@media (hover: hover) {
+  .p-app .p-directo:hover,
+  .p-app .p-accion:hover {
+    border-color: var(--p-luz);
+  }
+
+  .p-producto:hover .p-plantilla {
+    color: var(--p-luz);
+  }
+}
+
+/* --- Páginas de categoría --- */
+.p-barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--p-fondo);
+}
+
+.p-app .p-barra :focus-visible {
+  outline-offset: -3px;
+}
+
+.p-barra__contenido {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--p-alto-barra);
+}
+
+.p-app .p-barra__volver {
+  margin-left: -14px;
+}
+
+.p-app .p-barra__buscar {
+  margin-right: -12px;
+}
+
+.p-pestanas {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+
+.p-app .p-pestana {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.p-pestana:last-child {
+  margin-right: 28px;
+}
+
+.p-app .p-pestana[aria-current] {
+  border-color: var(--p-luz);
+  font-weight: 500;
+}
+
+/* El nombre de la categoría, pintado en la cortina que acaba de subir. */
+.p-pagina__titulo {
+  position: relative;
+  background: var(--p-lamas);
+  border-bottom: 8px solid #0a0b0c;
+}
+
+.p-app .p-pagina__titulo h1 {
+  padding-block: 24px;
+  font-size: 4rem;
+}
+
+.p-pagina__titulo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--p-juntas);
+  pointer-events: none;
+}
+
+/* La cortina baja cubre la página y sube al entrar. */
+.p-subir {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  border-bottom: 10px solid var(--p-luz);
+  background: var(--p-lamas);
+  pointer-events: none;
+  visibility: hidden;
+  animation: levantar 0.5s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+@keyframes levantar {
+  from {
+    visibility: visible;
+    transform: none;
+  }
+
+  to {
+    visibility: visible;
+    transform: translateY(-101%);
+  }
+}
+
+.p-pagina {
+  min-height: 60svh;
+  padding-block: 8px 0;
+}
+
+.p-app .p-siguiente {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 48px calc(-1 * var(--p-margen)) 0;
+  padding: 26px var(--p-margen);
+  border-top: 1px solid var(--p-linea);
+  color: inherit;
+  text-decoration: none;
+}
+
+.p-siguiente small {
+  color: var(--p-tinta-2);
+}
+
+.p-siguiente strong {
+  flex: 1;
+  min-width: 0;
+  font: 700 1.5rem/1.1 var(--p-letra-pintada);
+}
+
+.p-siguiente svg {
+  align-self: center;
+}
+
+/* --- Barra del pedido: la franja oscura avanza hasta el domicilio gratis --- */
+.p-barra-pedido {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  background: var(--p-luz);
+  color: var(--p-sobre-luz);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: subir 0.35s var(--p-curva);
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.p-app .p-barra-pedido > button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 66px;
+  text-align: left;
+}
+
+.p-app .p-barra-pedido > button:focus-visible {
+  outline-color: var(--p-sobre-luz);
+  outline-offset: -4px;
+}
+
+.p-barra-pedido__nivel {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--p-sobre-luz) calc(var(--avance) * 100%), rgb(23 17 10 / 0.22) 0);
+}
+
+.p-barra-pedido__cantidad {
+  min-width: 26px;
+  font: 800 1.625rem/1 var(--p-letra-pintada);
+  font-variant-numeric: tabular-nums;
+  animation: golpe 0.25s var(--p-curva);
+}
+
+.p-barra-pedido__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.p-barra-pedido strong {
+  font-weight: 600;
+}
+
+.p-barra-pedido small {
+  white-space: nowrap;
+  font-size: 0.8125rem;
+}
+
+.p-barra-pedido__total {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Pie --- */
+.p-app .p-pie {
+  display: grid;
+  gap: 28px;
+  padding-block: 40px;
+}
+
+.p-app .p-pie__lugar {
+  display: flex;
+  gap: 12px;
+  color: var(--p-tinta-2);
+  text-decoration: none;
+}
+
+.p-pie__lugar strong {
+  display: block;
+  color: var(--p-tinta);
+  font-weight: 600;
+}
+
+.p-pie__horario {
+  max-width: 520px;
+  color: var(--p-tinta-2);
+}
+
+.p-pie__horario li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 3px;
+}
+
+.p-pie__horario li > span:last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.p-pie__horario .p-pie__hoy {
+  color: var(--p-tinta);
+}
+
+.p-pie__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .p-app .p-pagina__titulo h1 {
+    padding-block: 40px;
+    font-size: 7rem;
+  }
+
+  .p-pagina {
+    padding-top: 24px;
+  }
+
+  .p-app .p-siguiente {
+    margin: 72px 0 56px;
+    padding: 32px 0;
+  }
+
+  .p-siguiente strong {
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .p-productos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+  }
+
+  .p-producto {
+    grid-template-rows: 1fr auto;
+  }
+
+  .p-producto__retrato > .p-plantilla {
+    height: 108px;
+  }
+
+  .p-producto__retrato > .p-foto {
+    width: 132px;
+  }
+}

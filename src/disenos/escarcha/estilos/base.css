@@ -305,7 +305,7 @@ html:has(.e-hoja[open]) {
 }
 
 /* Donde se apoya una bebida: la línea de luz y el resplandor que deja en su color. */
-:is(.e-producto__retrato, .e-detalle__retrato, .e-acompanante__retrato, .e-sugerido__retrato, .e-edad__barra) {
+:is(.e-producto__retrato, .e-detalle__retrato, .e-acompanante__retrato, .e-sugerido__retrato) {
   border-bottom: 1px solid var(--e-luz);
   background: radial-gradient(58% 62% at 50% 100%, color-mix(in srgb, var(--e-tono) 34%, transparent), transparent);
 }
@@ -346,64 +346,6 @@ html:has(.e-hoja[open]) {
     opacity: 0;
     transform: translateY(8px);
   }
-}
-
-/* --- Pregunta de la edad --- */
-.e-edad {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-}
-
-.e-edad__marca {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 72px;
-  padding-inline: var(--e-margen);
-  font-weight: 500;
-}
-
-.e-edad__marca img {
-  border-radius: var(--e-radio);
-}
-
-.e-edad__barra {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 180px;
-}
-
-.e-edad__barra .e-vaso {
-  height: min(40svh, 340px);
-  margin-bottom: -1.5%;
-}
-
-.e-edad__pregunta {
-  display: grid;
-  gap: 10px;
-  width: 100%;
-  max-width: 480px;
-  margin-inline: auto;
-  padding: 32px var(--e-margen) max(32px, env(safe-area-inset-bottom));
-}
-
-.e-edad__pregunta h1 {
-  font-size: 2.75rem;
-}
-
-.e-edad__pregunta p {
-  color: var(--e-tinta-2);
-}
-
-.e-edad__respuestas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.e-edad__pregunta .e-boton {
-  margin-top: 14px;
 }
 
 @media (min-width: 768px) {

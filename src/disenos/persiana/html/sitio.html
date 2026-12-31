@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/%SLUG%/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/%SLUG%/apple-touch-icon.png" />
+    <link rel="manifest" href="/%SLUG%/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#131416" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,600..800&family=Archivo:wght@400..700&display=swap"
+    />
+    <style>
+      /* Pantalla de carga: el logo sobre el fondo de la página hasta que React pinta la app
+         (createRoot reemplaza el contenido de #root). Va en línea porque el CSS de la app
+         todavía no cargó. */
+      html, body { margin: 0; background: #131416; }
+      .splash { min-height: 100svh; display: grid; place-items: center; }
+      .splash img { width: 72px; height: 72px; animation: splash 1.6s ease-in-out infinite alternate; }
+      @keyframes splash { from { opacity: 0.55; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .splash img { animation: none; } }
+    </style>
+    <title>%NOMBRE%</title>
+    <meta name="description" content="Mira la carta de %NOMBRE% y haz tu pedido por WhatsApp." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%NOMBRE%" />
+    <meta property="og:title" content="%NOMBRE%" />
+    <meta property="og:description" content="Mira la carta de %NOMBRE% y haz tu pedido por WhatsApp." />
+    <meta property="og:image" content="/%SLUG%/icon-512.png" />
+    <meta property="og:locale" content="es_CO" />
+  </head>
+  <body>
+    <div id="root"><div class="splash"><img src="/%SLUG%/logo.webp" alt="%NOMBRE%" width="72" height="72" /></div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

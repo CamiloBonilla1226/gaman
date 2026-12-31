@@ -8,7 +8,6 @@ const clave = (nombre) => `${negocioConfig.slug}-${nombre}`
 export const PEDIDO = clave('pedido')
 export const ULTIMO_PEDIDO = clave('ultimo-pedido')
 export const DATOS_ENTREGA = clave('datos-entrega')
-export const MAYOR_DE_EDAD = clave('mayor-de-edad')
 
 // Todo queda en el celular del cliente. Si el navegador no deja guardar (modo privado, sin
 // espacio), el menú funciona igual, solo que sin recordar.
