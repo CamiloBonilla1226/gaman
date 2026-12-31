@@ -28,6 +28,12 @@ export const disenos = [
     nombre: 'Penumbra',
     negocioId: 'demo-escarcha-bar',
   },
+  {
+    slug: 'diseno-persiana',
+    carpeta: 'persiana',
+    nombre: 'Rebote',
+    negocioId: 'demo-persiana',
+  },
 ]
 
 // Mismo nombre y misma ruta relativa que en negocios/registro.js, para que
