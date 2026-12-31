@@ -5,7 +5,7 @@ import { ListaCategorias } from '../../components/comun/ListaCategorias'
 import { negocioConfig } from '../../config/negocio.config'
 import { DESDE_ADENTRO } from '../../hooks/useVolver'
 
-// Portada de la carta del local: las categorías llenan la pantalla como las cortinas de una cuadra.
+// Portada de la carta del local: las categorías se reparten el alto de la pantalla.
 export function InicioCarta() {
   const { estado, secciones } = useOutletContext()
   return (
@@ -20,7 +20,7 @@ export function InicioCarta() {
           <Icono nombre="buscar" tamano={22} />
         </Link>
       </header>
-      {estado ? <div className="p-ancho">{estado}</div> : <ListaCategorias secciones={secciones} raiz="/carta-fisica" completa />}
+      <div className="p-ancho">{estado ?? <ListaCategorias secciones={secciones} raiz="/carta-fisica" completa />}</div>
       <div className="p-ancho">
         <AvisoLegal />
       </div>

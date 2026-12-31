@@ -42,11 +42,10 @@ html:has(.p-hoja[open]) {
 }
 
 .p-app :is(h1, h2, h3) {
-  font-family: var(--p-letra-pintada);
-  font-stretch: 105%;
-  font-weight: 700;
+  font-family: var(--p-letra-titulo);
+  font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.15;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -279,30 +278,40 @@ html:has(.p-hoja[open]) {
   opacity: 1;
 }
 
-/* Letra pintada de lado a lado (ver Pintado.jsx). */
-.p-pintado {
+/* La línea de luz donde se apoyan las bebidas. */
+.p-luz {
+  position: relative;
   display: block;
-  overflow: hidden;
-  font-family: var(--p-letra-pintada);
-  font-stretch: 100%;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
+  height: 2px;
+  background: var(--p-luz);
 }
 
-.p-pintado > span {
-  display: inline-block;
+/* El resplandor que deja en el piso. */
+.p-luz::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 72px;
+  background: linear-gradient(rgb(255 143 43 / 0.13), transparent);
+  pointer-events: none;
 }
 
+/* Trazo delgado, como un tubo de neón, y del mismo grosor en cualquier tamaño. */
 .p-plantilla {
   display: block;
   height: 100%;
-  fill: currentcolor;
+  overflow: visible;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.25px;
+  stroke-linejoin: round;
 }
 
-/* Dos lamas: vacías, sin licor; llenas, cargado. */
+.p-plantilla path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Dos barras: vacías, sin licor; llenas, cargado. */
 .p-marcas {
   display: inline-grid;
   gap: 3px;
@@ -336,7 +345,7 @@ html:has(.p-hoja[open]) {
 }
 
 .p-app .p-vacio :is(h2, h3) {
-  font-size: 1.75rem;
+  font-size: 1.375rem;
 }
 
 .p-vacio p {

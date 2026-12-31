@@ -1,7 +1,6 @@
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { BarraPagina } from './BarraPagina'
 import { Icono } from './Icono'
-import { Pintado } from './Pintado'
 import { useSwipeNavegacion } from '../../hooks/useSwipeNavegacion'
 import { useVolver } from '../../hooks/useVolver'
 
@@ -29,12 +28,8 @@ export function PaginaCategoria({ secciones, inicio, raiz, buscar, children }) {
   return (
     <div className="p-pagina-categoria" onTouchStart={swipe.onTouchStart} onTouchEnd={swipe.onTouchEnd}>
       <BarraPagina secciones={secciones} activa={seccion} inicio={inicio} raiz={raiz} buscar={buscar} />
-      {/* La cortina que se levanta al entrar; con otra categoría, vuelve a empezar. */}
-      <span key={`cortina-${seccion.id}`} className="p-subir" aria-hidden="true" />
-      <header className="p-pagina__titulo">
-        <h1 className="p-ancho">
-          <Pintado>{seccion.nombre}</Pintado>
-        </h1>
+      <header className="p-ancho p-pagina__titulo">
+        <h1>{seccion.nombre}</h1>
       </header>
       <main key={seccion.id} className="p-ancho p-pagina">
         {children(seccion)}

@@ -82,9 +82,8 @@ Escarcha parte de la lógica de pedido de Brasa, con clases que empiezan por `e-
 
 Persiana usa la misma lógica de pedido, con clases que empiezan por `p-`. Lo propio:
 
-- `components/comun/Pintado.jsx`: estira o aprieta la letra (Anybody, letra variable) para que cada nombre llene la cortina.
-- Las lamas (`--p-lamas` y `--p-juntas` en `carta.css`): la cortina metálica es solo CSS, sin imágenes.
-- `components/comun/Plantilla.jsx`: los dibujos de un color para lo que no tiene foto. `lib/plantillas.js` decide cuál, según el nombre del producto o el de su categoría.
+- `.p-luz` en `estilos/base.css`: la línea de luz donde se apoya la bebida. En la portada se apaga con el negocio cerrado.
+- `components/comun/Plantilla.jsx`: los dibujos de trazo delgado para lo que no tiene foto. `lib/plantillas.js` decide cuál, según el nombre del producto o el de su categoría.
 - `lib/nivel.js`: si una bebida va sin licor, suave o cargada, según lo que dice su nombre, descripción o categoría. Cada nivel tiene su página en `/nivel/<nivel>`. Si no se puede saber, no se dice nada.
 - `tamanosDirectos()` en `lib/ventas.js`: cuándo se muestran los tamaños en la lista para agregar con un toque.
 

@@ -1,8 +1,9 @@
-/* --- Portada: el local visto desde la calle --- */
+/* --- Portada: la frase y el más pedido, sobre una línea de luz --- */
 .p-portada {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  /* Deja asomar lo que sigue. */
+  min-height: min(86svh, 720px);
 }
 
 .p-encabezado {
@@ -27,7 +28,7 @@
 }
 
 .p-app .p-encabezado :is(strong, h1) {
-  font: 700 1.0625rem/1.25 var(--p-letra-pintada);
+  font: 600 1rem/1.25 var(--p-letra-titulo);
   letter-spacing: -0.01em;
 }
 
@@ -56,70 +57,40 @@
   background: var(--p-luz);
 }
 
-.p-portada__cortina {
-  position: relative;
+.p-portada__escena {
   display: flex;
   flex: 1;
   align-items: flex-end;
-  /* La última lama, más gruesa, es la que toca el piso. */
-  border-bottom: 12px solid #0a0b0c;
-  background: var(--p-lamas);
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 40px;
 }
 
-.p-portada__cortina::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--p-juntas);
-  pointer-events: none;
+.p-app .p-portada__escena h1 {
+  max-width: 16ch;
+  padding-bottom: 24px;
+  font-size: 1.625rem;
 }
 
-.p-app .p-portada__cortina h1 {
-  padding-block: 32px 24px;
-  font-size: clamp(4rem, 17.5vw, 5.25rem);
-}
-
-.p-portada__cortina .p-pintado {
-  line-height: 0.98;
-}
-
-.p-app .p-portada__frase {
-  display: block;
-  font-size: 2.25rem;
-}
-
-/* Adentro. La luz naranja es la del local prendido. */
-.p-portada__local {
-  position: relative;
+.p-portada__retrato {
   flex: none;
-  background: var(--p-luz);
-  color: var(--p-sobre-luz);
-}
-
-/* La luz se escapa por debajo de la cortina. */
-.p-portada:not(.p-portada--cerrada) .p-portada__cortina::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 96px;
-  background: linear-gradient(transparent, rgb(255 143 43 / 0.2));
-}
-
-.p-portada__local > .p-ancho {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 18px 20px;
-  align-items: center;
-  padding-block: 22px 26px;
 }
 
 .p-portada__retrato > .p-plantilla {
-  height: 148px;
+  height: 180px;
+  margin: 0 12px -1px 0;
 }
 
 .p-portada__retrato > .p-foto {
-  width: 128px;
-  height: 148px;
+  width: 140px;
+  height: 180px;
+}
+
+.p-portada__producto {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding-top: 24px;
 }
 
 .p-portada__textos {
@@ -127,83 +98,65 @@
   gap: 5px;
 }
 
-.p-app .p-portada__local h2 {
-  font-size: 1.875rem;
+.p-portada__textos > p {
+  color: var(--p-tinta-2);
 }
 
-.p-app .p-portada__local h2 button {
+.p-app .p-portada__producto h2 {
+  font-size: 1.25rem;
+}
+
+.p-app .p-portada__producto h2 button {
   font: inherit;
   letter-spacing: inherit;
   text-align: left;
 }
 
-.p-portada__local p {
-  line-height: 1.35;
-}
-
-.p-portada__local :is(.p-etiqueta, .p-precio__desde, .p-precio s) {
-  color: inherit;
-}
-
-.p-app .p-portada__local :focus-visible {
-  outline-color: var(--p-sobre-luz);
-}
-
-.p-app .p-portada__local :is(.p-directo, .p-accion, .p-contador) {
-  border-color: var(--p-sobre-luz);
-  background: var(--p-sobre-luz);
-  color: var(--p-tinta);
-}
-
-.p-portada__local .p-directo > span {
-  color: inherit;
-}
-
-.p-app .p-portada__local .p-directo--con b {
-  color: var(--p-luz);
-}
-
 /* Cerrado: la luz está apagada. */
-.p-portada--cerrada .p-portada__local {
-  background: var(--p-acero);
-  color: var(--p-tinta);
+.p-portada--cerrada .p-luz {
+  background: var(--p-linea);
+}
+
+.p-portada--cerrada .p-luz::after {
+  display: none;
 }
 
 .p-portada--cerrada .p-portada__retrato {
   color: var(--p-tinta-2);
 }
 
-.p-app .p-portada--cerrada .p-portada__local :is(.p-directo, .p-accion, .p-contador) {
-  border-color: var(--p-linea);
-  background: var(--p-fondo);
-}
-
-.p-app .p-portada--cerrada .p-portada__local :focus-visible {
-  outline-color: var(--p-tinta);
-}
-
-/* Al entrar, la cortina sube y deja ver el local. */
+/* Al entrar, la luz se prende de lado a lado. */
 @media (prefers-reduced-motion: no-preference) {
-  .p-portada__local {
-    animation: prender 0.8s 0.15s cubic-bezier(0.65, 0, 0.2, 1) backwards;
+  .p-portada .p-luz {
+    animation: prender 0.9s cubic-bezier(0.65, 0, 0.2, 1) backwards;
+  }
+
+  .p-portada__retrato {
+    animation: aparecer 0.6s 0.45s backwards;
   }
 }
 
 @keyframes prender {
   from {
-    clip-path: inset(100% 0 0);
+    clip-path: inset(0 100% -72px 0);
   }
 
   to {
-    clip-path: inset(0);
+    clip-path: inset(0 0 -72px 0);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
   }
 }
 
 /* --- Inicio --- */
 .p-inicio {
   display: grid;
-  gap: 48px;
-  padding-top: 36px;
+  gap: 56px;
+  padding-top: 56px;
 }
 
 .p-inicio > * {
@@ -211,8 +164,8 @@
 }
 
 .p-app .p-inicio section > h2 {
-  margin-bottom: 14px;
-  font-size: 1.375rem;
+  margin-bottom: 16px;
+  font-size: 1.125rem;
 }
 
 .p-inicio__avisos {
@@ -284,137 +237,112 @@
   display: grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
-  gap: 8px;
+}
+
+.p-niveles li + li {
+  border-left: 1px solid var(--p-linea);
 }
 
 .p-app .p-niveles a {
   display: grid;
-  gap: 18px;
-  padding: 14px 12px;
-  background: var(--p-superficie);
+  gap: 12px;
+  padding: 6px 0 6px 16px;
   color: inherit;
   text-decoration: none;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
+  transition: color 0.15s;
 }
 
-.p-niveles .p-marcas {
-  gap: 4px;
-  width: 34px;
-}
-
-.p-niveles .p-marcas > span {
-  height: 9px;
+.p-app .p-niveles li:first-child a {
+  padding-left: 0;
 }
 
 .p-niveles strong {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .p-app .p-niveles a:active {
-  background: var(--p-luz);
-  color: var(--p-sobre-luz);
+  color: var(--p-luz);
 }
 
-/* --- Categorías: una cuadra de cortinas --- */
-.p-cortinas > ul {
+/* --- Categorías: un renglón cada una --- */
+.p-categorias > ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Lo naranja es la luz de adentro, que se ve cuando la cortina se levanta. */
-.p-app .p-cortina {
-  display: block;
-  overflow: hidden;
-  background: var(--p-luz);
-  color: inherit;
-  text-decoration: none;
-}
-
-.p-cortina__lamas {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 128px;
-  padding-inline: var(--p-margen);
-  border-bottom: 8px solid #0a0b0c;
-  background: var(--p-lamas);
-  transition: transform 0.35s var(--p-curva);
-}
-
-.p-cortina__lamas::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--p-juntas);
-}
-
-.p-cortina strong {
-  font-size: 3.25rem;
-}
-
-.p-cortina__pie {
-  position: relative;
-  z-index: 1;
+.p-app .p-categoria {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--p-linea);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.p-categoria strong {
+  min-width: 0;
+  font: 600 1.1875rem/1.2 var(--p-letra-titulo);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.p-categoria > span {
+  flex: none;
   color: var(--p-tinta-2);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
-.p-app .p-cortina:focus-visible {
-  outline-offset: -4px;
-}
-
-.p-cortina:active .p-cortina__lamas {
-  transform: translateY(-14px);
-}
-
-/* En la búsqueda las cortinas salen de los márgenes de la página. */
-.p-pagina > .p-cortinas {
-  margin-inline: calc(-1 * var(--p-margen));
+.p-app .p-categoria:active {
+  border-color: var(--p-luz);
+  color: var(--p-luz);
 }
 
 @media (hover: hover) {
-  .p-cortina:hover .p-cortina__lamas {
-    transform: translateY(-14px);
+  .p-app .p-categoria:hover {
+    border-color: var(--p-luz);
   }
 
   .p-app .p-niveles a:hover {
-    background: var(--p-luz);
-    color: var(--p-sobre-luz);
+    color: var(--p-luz);
   }
 }
 
 @media (min-width: 768px) {
-  .p-app .p-portada__cortina h1 {
-    font-size: 8.5rem;
+  .p-app .p-portada__escena h1 {
+    padding-bottom: 36px;
+    font-size: 2.25rem;
   }
 
-  .p-portada__local > .p-ancho {
-    grid-template-columns: auto minmax(0, 1fr) minmax(300px, 420px);
+  .p-portada__retrato > .p-plantilla {
+    height: 248px;
+    margin-right: 40px;
+  }
+
+  .p-portada__retrato > .p-foto {
+    width: 220px;
+    height: 280px;
+  }
+
+  .p-portada__producto {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+    align-items: center;
     gap: 40px;
-    padding-block: 28px;
+    padding-top: 32px;
   }
 
-  .p-app .p-portada__local :is(.p-directos, .p-producto__compra) {
+  .p-app .p-portada__producto :is(.p-directos, .p-producto__compra) {
     grid-column: auto;
   }
 
-  .p-app .p-portada__local h2 {
-    font-size: 2.5rem;
-  }
-
   .p-inicio {
-    gap: 72px;
-    padding-top: 56px;
-  }
-
-  .p-app .p-inicio section > h2 {
-    font-size: 1.75rem;
+    gap: 80px;
+    padding-top: 80px;
   }
 
   .p-inicio__avisos {
@@ -423,24 +351,16 @@
     gap: 48px;
   }
 
-  .p-niveles strong {
-    font-size: 1.125rem;
+  .p-app .p-niveles a {
+    padding-left: 32px;
   }
 
-  .p-cortinas > ul {
+  .p-categorias > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px;
+    column-gap: 64px;
   }
 
-  .p-cortinas li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .p-cortina__lamas {
-    height: 192px;
-  }
-
-  .p-cortina strong {
-    font-size: 5rem;
+  .p-app .p-categoria {
+    min-height: 80px;
   }
 }

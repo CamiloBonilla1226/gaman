@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 1.6.1 — 2026-12-31
+
+### Cambió en el diseño Persiana
+- **Más minimalista:** se quitaron la cortina metálica, los nombres pintados de lado a lado y el bloque naranja. Quedan fondo liso, letra pequeña y una línea de luz donde se apoya la bebida, prendida con el negocio abierto.
+- Las categorías son una lista de renglones, en el menú y en la carta.
+- Las plantillas de las bebidas se dibujan con trazo delgado.
+
 ## 1.6.0 — 2026-12-31
 
 ### Nuevo

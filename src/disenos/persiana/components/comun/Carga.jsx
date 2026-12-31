@@ -1,6 +1,6 @@
 import { NIVELES } from '../../lib/nivel'
 
-// Dos lamas que se llenan según lo cargada que va la bebida. Vacías: sin licor.
+// Dos barras que se llenan según lo cargada que va la bebida. Vacías: sin licor.
 export function Marcas({ nivel }) {
   return (
     <span className="p-marcas" aria-hidden="true">

@@ -1,5 +1,5 @@
 /* --- Carta del local --- */
-/* Las cortinas llenan la pantalla; con muchas categorías conservan un alto cómodo y se desplaza. */
+/* Las categorías llenan la pantalla; con muchas categorías conservan un alto cómodo y se desplaza. */
 .p-carta-inicio {
   display: flex;
   flex-direction: column;
@@ -10,29 +10,30 @@
   padding-block: 18px;
 }
 
-.p-cortinas--completa,
-.p-cortinas--completa > ul {
+.p-carta-inicio > .p-ancho:has(.p-categorias) {
   display: flex;
   flex: 1;
-  flex-direction: column;
 }
 
-.p-app .p-cortinas--completa > ul {
-  display: flex;
-}
-
-.p-cortinas--completa li {
-  display: flex;
-  flex: 1 0 96px;
-}
-
-.p-app .p-cortinas--completa .p-cortina {
+.p-categorias--completa {
+  display: grid;
   flex: 1;
-  width: 100%;
 }
 
-.p-app .p-cortinas--completa .p-cortina__lamas {
+.p-categorias--completa > ul {
+  grid-auto-rows: minmax(84px, 1fr);
+}
+
+.p-app .p-categorias--completa .p-categoria {
   height: 100%;
+}
+
+.p-categorias--completa strong {
+  font-size: 1.375rem;
+}
+
+.p-categorias--completa .p-categoria > span {
+  font-size: 1rem;
 }
 
 .p-carta .p-pagina-categoria .p-pagina {
@@ -111,7 +112,7 @@
 }
 
 .p-app .p-tabla .p-producto__abrir {
-  font: 700 1.0625rem/1.2 var(--p-letra-pintada);
+  font: 600 1rem/1.2 var(--p-letra-titulo);
   letter-spacing: -0.02em;
 }
 
@@ -135,7 +136,7 @@
 
 .p-app .p-carta-sabores h2 {
   margin-bottom: 16px;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
 }
 
 .p-carta-precios li {
@@ -206,7 +207,7 @@
   }
 
   .p-app .p-tabla .p-producto__abrir {
-    font-size: 1.375rem;
+    font-size: 1.1875rem;
   }
 
   .p-tabla :is(td, thead th) {
@@ -220,13 +221,5 @@
 
   .p-tabla__producto {
     gap: 20px;
-  }
-}
-
-/* En una pantalla ancha las cortinas van de a dos y llenan el alto entre todas. */
-@media (min-width: 768px) {
-  .p-app .p-cortinas--completa > ul {
-    display: grid;
-    grid-auto-rows: minmax(150px, 1fr);
   }
 }
