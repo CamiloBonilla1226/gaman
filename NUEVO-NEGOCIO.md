@@ -22,7 +22,7 @@ Guarda el `id` que devuelve. Es el `negocio_id`.
 |---|---|---|---|
 | Clásico | El de ZÉRO y PAR CHAOS | `/zero` | `src/plantilla-negocio` |
 | Vitrina | Claro, con fotos grandes y una página para cada categoría | `/diseno-vitrina` y `/diseno-vitrina/carta-fisica` | `src/disenos/vitrina` |
-| Brasa | Comidas rápidas: color, precios grandes y herramientas para vender más por pedido. Carta oscura, como un tablero | `/diseno-brasa` y `/diseno-brasa/carta-fisica` | `src/disenos/brasa` |
+| Brasa | Comidas rápidas: minimalista, con las fotos como protagonistas y herramientas para vender más por pedido. Carta física en oscuro | `/diseno-brasa` y `/diseno-brasa/carta-fisica` | `src/disenos/brasa` |
 
 El panel es igual en todos.
 
@@ -64,7 +64,7 @@ Todo dentro de `src/negocios/copo/`:
 3. **Colores:**
    - Clásico: `--marca-*` al inicio de `index.css`. Los del panel están en `body.admin`.
    - Vitrina: `--v-marca` al inicio de `carta.css`; los tonos claros salen solos. Los del panel están al inicio de `panel.css`.
-   - Brasa: `--b-marca` y `--b-acento` al inicio de `carta.css`.
+   - Brasa: `--b-marca` al inicio de `carta.css`; los demás tonos son neutros.
 4. **`html/sitio.html` y `html/admin.html`:** ajusta la descripción y los colores de la pantalla de carga. `%SLUG%` y `%NOMBRE%` se llenan solos.
 5. **`publico/*.webmanifest`:** ajusta los colores de la app instalable.
 
@@ -73,7 +73,7 @@ Desde aquí, el diseño puede cambiar por completo sin afectar a nadie.
 En Brasa, además, conviene explicarle al dueño qué mueve la portada:
 
 - La categoría que se llame **Combos** (o tenga ese ícono) sale primero.
-- El producto **destacado** con la etiqueta **Más pedido** y con foto abre el menú.
+- El producto **destacado** con la etiqueta **Más pedido** y con foto abre el menú. Le siguen otros dos destacados con foto.
 - Las categorías con nombres como Papas, Bebidas o Postres son las que se ofrecen como acompañantes.
 
 ## 5. Probarlo

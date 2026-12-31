@@ -63,6 +63,7 @@ En Vitrina los estilos están repartidos: `carta.css` tiene los colores y letras
 Brasa tiene la misma estructura, con clases que empiezan por `b-`. Lo propio:
 
 - `lib/ventas.js`: qué se ofrece y en qué orden (combos primero, acompañantes, mejora, sugerencias). Todo sale de lo que el dueño ya configura: nombre e ícono de las categorías, destacados, etiquetas, precios y oferta activa.
+- La muesca (`.b-muesca` en `estilos/menu.css`): el hueco de la foto donde encaja el botón de agregar. Usa el color de fondo de la página, así que las tarjetas van siempre directo sobre él.
 - `lib/pedidoGuardado.js` y `hooks/usePedidoGuardado.js`: el pedido a medias, el último enviado y los datos de entrega quedan en el celular del cliente. Se guarda qué pidió, no el precio: al volver se usa el de hoy.
 - `lib/nota.js`: la nota de un producto se guarda como una adición sin costo, para que llegue al panel y a WhatsApp sin cambiar la base de datos.
 
