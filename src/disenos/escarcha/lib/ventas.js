@@ -8,14 +8,16 @@ import { variantesDisponibles } from './variantes'
 // ícono de las categorías, destacados, etiquetas, precios y ofertas): no hay nada más que llenar.
 
 // Qué papel cumple una categoría, por su ícono o por su nombre. El orden de la lista es también
-// el orden del menú: lo que más deja, primero; lo que acompaña, después.
+// el orden del menú: los granizados, primero; lo que acompaña, después.
 const PAPELES = [
+  ['granizado', ['vaso'], /granizad|slush|raspadill/],
+  ['licor', ['coctel', 'shot', 'copa'], /licor|coctel|adulto/],
   ['combo', ['combo'], /\bcombos?\b/],
-  ['acompanante', [], /\bpapas|acompan|picar|entrada|porcion|adicional/],
-  ['bebida', ['vaso', 'vaso-pitillo', 'jarra', 'botella', 'hielo'], /bebida|gaseosa|jugo|limonada|malteada|cerveza|refresco/],
-  ['postre', ['postre', 'helado'], /postre|helado|dulce/],
+  ['acompanante', ['snack'], /\bpapas|acompan|picar|entrada|porcion|snack|mecato/],
+  ['bebida', ['botella'], /bebida|gaseosa|agua|cerveza|refresco/],
+  ['postre', ['postre'], /postre|galleta|reposteria/],
 ]
-const ORDEN = ['combo', 'principal', 'acompanante', 'bebida', 'postre']
+const ORDEN = ['granizado', 'principal', 'licor', 'combo', 'acompanante', 'bebida', 'postre']
 
 export function papelDe({ nombre, icono }) {
   const texto = normalizarTexto(nombre)
@@ -29,18 +31,26 @@ export const porOrdenDeVenta = (a, b) => ORDEN.indexOf(papelDe(a)) - ORDEN.index
 // Se puede agregar con un toque: no hay nada obligatorio por elegir.
 export const esDirecto = (producto) => variantesDisponibles(producto).length === 0 && !pideSabores(producto)
 
+const tieneImagen = ({ imagen_url: foto, vaso }) => Boolean(foto || vaso)
+
 // El producto que abre el menú: el destacado con la etiqueta "Más pedido" o, si no, el primero
-// que tenga foto.
+// que tenga foto o vaso dibujado.
 export function productoEstrella(destacados) {
-  const conFoto = destacados.filter((producto) => producto.imagen_url)
-  return conFoto.find((producto) => producto.etiqueta === 'mas_vendido') ?? conFoto[0] ?? null
+  const visibles = destacados.filter(tieneImagen)
+  return visibles.find((producto) => producto.etiqueta === 'mas_vendido') ?? visibles[0] ?? null
 }
 
-// Los que se deslizan en la portada: el producto estrella y, después, los demás destacados con foto.
-export function productosPortada(destacados, maximo = 3) {
+// Los que se deslizan en la portada: el producto estrella y, después, los demás destacados.
+export function productosPortada(destacados, maximo = 5) {
   const estrella = productoEstrella(destacados)
   if (!estrella) return []
-  return [estrella, ...destacados.filter((producto) => producto.imagen_url && producto !== estrella)].slice(0, maximo)
+  return [estrella, ...destacados.filter((producto) => tieneImagen(producto) && producto !== estrella)].slice(0, maximo)
+}
+
+// El producto que se arma eligiendo sabores: lo abre la paleta del inicio con uno ya puesto.
+export const productoPorSabores = (productos) => {
+  const armables = productos.filter(({ vaso }) => vaso?.porElegir)
+  return armables.find(({ destacado }) => destacado) ?? armables[0] ?? null
 }
 
 export const conDescuento = (productos) => productos.filter((producto) => precioTarjeta(producto).anterior)
@@ -62,7 +72,7 @@ function intercalar(listas) {
 }
 
 // Los destacados primero y, entre los demás, los que tienen foto: se antojan más.
-const peso = ({ destacado, imagen_url: foto }) => (destacado ? 2 : 0) + (foto ? 1 : 0)
+const peso = (producto) => (producto.destacado ? 2 : 0) + (tieneImagen(producto) ? 1 : 0)
 const primeroDestacados = (productos) => [...productos].sort((a, b) => peso(b) - peso(a))
 
 // Con qué acompañar un producto: de un toque, más barato que él y de otra categoría. A un combo
@@ -84,7 +94,10 @@ export function acompanantesDe(secciones, producto, maximo = 6) {
 // (`falta`), lo que acompaña y todavía no lleva, y el resto. `completa` marca los primeros.
 export function sugerenciasPedido({ productos, secciones, items, falta = 0, maximo = 8 }) {
   const enPedido = new Set(items.map(({ productoId }) => productoId))
-  const libres = productos.filter((producto) => !enPedido.has(producto.id))
+  // El licor no se le ofrece a quien no lo buscó: puede ser menor de edad.
+  const conLicor = secciones.filter((seccion) => papelDe(seccion) === 'licor').flatMap(({ productos: suyos }) => suyos.map(({ id }) => id))
+  const ofreceLicor = conLicor.some((id) => enPedido.has(id))
+  const libres = productos.filter(({ id }) => !enPedido.has(id) && (ofreceLicor || !conLicor.includes(id)))
   const precio = (producto) => precioTarjeta(producto).actual
 
   const completan =
@@ -103,6 +116,6 @@ export function sugerenciasPedido({ productos, secciones, items, falta = 0, maxi
       .map((seccion) => primeroDestacados(seccion.productos.filter((producto) => esDirecto(producto) && !enPedido.has(producto.id))))
   )
 
-  const orden = [...new Set([...completan, ...acompanan, ...productosRecomendados(productos, items, maximo)])]
+  const orden = [...new Set([...completan, ...acompanan, ...productosRecomendados(libres, items, maximo)])]
   return orden.slice(0, maximo).map((producto) => ({ producto, completa: completan.includes(producto) }))
 }
