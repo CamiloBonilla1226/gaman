@@ -1,45 +1,49 @@
 /* Diseño Brasa: menú digital y carta del local para comidas rápidas.
 
-   Bloques de color planos, letra condensada y grande como la de un tablero, y precios que se leen
-   de lejos. El color de marca se usa para decidir (portada, botones, pedido) y el de acento solo
-   para vender (combos, ofertas, etiquetas). Esquinas apenas redondeadas, sin óvalos ni sombras.
+   La comida pone el color y la página se queda quieta: fondo claro, letra fina, mucho aire y un
+   solo color de marca, reservado para lo que se toca (agregar, pagar) y para lo que se ahorra.
+   Ni recuadros alrededor de los productos ni degradados sobre las fotos.
+   Su sello es la muesca: la esquina de la foto se abre y ahí encaja el botón de agregar.
+   Esquinas redondeadas, nunca óvalos.
    Todas las clases empiezan por "b-", para no cruzarse con las del panel (panel.css).
 
-   Los colores y las letras de cada negocio se cambian aquí: con --b-marca y --b-acento basta. */
+   Los colores y las letras de cada negocio se cambian aquí: con --b-marca basta. */
 :root {
-  --b-marca: #d3231a;
+  --b-marca: #d8370f;
   --b-sobre-marca: #ffffff;
-  --b-acento: #ffc42e;
-  --b-sobre-acento: #211310;
   --b-fondo: #ffffff;
-  --b-superficie: #f5f2f0;
-  --b-tinta: #211310;
-  --b-tinta-2: #6b5a55;
-  --b-linea: #e7dfdb;
+  --b-superficie: #f5f5f4;
+  --b-tinta: #171615;
+  --b-tinta-2: #6c6865;
+  --b-linea: #e8e6e4;
   --b-exito: #1a7340;
   --b-error: #b3261e;
-  /* Precios rebajados, enlaces y lo que está elegido. */
+  /* La barra del pedido, los contadores y lo que ya se eligió. */
+  --b-solido: #171615;
+  --b-sobre-solido: #ffffff;
+  /* Precios rebajados y enlaces. */
   --b-realce: var(--b-marca);
-  --b-marca-suave: color-mix(in srgb, var(--b-marca) 8%, var(--b-fondo));
 
-  --b-letra: 'Sofia Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --b-letra-titulos: 'Sofia Sans Extra Condensed', 'Arial Narrow', var(--b-letra);
+  --b-letra: 'Funnel Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --b-letra-titulos: 'Funnel Display', var(--b-letra);
 
-  --b-radio: 14px;
-  --b-radio-boton: 8px;
-  --b-margen: 16px;
+  --b-radio: 20px;
+  --b-radio-boton: 12px;
+  --b-margen: 20px;
   --b-alto-barra: 60px;
-  --b-alto-dock: 68px;
+  --b-alto-dock: 64px;
   --b-curva: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* La carta del local es el mismo diseño con las luces apagadas: un tablero encendido. */
+/* La carta del local es el mismo diseño con las luces apagadas. */
 :root:has(.b-tablero) {
-  --b-fondo: #17100e;
-  --b-superficie: #2a1f1b;
-  --b-tinta: #fff8f2;
-  --b-tinta-2: #c3b2aa;
-  --b-linea: #3d2f2a;
+  --b-fondo: #141312;
+  --b-superficie: #211f1e;
+  --b-tinta: #f7f5f3;
+  --b-tinta-2: #a8a29e;
+  --b-linea: #2e2b29;
   --b-exito: #6fd598;
-  --b-realce: var(--b-acento);
+  --b-solido: #f7f5f3;
+  --b-sobre-solido: #141312;
+  --b-realce: color-mix(in srgb, var(--b-marca) 60%, #ffd9c4);
 }
