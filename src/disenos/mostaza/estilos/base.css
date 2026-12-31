@@ -1,0 +1,430 @@
+/* --- Base: página, textos y piezas comunes --- */
+body:not(.admin) {
+  margin: 0;
+  background: var(--m-fondo);
+}
+
+/* La página no se mueve detrás de una hoja abierta. */
+html:has(.m-hoja[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.m-app {
+  min-height: 100svh;
+  background: var(--m-fondo);
+  color: var(--m-tinta);
+  color-scheme: light;
+  font: 400 16px/1.45 var(--m-letra);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Deja libre el espacio de la barra del pedido, cuando está. */
+.m-app--menu:has(.m-barra-pedido) {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+.m-app *,
+.m-app *::before,
+.m-app *::after {
+  box-sizing: border-box;
+}
+
+.m-app :is(h1, h2, h3, p, ul, fieldset, figure) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.m-app ul {
+  list-style: none;
+}
+
+.m-app :is(h1, h2, h3) {
+  font-family: var(--m-letra);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.m-app :is(button, input) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.m-app button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.m-app :focus-visible {
+  outline: 2px solid var(--m-tinta);
+  outline-offset: 2px;
+}
+
+.m-app img {
+  display: block;
+  max-width: 100%;
+}
+
+.m-ancho {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--m-margen);
+}
+
+.m-suave {
+  color: var(--m-tinta-2);
+}
+
+.m-app .m-error {
+  color: var(--m-error);
+}
+
+.m-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botón principal. Con dos textos (acción y total) quedan en los extremos. */
+.m-app .m-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 20px;
+  border-radius: var(--m-radio);
+  background: var(--m-marca);
+  color: var(--m-sobre-marca);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    transform 0.2s var(--m-curva);
+}
+
+.m-app .m-boton:active {
+  transform: scale(0.98);
+}
+
+.m-app .m-boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.m-app .m-boton > span:last-child {
+  margin-left: auto;
+}
+
+.m-app .m-boton--suave {
+  background: var(--m-superficie);
+  color: var(--m-tinta);
+}
+
+.m-app .m-boton--pendiente {
+  border: 1px solid var(--m-tinta);
+  background: none;
+  color: var(--m-tinta);
+}
+
+.m-app .m-boton-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--m-radio);
+  color: inherit;
+}
+
+.m-app .m-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--m-tinta);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .m-app .m-boton:not(:disabled, .m-boton--suave, .m-boton--pendiente):hover {
+    background: color-mix(in srgb, var(--m-marca) 90%, #000);
+  }
+
+  .m-app .m-enlace:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.m-precio {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.m-precio__desde {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.m-precio s {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.m-foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  color: var(--m-tinta-2);
+  font: 500 2rem/1 var(--m-letra);
+}
+
+.m-foto__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    transform 0.9s var(--m-curva);
+}
+
+.m-foto__imagen--lista {
+  opacity: 1;
+}
+
+.m-contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-contador > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--m-radio);
+}
+
+.m-contador > button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.m-contador > span {
+  min-width: 20px;
+  text-align: center;
+}
+
+.m-app .m-buscador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding-left: 14px;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  color: var(--m-tinta-2);
+}
+
+.m-app .m-buscador input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--m-tinta);
+}
+
+.m-buscador:focus-within {
+  outline: 2px solid var(--m-tinta);
+}
+
+.m-buscador input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.m-buscador input::placeholder {
+  color: var(--m-tinta-2);
+  opacity: 1;
+}
+
+/* El hilo de mostaza: una onda que se repite, recortada sobre el color. */
+.m-hilo {
+  display: block;
+  height: 8px;
+  background: var(--m-marca);
+  mask: var(--m-onda) 0 0 / 16px 8px repeat-x;
+  pointer-events: none;
+}
+
+.m-hilo--pista {
+  background: none;
+  mask: none;
+}
+
+.m-hilo--pista::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--m-linea);
+  mask: var(--m-onda) 0 0 / 16px 8px repeat-x;
+}
+
+.m-hilo--pista > .m-hilo {
+  position: relative;
+  clip-path: inset(0 calc(100% - var(--avance) * 100%) 0 0);
+  transition: clip-path 0.6s var(--m-curva);
+}
+
+.m-dibujo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m-dibujo__hilo {
+  stroke: var(--m-marca);
+  stroke-width: 2.75;
+  transition: stroke-width 0.2s;
+}
+
+/* Pantallas sin nada que mostrar: qué pasó y qué hacer. */
+.m-vacio {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 40px 0;
+}
+
+.m-app .m-vacio :is(h2, h3) {
+  font-size: 1.375rem;
+}
+
+.m-vacio p {
+  max-width: 44ch;
+  color: var(--m-tinta-2);
+}
+
+.m-vacio .m-boton {
+  margin-top: 10px;
+}
+
+.m-hueso {
+  display: block;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  animation: latido 1.2s ease-in-out infinite alternate;
+}
+
+.m-hueso--titulo {
+  width: 180px;
+  height: 36px;
+  margin-bottom: 20px;
+}
+
+.m-hueso--tarjeta {
+  aspect-ratio: 1;
+}
+
+@keyframes latido {
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* Lo que aparece sube apenas unos píxeles. */
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --m-margen: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-app *,
+  .m-app *::before,
+  .m-app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* --- La foto tocada crece hasta el detalle (ver lib/transicion.js) --- */
+::view-transition-group(m-foto) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+/* Es la misma foto: se ve entera todo el tiempo, sin fundido. */
+::view-transition-old(m-foto) {
+  display: none;
+}
+
+::view-transition-new(m-foto) {
+  height: 100%;
+  animation: none;
+  object-fit: cover;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+}
+
+/* Mientras crece, la hoja ya está en su sitio y no sube. */
+.m-creciendo .m-app :is(.m-hoja, .m-foto__imagen),
+.m-creciendo .m-hoja::backdrop {
+  transition: none;
+}
+
+.m-creciendo .m-hoja[open]:has(.m-detalle__foto) .m-hoja__cerrar {
+  view-transition-name: m-cerrar;
+}
