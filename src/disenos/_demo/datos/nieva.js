@@ -26,7 +26,7 @@ const PRODUCTOS = [
   { id: 'margarita', nombre: 'Margarita de mango', descripcion: 'Tequila, mango y limón. Solo para mayores de edad.', precio: 19900, precio_carta_fisica: 17900, categorias: ['licor'] },
   { id: 'mojito', nombre: 'Mojito', descripcion: 'Ron blanco, limón y hierbabuena. Solo para mayores de edad.', precio: 18900, categorias: ['licor'] },
   { id: 'tinto', nombre: 'Tinto de verano', descripcion: 'Vino, mora y naranja. Solo para mayores de edad.', precio: 18900, categorias: ['licor'], etiqueta: 'nuevo' },
-  { id: 'tricolor', nombre: 'Tricolor', descripcion: 'Limón, fresa y mora azul, con leche condensada.', precio: 6900, categorias: ['raspados'] },
+  { id: 'tricolor', nombre: 'Tricolor', descripcion: 'Limón, fresa y mora azul, con leche condensada.', precio: 6900, categorias: ['raspados'], destacado: true },
   { id: 'tamarindo', nombre: 'Tamarindo', descripcion: 'Agridulce, con un toque de sal.', precio: 5900, categorias: ['raspados'] },
   { id: 'uva', nombre: 'Uva', descripcion: 'Con jarabe hecho en casa.', precio: 5900, categorias: ['raspados'] },
   { id: 'papas', nombre: 'Papas a la francesa', descripcion: 'Porción para uno.', precio: 6900, foto: 'papas-francesa', categorias: ['picar'] },
