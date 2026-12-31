@@ -30,7 +30,12 @@ export function PaginaCategoria({ secciones, inicio, raiz, buscar = null, childr
     <div className="b-pagina-categoria" onTouchStart={swipe.onTouchStart} onTouchEnd={swipe.onTouchEnd}>
       <BarraPagina secciones={secciones} activa={seccion} inicio={inicio} raiz={raiz} buscar={buscar} />
       <main key={seccion.id} className="b-ancho b-pagina">
-        <h1 className="b-pagina__titulo">{seccion.nombre}</h1>
+        <h1 className="b-pagina__titulo">
+          {seccion.nombre}
+          <span className="b-pagina__cantidad" aria-hidden="true">
+            {seccion.cantidad}
+          </span>
+        </h1>
         {children(seccion)}
         {siguiente && (
           <Link to={`${raiz}/${siguiente.ruta}`} replace state={state} className="b-siguiente">
@@ -39,7 +44,7 @@ export function PaginaCategoria({ secciones, inicio, raiz, buscar = null, childr
               <small>Sigue con</small>
               <strong>{siguiente.nombre}</strong>
             </span>
-            <Icono nombre="adelante" tamano={24} />
+            <Icono nombre="adelante" />
           </Link>
         )}
       </main>
