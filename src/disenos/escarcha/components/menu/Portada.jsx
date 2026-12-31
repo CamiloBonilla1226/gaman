@@ -1,81 +1,95 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AccionProducto } from './AccionProducto'
 import { Etiqueta } from './TarjetaProducto'
-import { Foto } from '../comun/Foto'
+import { Icono } from '../comun/Icono'
 import { Precio } from '../comun/Precio'
+import { Retrato } from '../comun/Retrato'
 import { negocioConfig } from '../../config/negocio.config'
 import { useAhora } from '../../hooks/useAhora'
+import { DESDE_ADENTRO } from '../../hooks/useVolver'
+import { colorDe, tono } from '../../lib/color'
 import { detalleEstado } from '../../lib/horario'
+import { colorPrincipal } from '../../lib/vasos'
 
-// Logo, nombre y si está atendiendo. Sin horario configurado no se muestra el estado.
+// Logo, nombre, si está atendiendo y buscar. Sin horario configurado no se muestra el estado.
 function Encabezado({ horario }) {
   const estado = detalleEstado(horario, useAhora())
   return (
     <header className="e-encabezado">
-      <img src={negocioConfig.logo} alt="" width="40" height="40" />
-      <strong>{negocioConfig.nombre}</strong>
-      {estado && (
-        <span className={`e-estado e-estado--${estado.porCerrar ? 'por-cerrar' : estado.estado}`}>
-          <strong>{estado.estado === 'abierto' ? 'Abierto' : 'Cerrado'}</strong>
-          <span>{estado.texto}</span>
-        </span>
-      )}
+      <img src={negocioConfig.logo} alt="" width="36" height="36" />
+      <div>
+        <strong>{negocioConfig.nombre}</strong>
+        {estado && (
+          <span className={`e-estado e-estado--${estado.porCerrar ? 'por-cerrar' : estado.estado}`}>
+            {estado.estado === 'abierto' ? 'Abierto' : 'Cerrado'}. {estado.texto}
+          </span>
+        )}
+      </div>
+      <Link to="/buscar" state={DESDE_ADENTRO} className="e-boton-icono" aria-label="Buscar">
+        <Icono nombre="buscar" tamano={22} />
+      </Link>
     </header>
   )
 }
 
-function Estrella({ producto, cantidad, prioridad, onAbrir, onAgregar, onQuitar }) {
-  return (
-    <article className="e-producto e-estrella">
-      <span className="e-producto__foto">
-        <Foto src={producto.imagen_url} nombre={producto.nombre} prioridad={prioridad} />
-        <Etiqueta producto={producto} />
-        <span className="e-muesca">
-          <AccionProducto producto={producto} cantidad={cantidad} conTexto onAgregar={onAgregar} onQuitar={onQuitar} />
-        </span>
-      </span>
-      <div className="e-estrella__textos">
-        <h2>
-          <button type="button" className="e-producto__abrir" onClick={() => onAbrir(producto)}>
-            {producto.nombre}
-          </button>
-        </h2>
-        <Precio producto={producto} />
-        {producto.descripcion && <p>{producto.descripcion}</p>}
-      </div>
-    </article>
-  )
-}
-
-// Lo primero que se ve: la frase del negocio y hasta tres productos destacados, que ya se pueden
-// pedir sin bajar ni entrar a ninguna categoría. En el celular se deslizan de lado.
-export function Portada({ frase, horario, productos, cantidadDe, ...acciones }) {
+// Lo primero que se ve: los productos destacados, de pie sobre una misma línea. El que queda en el
+// centro pinta la página de su color y se puede pedir ahí mismo. En el celular se deslizan; en
+// computador están todos a la vista y basta con pasar por encima.
+export function Portada({ frase, horario, productos, cantidadDe, onAbrir, ...acciones }) {
   const [actual, setActual] = useState(0)
+  const filaRef = useRef(null)
+  const producto = productos[Math.min(actual, productos.length - 1)]
+
   const alDeslizar = ({ currentTarget: fila }) => {
-    const recorrido = fila.scrollWidth - fila.clientWidth
-    if (recorrido > 0) setActual(Math.round((fila.scrollLeft / recorrido) * (productos.length - 1)))
+    if (fila.scrollWidth <= fila.clientWidth + 1) return
+    const centro = fila.scrollLeft + fila.clientWidth / 2
+    const distancias = [...fila.children].map((vaso) => Math.abs(vaso.offsetLeft + vaso.offsetWidth / 2 - centro))
+    setActual(distancias.indexOf(Math.min(...distancias)))
+  }
+  const centrar = (indice) => {
+    const fila = filaRef.current
+    const vaso = fila.children[indice]
+    setActual(indice)
+    fila.scrollTo({ left: vaso.offsetLeft - (fila.clientWidth - vaso.offsetWidth) / 2, behavior: 'smooth' })
   }
 
   return (
-    <div className="e-portada">
+    <div className="e-portada" style={producto && tono(colorPrincipal(producto.vaso) ?? colorDe(producto.nombre))}>
       <div className="e-ancho e-portada__contenido">
         <Encabezado horario={horario} />
         <h1>{frase}</h1>
-        {productos.length > 0 && (
-          <div>
-            <div className={`e-estrellas${productos.length === 1 ? ' e-estrellas--una' : ''}`} onScroll={alDeslizar}>
-              {productos.map((producto, indice) => (
-                <Estrella key={producto.id} producto={producto} cantidad={cantidadDe(producto.id)} prioridad={indice === 0} {...acciones} />
+        {producto && (
+          <>
+            <div className="e-desfile" ref={filaRef} onScroll={alDeslizar}>
+              {productos.map((otro, indice) => (
+                <button
+                  key={otro.id}
+                  type="button"
+                  className="e-desfile__vaso"
+                  aria-label={`Ver ${otro.nombre}`}
+                  aria-current={otro === producto || undefined}
+                  onPointerEnter={(evento) => evento.pointerType === 'mouse' && setActual(indice)}
+                  onClick={() => (otro === producto ? onAbrir(otro) : centrar(indice))}
+                >
+                  <Retrato producto={otro} prioridad={indice < 2} />
+                </button>
               ))}
             </div>
-            {productos.length > 1 && (
-              <div className="e-estrellas__marcas" aria-hidden="true">
-                {productos.map(({ id }, indice) => (
-                  <span key={id} className={indice === actual ? 'e-estrellas__actual' : undefined} />
-                ))}
+            <article key={producto.id} className="e-portada__producto">
+              <Etiqueta producto={producto} />
+              <h2>
+                <button type="button" onClick={() => onAbrir(producto)}>
+                  {producto.nombre}
+                </button>
+              </h2>
+              {producto.descripcion && <p>{producto.descripcion}</p>}
+              <div className="e-portada__compra">
+                <Precio producto={producto} />
+                <AccionProducto producto={producto} cantidad={cantidadDe(producto.id)} {...acciones} />
               </div>
-            )}
-          </div>
+            </article>
+          </>
         )}
       </div>
     </div>
