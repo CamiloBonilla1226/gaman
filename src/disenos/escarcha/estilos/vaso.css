@@ -1,4 +1,4 @@
-/* --- Vasos dibujados (components/comun/Vaso.jsx) --- */
+/* --- Bebidas dibujadas (components/comun/Vaso.jsx) --- */
 .e-vaso {
   display: block;
   width: auto;
@@ -6,63 +6,69 @@
   overflow: visible;
 }
 
-.e-vaso stop {
+.e-vaso__color {
   transition: stop-color 0.5s;
 }
 
 .e-vaso__cristal {
-  fill: rgb(255 255 255 / 0.55);
-  stroke: rgb(15 30 39 / 0.26);
+  fill: rgb(236 232 220 / 0.07);
+  stroke: rgb(236 232 220 / 0.42);
   stroke-width: 1;
 }
 
-.e-vaso__papel {
-  fill: #fff;
-  stroke: rgb(15 30 39 / 0.14);
-  stroke-width: 1;
-}
-
-.e-vaso__doblez {
-  fill: rgb(15 30 39 / 0.06);
+.e-vaso__hielo {
+  opacity: 0.34;
 }
 
 .e-vaso__brillo {
-  fill: rgb(255 255 255 / 0.42);
+  fill: none;
+  stroke: #fffdf5;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.5;
 }
 
 .e-vaso__pitillo {
-  stroke: var(--e-tono-tinta);
-  stroke-width: 3.5;
+  stroke: #a9aea6;
+  stroke-width: 2.5;
 }
 
-.e-vaso__salsa {
-  fill: none;
-  stroke: #fffaf0;
-  stroke-width: 5;
-  stroke-linecap: round;
+.e-vaso__espuma {
+  fill: #d9d0ba;
+}
+
+.e-vaso__cubo {
+  fill: rgb(236 232 220 / 0.22);
+  stroke: rgb(236 232 220 / 0.45);
   stroke-linejoin: round;
 }
 
+.e-vaso__etiqueta {
+  fill: rgb(236 232 220 / 0.82);
+}
+
+.e-vaso__balde {
+  fill: #46534f;
+  stroke: rgb(236 232 220 / 0.3);
+}
+
+.e-vaso__filo {
+  stroke: #cfd1c8;
+  stroke-width: 3;
+}
+
 .e-vaso__trozo {
-  stroke: rgb(255 255 255 / 0.5);
-  stroke-width: 1.5;
-}
-
-.e-vaso__trozo--0 {
-  fill: #ee4a62;
-}
-
-.e-vaso__trozo--1 {
-  fill: #4a78dc;
-}
-
-.e-vaso__trozo--2 {
-  fill: #86d6ae;
-}
-
-.e-vaso__trozo,
-.e-vaso__salsa {
+  fill: #ece8dc;
+  opacity: 0.85;
   animation: caer 0.4s var(--e-curva);
+}
+
+/* Sal o chile en el borde: gruesa y en granos. */
+.e-vaso__sal {
+  stroke: #ece8dc;
+  stroke-width: 6;
+  stroke-dasharray: 3 1.5;
+  animation: entrar 0.4s var(--e-curva);
 }
 
 @keyframes caer {

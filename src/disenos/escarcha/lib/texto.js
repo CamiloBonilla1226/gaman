@@ -7,3 +7,10 @@ export function normalizarTexto(texto) {
     .toLowerCase()
     .trim()
 }
+
+// Si el nombre o la descripción de un producto tienen una palabra que empieza así: "ron" encuentra
+// "Ron añejo", no "Macarrones".
+export function empiezaPalabra({ nombre, descripcion }, busqueda) {
+  const texto = normalizarTexto(busqueda)
+  return ` ${normalizarTexto(`${nombre} ${descripcion ?? ''}`).replace(/[^a-z0-9ñ%]+/g, ' ')}`.includes(` ${texto}`)
+}

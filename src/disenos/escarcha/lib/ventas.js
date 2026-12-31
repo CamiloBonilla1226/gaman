@@ -7,17 +7,24 @@ import { variantesDisponibles } from './variantes'
 // Reglas de venta del diseño. Todas salen de lo que el dueño ya configura en el panel (nombre e
 // ícono de las categorías, destacados, etiquetas, precios y ofertas): no hay nada más que llenar.
 
-// Qué papel cumple una categoría, por su ícono o por su nombre. El orden de la lista es también
-// el orden del menú: los granizados, primero; lo que acompaña, después.
+// Qué papel cumple una categoría, por su ícono o por su nombre. El orden de ORDEN es también el del
+// menú: los granizados, primero; lo que acompaña, después.
 const PAPELES = [
   ['granizado', ['vaso'], /granizad|slush|raspadill/],
-  ['licor', ['coctel', 'shot', 'copa'], /licor|coctel|adulto/],
-  ['combo', ['combo'], /\bcombos?\b/],
-  ['acompanante', ['snack'], /\bpapas|acompan|picar|entrada|porcion|snack|mecato/],
-  ['bebida', ['botella'], /bebida|gaseosa|agua|cerveza|refresco/],
+  ['bebida', [], /sin alcohol|bebida|gaseosa|agua\b|refresco|jugo/],
+  ['combo', ['combo'], /\bcombos?\b|compartir|balde|promo/],
+  ['cerveza', ['jarra', 'botella'], /cerveza/],
+  ['shot', ['shot'], /shot|trago/],
+  ['licor', ['coctel', 'copa'], /licor|coctel|vino/],
+  ['acompanante', ['snack', 'plato'], /\bpapas|acompan|picar|entrada|porcion|snack|mecato|comida/],
   ['postre', ['postre'], /postre|galleta|reposteria/],
 ]
-const ORDEN = ['granizado', 'principal', 'licor', 'combo', 'acompanante', 'bebida', 'postre']
+const ORDEN = ['granizado', 'principal', 'licor', 'cerveza', 'shot', 'combo', 'acompanante', 'bebida', 'postre']
+
+// Con qué se acompaña un trago, en este orden: primero comida y algo sin alcohol.
+const ACOMPANAN = ['acompanante', 'bebida', 'shot', 'postre']
+const queAcompanan = (secciones) =>
+  ACOMPANAN.flatMap((papel) => secciones.filter((seccion) => papelDe(seccion) === papel))
 
 export function papelDe({ nombre, icono }) {
   const texto = normalizarTexto(nombre)
@@ -47,12 +54,6 @@ export function productosPortada(destacados, maximo = 5) {
   return [estrella, ...destacados.filter((producto) => tieneImagen(producto) && producto !== estrella)].slice(0, maximo)
 }
 
-// El producto que se arma eligiendo sabores: lo abre la paleta del inicio con uno ya puesto.
-export const productoPorSabores = (productos) => {
-  const armables = productos.filter(({ vaso }) => vaso?.porElegir)
-  return armables.find(({ destacado }) => destacado) ?? armables[0] ?? null
-}
-
 export const conDescuento = (productos) => productos.filter((producto) => precioTarjeta(producto).anterior)
 
 // La opción que sigue en precio a la elegida, con lo que cuesta pasarse a ella.
@@ -62,7 +63,7 @@ export function mejoraDe(variantes, elegida) {
   return mayores[0] ? { variante: mayores[0], diferencia: mayores[0].precio - elegida.precio } : null
 }
 
-// Una de cada lista por turnos: papas, gaseosa, postre, papas…
+// Una de cada lista por turnos: papas, limonada, shot, papas…
 function intercalar(listas) {
   const resultado = []
   for (let turno = 0; listas.some((lista) => lista[turno]); turno++) {
@@ -75,15 +76,12 @@ function intercalar(listas) {
 const peso = (producto) => (producto.destacado ? 2 : 0) + (tieneImagen(producto) ? 1 : 0)
 const primeroDestacados = (productos) => [...productos].sort((a, b) => peso(b) - peso(a))
 
-// Con qué acompañar un producto: de un toque, más barato que él y de otra categoría. A un combo
-// solo se le ofrece postre, porque ya trae papas y bebida.
+// Con qué acompañar un producto: de un toque, más barato que él y de otra categoría.
 export function acompanantesDe(secciones, producto, maximo = 6) {
   const propias = secciones.filter(({ productos }) => productos.some(({ id }) => id === producto.id))
-  const esCombo = propias.some((seccion) => papelDe(seccion) === 'combo')
-  const papeles = esCombo ? ['postre'] : ['acompanante', 'bebida', 'postre']
   const tope = precioTarjeta(producto).actual
-  const listas = secciones
-    .filter((seccion) => !propias.includes(seccion) && papeles.includes(papelDe(seccion)))
+  const listas = queAcompanan(secciones)
+    .filter((seccion) => !propias.includes(seccion))
     .map(({ productos }) =>
       primeroDestacados(productos.filter((otro) => otro.id !== producto.id && esDirecto(otro) && precioTarjeta(otro).actual < tope))
     )
@@ -94,10 +92,7 @@ export function acompanantesDe(secciones, producto, maximo = 6) {
 // (`falta`), lo que acompaña y todavía no lleva, y el resto. `completa` marca los primeros.
 export function sugerenciasPedido({ productos, secciones, items, falta = 0, maximo = 8 }) {
   const enPedido = new Set(items.map(({ productoId }) => productoId))
-  // El licor no se le ofrece a quien no lo buscó: puede ser menor de edad.
-  const conLicor = secciones.filter((seccion) => papelDe(seccion) === 'licor').flatMap(({ productos: suyos }) => suyos.map(({ id }) => id))
-  const ofreceLicor = conLicor.some((id) => enPedido.has(id))
-  const libres = productos.filter(({ id }) => !enPedido.has(id) && (ofreceLicor || !conLicor.includes(id)))
+  const libres = productos.filter(({ id }) => !enPedido.has(id))
   const precio = (producto) => precioTarjeta(producto).actual
 
   const completan =
@@ -108,10 +103,8 @@ export function sugerenciasPedido({ productos, secciones, items, falta = 0, maxi
           .slice(0, 2)
       : []
 
-  const llevaCombo = secciones.some((seccion) => papelDe(seccion) === 'combo' && seccion.productos.some(({ id }) => enPedido.has(id)))
   const acompanan = intercalar(
-    secciones
-      .filter((seccion) => (llevaCombo ? ['postre'] : ['acompanante', 'bebida', 'postre']).includes(papelDe(seccion)))
+    queAcompanan(secciones)
       .filter((seccion) => !seccion.productos.some(({ id }) => enPedido.has(id)))
       .map((seccion) => primeroDestacados(seccion.productos.filter((producto) => esDirecto(producto) && !enPedido.has(producto.id))))
   )
