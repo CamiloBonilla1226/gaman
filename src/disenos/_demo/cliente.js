@@ -23,15 +23,18 @@ export function crearClienteSupabase(claveSesion) {
   }
 
   // Se relee en cada consulta: el panel puede estar abierto en otra pestaña.
+  const ejemplo = crearDatos(slug)
+  const negocioDe = (datos) => datos.negocio_config[0]?.negocio_id
   let memoria = null
   const leer = () => {
     try {
       const guardado = JSON.parse(localStorage.getItem(clave))
-      if (guardado) return conFotos(guardado)
+      // Si la muestra cambió de negocio de ejemplo, lo guardado del anterior ya no sirve.
+      if (guardado && negocioDe(guardado) === negocioDe(ejemplo)) return conFotos(guardado)
     } catch {
       // Sin localStorage, o con algo dañado: se sigue con lo que haya en memoria.
     }
-    memoria ??= crearDatos(slug)
+    memoria ??= ejemplo
     return structuredClone(memoria)
   }
   const guardar = (datos) => {
