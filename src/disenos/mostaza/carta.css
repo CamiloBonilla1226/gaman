@@ -1,0 +1,31 @@
+/* Diseño Mostaza: menú digital y carta del local para comidas rápidas.
+
+   El fondo es el gris frío del papel aluminio y lo que se toca va en blanco, como el papel de la
+   hamburguesa. Un solo color, el de la mostaza, para pedir y para lo ya elegido.
+   Su sello es el hilo: la línea ondulada que se le echa a un perro caliente (.m-hilo, en base.css).
+   Marca dónde está el cliente y se va llenando hasta el domicilio gratis. También sale en los
+   dibujos de las categorías (components/comun/DibujoCategoria.jsx).
+   Letra pequeña, una sola familia, esquinas apenas suavizadas y sin sombras.
+   Todas las clases empiezan por "m-", para no cruzarse con las del panel (panel.css).
+
+   Para otro negocio basta con cambiar --m-marca (y --m-sobre-marca, si el color es oscuro). */
+:root {
+  --m-marca: #ffc20e;
+  --m-sobre-marca: #16191b;
+  --m-fondo: #eceeef;
+  --m-superficie: #ffffff;
+  --m-tinta: #16191b;
+  --m-tinta-2: #5b6267;
+  --m-linea: #d3d8da;
+  --m-error: #b3261e;
+
+  --m-letra: 'Host Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --m-radio: 4px;
+  --m-margen: 20px;
+  --m-alto-barra: 56px;
+  --m-curva: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Una onda del hilo; se repite de lado a lado. */
+  --m-onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M-8 4Q-4-.5 0 4T8 4T16 4T24 4' fill='none' stroke='%23000' stroke-width='2.25'/%3E%3C/svg%3E");
+}

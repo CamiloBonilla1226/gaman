@@ -1,0 +1,484 @@
+/* --- Producto --- */
+.m-producto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.m-producto__foto {
+  position: relative;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.m-producto__textos {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.m-app .m-producto h3 {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.m-producto__textos > p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.m-app .m-producto__abrir {
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+/* El nombre es el botón, pero se puede tocar en toda la tarjeta. */
+.m-producto__abrir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.m-app .m-producto__abrir:focus-visible {
+  outline: 0;
+}
+
+.m-producto__abrir:focus-visible::after {
+  outline: 2px solid var(--m-tinta);
+  outline-offset: 3px;
+}
+
+.m-producto__compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+.m-producto__compra > :last-child {
+  margin-left: auto;
+}
+
+/* El "Desde" y el precio anterior van en su propio renglón, para que el botón siempre quepa al lado. */
+.m-producto--tarjeta .m-precio {
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+/* Cuadro del color de la marca con un "+". Con algo pedido se vuelve la cantidad o un contador. */
+.m-app .m-accion {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  border-radius: var(--m-radio);
+  background: var(--m-marca);
+  color: var(--m-sobre-marca);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.2s var(--m-curva);
+}
+
+.m-app .m-destacado .m-accion {
+  min-width: 124px;
+  height: 48px;
+  padding-inline: 18px 14px;
+}
+
+.m-app .m-accion:active {
+  transform: scale(0.94);
+}
+
+.m-app .m-accion--con {
+  padding-inline: 14px 11px;
+}
+
+.m-app .m-accion--con,
+.m-accion-contador .m-contador {
+  background: var(--m-tinta);
+  color: var(--m-fondo);
+}
+
+.m-accion-contador {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  margin-left: auto;
+  animation: abrir 0.3s var(--m-curva);
+}
+
+.m-accion-contador .m-contador > button {
+  width: 40px;
+}
+
+.m-producto--tarjeta .m-contador > button {
+  width: 36px;
+}
+
+.m-destacado .m-contador > button {
+  height: 48px;
+}
+
+/* El botón se abre hacia la izquierda y se vuelve contador. */
+@keyframes abrir {
+  from {
+    clip-path: inset(0 0 0 60%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.m-etiqueta {
+  justify-self: start;
+  padding: 4px 8px;
+  border-radius: calc(var(--m-radio) - 1px);
+  background: var(--m-superficie);
+  color: var(--m-tinta);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.m-etiqueta--oferta {
+  background: var(--m-marca);
+  color: var(--m-sobre-marca);
+}
+
+.m-producto__foto .m-etiqueta {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+.m-producto--fila {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--m-linea);
+}
+
+.m-producto--fila .m-producto__compra {
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin-top: 0;
+}
+
+.m-productos--tarjeta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 12px;
+}
+
+@media (hover: hover) {
+  .m-producto:hover .m-foto__imagen {
+    transform: scale(1.03);
+  }
+
+  .m-app .m-accion:not(.m-accion--con):hover {
+    background: color-mix(in srgb, var(--m-marca) 90%, #000);
+  }
+}
+
+/* En el celular, si son impares, el primero ocupa la fila completa y no queda un hueco al final. */
+@media (max-width: 767px) {
+  .m-productos--tarjeta > .m-producto:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .m-producto:first-child:nth-last-child(odd) .m-foto {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* --- Barra de las páginas internas --- */
+.m-barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--m-fondo);
+}
+
+.m-app .m-barra :focus-visible {
+  outline-offset: -3px;
+}
+
+.m-barra__contenido {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--m-alto-barra);
+}
+
+.m-app .m-barra__volver {
+  margin-left: -14px;
+}
+
+.m-app .m-barra__buscar {
+  margin-right: -11px;
+}
+
+.m-pestanas {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+
+.m-app .m-pestana {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  color: var(--m-tinta-2);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.m-pestana:last-child {
+  margin-right: 28px;
+}
+
+.m-app .m-pestana[aria-current] {
+  color: var(--m-tinta);
+}
+
+.m-pestana .m-hilo {
+  position: absolute;
+  inset: auto 0 4px;
+  animation: echar 0.45s var(--m-curva);
+}
+
+/* --- Página de una categoría --- */
+/* Ocupa toda la pantalla para que el gesto de deslizar funcione también en el espacio vacío. */
+.m-pagina-categoria {
+  min-height: 100svh;
+}
+
+.m-pagina {
+  padding-block: 24px 40px;
+  animation: entrar 0.4s var(--m-curva);
+}
+
+.m-app .m-pagina__titulo {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 1.625rem;
+}
+
+.m-pagina__cantidad {
+  color: var(--m-tinta-2);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.m-resultados {
+  display: grid;
+  gap: 32px;
+}
+
+.m-app .m-siguiente {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 16px;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  color: inherit;
+  text-decoration: none;
+}
+
+.m-siguiente > svg:first-child {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.m-siguiente__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.m-siguiente small {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+}
+
+.m-siguiente strong {
+  font-weight: 500;
+}
+
+/* --- Barra del pedido: su borde de arriba es el hilo --- */
+.m-barra-pedido {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  background: var(--m-superficie);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: subir 0.35s var(--m-curva);
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.m-barra-pedido > .m-hilo {
+  position: absolute;
+  inset: -4px 0 auto;
+}
+
+.m-app .m-barra-pedido > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+  padding: 4px var(--m-margen) 0;
+  text-align: left;
+}
+
+.m-app .m-barra-pedido > button:focus-visible {
+  outline-offset: -4px;
+}
+
+.m-barra-pedido__textos {
+  min-width: 0;
+  max-width: 24ch;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.m-barra-pedido__ver {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding-inline: 16px;
+  border-radius: var(--m-radio);
+  background: var(--m-marca);
+  color: var(--m-sobre-marca);
+  font-weight: 500;
+}
+
+.m-barra-pedido__cantidad {
+  min-width: 1ch;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  animation: entrar 0.25s var(--m-curva);
+}
+
+.m-barra-pedido__ver strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Pie --- */
+.m-pie {
+  border-top: 1px solid var(--m-linea);
+}
+
+.m-pie__contenido {
+  display: grid;
+  gap: 24px;
+  padding-block: 32px 40px;
+}
+
+.m-pie__marca {
+  display: none;
+}
+
+.m-app .m-pie section h2 {
+  margin-bottom: 4px;
+  font: 600 1rem/1.45 var(--m-letra);
+  letter-spacing: 0;
+}
+
+.m-pie :is(p, li) {
+  color: var(--m-tinta-2);
+}
+
+.m-pie__horario li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 3px;
+}
+
+.m-pie__horario li > span:last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-pie__horario .m-pie__hoy {
+  color: var(--m-tinta);
+}
+
+.m-app .m-pie .m-enlace {
+  margin-right: 18px;
+}
+
+@media (min-width: 768px) {
+  .m-productos--tarjeta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 20px;
+  }
+
+  .m-productos--fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
+  }
+
+  .m-app .m-pagina__titulo {
+    margin-block: 24px 32px;
+    font-size: 2.25rem;
+  }
+
+  .m-pie__contenido {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .m-productos--tarjeta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .m-pie__contenido {
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+  }
+}

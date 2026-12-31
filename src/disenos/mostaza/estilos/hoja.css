@@ -1,0 +1,448 @@
+/* --- Hojas: detalle de producto y pedido --- */
+.m-app .m-hoja {
+  position: fixed;
+  inset: auto 0 0;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 94dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--m-fondo);
+  color: inherit;
+  transform: translateY(100%);
+  transition:
+    transform 0.32s var(--m-curva),
+    opacity 0.25s,
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+
+.m-app .m-hoja[open] {
+  display: flex;
+  transform: none;
+}
+
+.m-hoja::backdrop {
+  background: rgb(22 25 27 / 0.5);
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+
+.m-hoja[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .m-app .m-hoja[open] {
+    transform: translateY(100%);
+  }
+
+  .m-hoja[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.m-hoja__cuerpo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--m-margen) 36px;
+  scroll-padding-block: 64px 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.m-hoja__pie {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding: 12px var(--m-margen) max(16px, env(safe-area-inset-bottom));
+}
+
+/* Lo que sigue debajo se desvanece en vez de cortarse contra el botón. */
+.m-hoja__pie::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: 28px;
+  background: linear-gradient(transparent, var(--m-fondo));
+  pointer-events: none;
+}
+
+.m-hoja__pie .m-contador > button {
+  height: 54px;
+}
+
+.m-hoja__pie .m-boton {
+  flex: 1;
+}
+
+.m-hoja__pie .m-boton > span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.m-app .m-hoja__cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--m-radio);
+  background: var(--m-fondo);
+}
+
+.m-hoja__encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding-right: 48px;
+  background: var(--m-fondo);
+}
+
+.m-app .m-hoja__encabezado h2 {
+  font-size: 1.25rem;
+}
+
+.m-hoja__encabezado .m-boton-icono {
+  margin-left: -12px;
+}
+
+/* --- Detalle de producto --- */
+.m-detalle__foto {
+  width: calc(100% + 2 * var(--m-margen));
+  margin-inline: calc(-1 * var(--m-margen));
+  border-radius: 0;
+  aspect-ratio: 5 / 4;
+}
+
+.m-detalle__contenido {
+  display: grid;
+  gap: 32px;
+  min-width: 0;
+  padding-top: 22px;
+}
+
+.m-detalle__intro {
+  display: grid;
+  gap: 8px;
+}
+
+.m-app .m-detalle__intro h2 {
+  font-size: 1.5rem;
+}
+
+.m-detalle:not(:has(.m-detalle__foto)) .m-detalle__intro h2 {
+  padding-right: 48px;
+}
+
+.m-detalle__intro p {
+  max-width: 52ch;
+  color: var(--m-tinta-2);
+}
+
+.m-detalle__precio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m-detalle__intro .m-precio {
+  font-size: 1.25rem;
+}
+
+.m-app .m-compartir {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--m-tinta-2);
+  font-size: 0.9375rem;
+}
+
+.m-grupo {
+  min-width: 0;
+}
+
+.m-app .m-grupo > :is(legend, h3) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0 0 12px;
+  font: 600 1.0625rem/1.2 var(--m-letra);
+  letter-spacing: -0.01em;
+}
+
+.m-grupo__nota {
+  color: var(--m-tinta-2);
+  font: 400 0.875rem/1.2 var(--m-letra);
+  letter-spacing: 0;
+}
+
+.m-opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--m-linea);
+}
+
+/* Las que se eligen una sola vez son recuadros completos: más fáciles de tocar. */
+.m-app label.m-opcion {
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--m-radio);
+  background: var(--m-superficie);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.m-app label.m-opcion:has(:checked) {
+  border-color: var(--m-tinta);
+}
+
+label.m-opcion:has(:focus-visible) {
+  outline: 2px solid var(--m-tinta);
+  outline-offset: 2px;
+}
+
+.m-opcion__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.m-opcion__textos small {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.m-opcion__precio {
+  flex: none;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-opcion--elegida .m-contador {
+  background: var(--m-tinta);
+  color: var(--m-fondo);
+}
+
+/* La marca de elegido es un cuadro, igual en las opciones únicas y en las casillas. */
+.m-app input:is([type='radio'], [type='checkbox']) {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid color-mix(in srgb, var(--m-tinta-2) 75%, var(--m-fondo));
+  border-radius: var(--m-radio);
+  outline: 0;
+  cursor: pointer;
+}
+
+.m-app input:is([type='radio'], [type='checkbox']):checked {
+  border-color: var(--m-marca);
+  background: var(--m-marca);
+}
+
+.m-app input:is([type='radio'], [type='checkbox']):checked::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin-top: -3px;
+  border: solid var(--m-sobre-marca);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.m-app .m-mejora {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 4px;
+  padding: 12px 16px;
+  border-radius: var(--m-radio);
+  border: 1px dashed color-mix(in srgb, var(--m-tinta) 35%, var(--m-fondo));
+  text-align: left;
+  animation: entrar 0.3s var(--m-curva);
+}
+
+.m-mejora__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.m-mejora__textos strong {
+  font-weight: 600;
+}
+
+.m-mejora__textos small {
+  color: var(--m-tinta-2);
+  font-size: 0.875rem;
+}
+
+.m-mejora__accion {
+  color: var(--m-tinta);
+  font-weight: 600;
+}
+
+.m-acompanantes {
+  display: grid;
+  grid-auto-columns: 128px;
+  grid-auto-flow: column;
+  gap: 10px;
+  margin-inline: calc(-1 * var(--m-margen));
+  padding: 4px var(--m-margen);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.m-app .m-acompanante {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.m-acompanante[aria-pressed='true'] .m-foto {
+  box-shadow:
+    0 0 0 2px var(--m-fondo),
+    0 0 0 3.5px var(--m-tinta);
+}
+
+.m-acompanante > .m-foto {
+  width: 100%;
+  margin-bottom: 6px;
+  border-radius: var(--m-radio);
+}
+
+.m-acompanante__nombre {
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.m-acompanante > strong {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.m-acompanante__marca {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--m-radio);
+  background: var(--m-fondo);
+}
+
+.m-acompanante[aria-pressed='true'] .m-acompanante__marca {
+  background: var(--m-marca);
+  color: var(--m-sobre-marca);
+}
+
+@media (min-width: 768px) {
+  .m-app .m-hoja--centro {
+    inset: 0;
+    width: min(560px, calc(100vw - 64px));
+    max-height: min(760px, calc(100dvh - 64px));
+    margin: auto;
+    border-radius: var(--m-radio);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .m-app .m-hoja--centro[open] {
+    height: fit-content;
+    opacity: 1;
+    transform: none;
+  }
+
+  .m-app .m-hoja--derecha {
+    inset: 0 0 0 auto;
+    width: 460px;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    transform: translateX(100%);
+  }
+
+  .m-app .m-hoja--derecha[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .m-app .m-hoja--centro[open] {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .m-app .m-hoja--derecha[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* En computador la foto queda quieta a la izquierda mientras se recorren las opciones. */
+@media (min-width: 1024px) {
+  .m-app .m-hoja--centro:has(.m-detalle__foto) {
+    width: 960px;
+  }
+
+  .m-detalle:has(.m-detalle__foto) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .m-detalle__foto {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    width: calc(100% + var(--m-margen));
+    height: calc(min(760px, 100dvh - 64px) - 79px);
+    margin-right: 0;
+    aspect-ratio: auto;
+  }
+
+  .m-detalle__contenido {
+    padding-top: 28px;
+  }
+
+  .m-app .m-detalle__intro h2 {
+    padding-right: 44px;
+  }
+}

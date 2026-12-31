@@ -12,6 +12,7 @@ Gaman desarrolla sitios web y paneles de administración para negocios locales. 
 | `/diseno-brasa` · `/diseno-brasa/carta-fisica` · `/diseno-brasa/admin` | Muestra del diseño Brasa (comidas rápidas), con datos de ejemplo |
 | `/diseno-escarcha` · `/diseno-escarcha/carta-fisica` · `/diseno-escarcha/admin` | Muestra del diseño Escarcha (granizados con licor, cocteles y cervezas), con datos de ejemplo |
 | `/diseno-persiana` · `/diseno-persiana/carta-fisica` · `/diseno-persiana/admin` | Muestra del diseño Persiana (granizados de esquina, urbano), con datos de ejemplo |
+| `/diseno-mostaza` · `/diseno-mostaza/carta-fisica` · `/diseno-mostaza/admin` | Muestra del diseño Mostaza (comidas rápidas, minimalista), con datos de ejemplo |
 
 ## Instalar y correr
 
@@ -34,7 +35,7 @@ Abre `http://localhost:5173`.
 ## Agregar un negocio
 
 1. Regístralo en Supabase y copia su `id`.
-2. Elige el diseño y copia su carpeta a `src/negocios/<slug>`: `src/plantilla-negocio` (Clásico), `src/disenos/vitrina` (Vitrina), `src/disenos/brasa` (Brasa), `src/disenos/escarcha` (Escarcha) o `src/disenos/persiana` (Persiana).
+2. Elige el diseño y copia su carpeta a `src/negocios/<slug>`: `src/plantilla-negocio` (Clásico), `src/disenos/vitrina` (Vitrina), `src/disenos/brasa` (Brasa), `src/disenos/escarcha` (Escarcha), `src/disenos/persiana` (Persiana) o `src/disenos/mostaza` (Mostaza).
 3. Agrégalo en `src/negocios/registro.js`.
 4. Cambia `SLUG`, los textos, los colores y las imágenes en su carpeta.
 5. Prueba, haz commit y push.

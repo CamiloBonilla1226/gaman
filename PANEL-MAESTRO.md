@@ -8,9 +8,19 @@ Es el panel privado de Gaman, en `/maestro`. Todo su código está en `src/maest
 - **Negocios:** lista con filtros y exportación a CSV.
 - **Cobros:** pagos vencidos y próximos, con recordatorio por WhatsApp.
 - **Enlaces de cada negocio:** menú digital, carta del local y admin. Salen solos de `src/negocios/registro.js`.
+- **Plantillas:** los diseños para ofrecer, con vista previa, filtro por tipo de negocio, enlaces a su muestra y envío por WhatsApp.
 - **Ficha de cada negocio:** activar o desactivar, registrar pagos, crear dueños, restablecer contraseñas y editar plan, enlace y notas.
 
 No crea ni borra negocios. Para crear uno, sigue [NUEVO-NEGOCIO.md](NUEVO-NEGOCIO.md).
+
+## Plantillas
+
+La lista sale de `src/disenos/registro.js`: un diseño nuevo aparece solo. Para completarlo:
+
+1. Agrega su tipo, resumen y nota de fotos en `src/maestro/lib/plantillas.js`.
+2. Guarda dos capturas de celular en `src/maestro/plantillas/`, `<carpeta>-menu.webp` y `<carpeta>-carta.webp`, de 480 × 960.
+
+Las capturas son imágenes fijas: si cambia la portada de un diseño, hay que tomarlas otra vez. La plantilla no se le asigna a un negocio desde aquí; eso se hace al crearlo (ver [NUEVO-NEGOCIO.md](NUEVO-NEGOCIO.md)).
 
 ## Activar y desactivar
 

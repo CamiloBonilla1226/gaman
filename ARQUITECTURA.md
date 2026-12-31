@@ -29,7 +29,8 @@ gaman/
 │   │   ├── vitrina/          Diseño Vitrina: se copia igual que la plantilla
 │   │   ├── brasa/            Diseño Brasa, para comidas rápidas
 │   │   ├── escarcha/         Diseño Escarcha, para bares de granizados
-│   │   └── persiana/         Diseño Persiana, para granizados de esquina
+│   │   ├── persiana/         Diseño Persiana, para granizados de esquina
+│   │   └── mostaza/          Diseño Mostaza, para comidas rápidas
 │   └── plantilla-negocio/    Diseño Clásico, para copiar (no se compila)
 ├── supabase/                 Edge Functions y scripts SQL
 ├── vite/                     Plugins propios de compilación
@@ -59,6 +60,7 @@ Un diseño es una carpeta completa de negocio (menú, carta física y panel) que
 | Brasa | `src/disenos/brasa` | `/diseno-brasa` |
 | Escarcha | `src/disenos/escarcha` | `/diseno-escarcha` |
 | Persiana | `src/disenos/persiana` | `/diseno-persiana` |
+| Mostaza | `src/disenos/mostaza` | `/diseno-mostaza` |
 
 La muestra de un diseño **no usa Supabase**: `vite/datosDemo.js` cambia `core/supabase.js` por `disenos/_demo/cliente.js`, que guarda todo en el navegador del visitante. Al copiar la carpeta a `src/negocios/`, el mismo código usa Supabase sin cambiar nada. `?reiniciar` al final de la ruta devuelve los datos de ejemplo. Vercel les pide a los buscadores no indexar las muestras.
 
@@ -86,6 +88,12 @@ Persiana usa la misma lógica de pedido, con clases que empiezan por `p-`. Lo pr
 - `components/comun/Plantilla.jsx`: los dibujos de trazo delgado para lo que no tiene foto. `lib/plantillas.js` decide cuál, según el nombre del producto o el de su categoría.
 - `lib/nivel.js`: si una bebida va sin licor, suave o cargada, según lo que dice su nombre, descripción o categoría. Cada nivel tiene su página en `/nivel/<nivel>`. Si no se puede saber, no se dice nada.
 - `tamanosDirectos()` en `lib/ventas.js`: cuándo se muestran los tamaños en la lista para agregar con un toque.
+
+Mostaza parte de la lógica de Brasa (combos, mejoras y acompañantes), con clases que empiezan por `m-`. Lo propio:
+
+- `components/comun/Hilo.jsx` y `.m-hilo` en `estilos/base.css`: la línea ondulada. Es una máscara CSS que se repite, así sirve para cualquier ancho; `avance` dice hasta dónde se llena.
+- `components/comun/DibujoCategoria.jsx`: los dibujos de las categorías. Se eligen por el nombre; si no hay uno, se usa el ícono que puso el dueño y, si tampoco, un plato.
+- `lib/transicion.js`: hace crecer la foto tocada hasta el detalle con la View Transitions API. Donde no existe, el detalle abre como siempre.
 
 ## Qué va en `core/`
 

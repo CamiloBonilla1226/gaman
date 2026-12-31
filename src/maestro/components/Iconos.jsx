@@ -11,6 +11,7 @@ function Icono({ children, ...props }) {
 export const IconoInicio = (p) => <Icono {...p}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></Icono>
 export const IconoNegocios = (p) => <Icono {...p}><path d="M4 9h16v11H4zM6 4h12l2 5H4zM10 20v-5h4v5" /></Icono>
 export const IconoCobros = (p) => <Icono {...p}><path d="M3 6h18v12H3zM3 10h18M7 15h4" /></Icono>
+export const IconoPlantillas = (p) => <Icono {...p}><path d="M4 4h7v16H4zM15 4h5v7h-5zM15 15h5v5h-5z" /></Icono>
 export const IconoSalir = (p) => <Icono {...p}><path d="M14 4H4v16h10M10 12h10M17 8l4 4-4 4" /></Icono>
 export const IconoActualizar = (p) => <Icono {...p}><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5" /></Icono>
 export const IconoAbrir = (p) => <Icono {...p}><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></Icono>
