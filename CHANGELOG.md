@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 1.8.0 — 2026-12-31
+
+### Nuevo
+- **Plantillas en el panel maestro** (`/maestro/plantillas`): los cinco diseños para ofrecer, con vista previa del menú y de la carta, filtro por tipo de negocio, enlace para copiar y envío por WhatsApp.
+
+### Sin cambios
+- Los negocios, los diseños y Supabase.
+
 ## 1.7.0 — 2026-12-31
 
 ### Nuevo
